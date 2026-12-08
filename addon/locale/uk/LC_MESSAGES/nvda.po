@@ -1,0 +1,4669 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: m.aykurt38@gmail.com\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-12-08 19:37+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.10\n"
+"X-Poedit-Basepath: .\n"
+
+#: globalPlugins/mail/__init__.py:45 globalPlugins/mail/ui/main_window.py:178
+#: globalPlugins/mail/ui/main_window.py:271
+#: globalPlugins/mail/ui/main_window.py:1073
+#: globalPlugins/mail/ui/main_window.py:2705
+msgid "Engelsiz Mail"
+msgstr "Доступна пошта"
+
+#: globalPlugins/mail/__init__.py:59
+msgid "&Engelsiz Mail"
+msgstr "&Доступна пошта"
+
+#: globalPlugins/mail/__init__.py:121
+msgid "Engelsiz Mail penceresini açar."
+msgstr "Відкриває діалог Доступної пошти."
+
+#: globalPlugins/mail/__init__.py:151
+msgid "Engelsiz Mail penceresi zaten açık, ancak öne getirilemedi."
+msgstr "Вікно Доступної пошти вже відкрито, але його не вдалося вивести на передній план."
+
+#: globalPlugins/mail/__init__.py:158 globalPlugins/mail/__init__.py:178
+msgid "Engelsiz Mail açılırken hata oluştu. Ayrıntılar için NVDA günlüğünü inceleyin."
+msgstr "Сталася помилка під час відкриття Доступної пошти. Докладні відомості дивіться в журналі NVDA."
+
+#: globalPlugins/mail/attachments.py:134
+#, python-brace-format
+msgid "{0} ({1}): tek ek güvenlik sınırını aşıyor"
+msgstr "{0} ({1}): перевищено безпечний розмір одного вкладення"
+
+#: globalPlugins/mail/attachments.py:139
+#, python-brace-format
+msgid "{0} ({1}): toplam ek güvenlik sınırını aşıyor"
+msgstr "{0} ({1}): перевищено безпечний загальний розмір вкладень"
+
+#: globalPlugins/mail/attachments.py:172
+msgid "Not: Bazı ekler çok büyük olduğu için belleğe yüklenmedi ve bu pencereden kaydedilemez ya da iletilemez."
+msgstr "Примітка: деякі вкладення завеликі, тому їх не завантажено в пам’ять. Їх не можна зберегти чи переслати з цього вікна."
+
+#: globalPlugins/mail/attachments.py:173
+#, python-brace-format
+msgid "Tek ek sınırı: {0}."
+msgstr "Обмеження розміру одного вкладення: {0}."
+
+#: globalPlugins/mail/attachments.py:174
+#, python-brace-format
+msgid "Toplam ek sınırı: {0}."
+msgstr "Обмеження загального розміру вкладень: {0}."
+
+#: globalPlugins/mail/attachments.py:175
+msgid "Atlanan ekler:"
+msgstr "Пропущені вкладення:"
+
+#: globalPlugins/mail/attachments.py:179
+#, python-brace-format
+msgid "- Ayrıca {0} ek daha atlandı."
+msgstr "- Також пропущено вкладень: {0}."
+
+#: globalPlugins/mail/attachments.py:214
+#: globalPlugins/mail/ui/message_actions.py:500
+msgid "E-posta içeriği boş döndü."
+msgstr "Отримано порожній вміст листа."
+
+#: globalPlugins/mail/attachments.py:217
+#, python-brace-format
+msgid "{0} çok büyük. Bu işlem için en çok {1} boyutunda e-posta işlenebilir. E-postayı Gmail web arayüzünden veya başka bir posta istemcisinden açmayı deneyin."
+msgstr "{0} завеликий. Для цієї дії можна обробити лист розміром не більше {1}. Спробуйте відкрити лист у вебінтерфейсі Gmail або в іншому поштовому клієнті."
+
+#: globalPlugins/mail/attachments.py:227
+msgid "EML dosya boyutu okunamadı."
+msgstr "Не вдалося визначити розмір файлу EML."
+
+#: globalPlugins/mail/attachments.py:229 globalPlugins/mail/attachments.py:240
+#: globalPlugins/mail/ui/message_actions.py:145
+msgid "EML dosyası boş görünüyor."
+msgstr "Файл EML, схоже, порожній."
+
+#: globalPlugins/mail/attachments.py:232
+#, python-brace-format
+msgid "EML dosyası çok büyük. En çok {0} boyutunda EML dosyası açılabilir."
+msgstr "Файл EML завеликий. Можна відкрити файл EML розміром не більше {0}."
+
+#: globalPlugins/mail/attachments.py:244 globalPlugins/mail/attachments.py:247
+#: globalPlugins/mail/attachments.py:250
+msgid "EML dosyası okunamadı veya geçerli bir e-posta dosyası değil."
+msgstr "Не вдалося прочитати файл EML або він не є дійсним файлом електронної пошти."
+
+#: globalPlugins/mail/attachments.py:262 globalPlugins/mail/smtp_client.py:281
+msgid "Ek kaydı geçersiz. Lütfen eki kaldırıp yeniden ekleyin."
+msgstr "Недійсний запис вкладення. Вилучіть вкладення й додайте його знову."
+
+#: globalPlugins/mail/attachments.py:271 globalPlugins/mail/smtp_client.py:289
+#, python-brace-format
+msgid "Ek verisi geçersiz: {0}. Lütfen eki kaldırıp yeniden ekleyin."
+msgstr "Недійсні дані вкладення: {0}. Вилучіть вкладення й додайте його знову."
+
+#: globalPlugins/mail/attachments.py:282
+#, python-brace-format
+msgid "Ek dosya boyutu okunamadı: {0}"
+msgstr "Не вдалося визначити розмір вкладеного файлу: {0}"
+
+#: globalPlugins/mail/attachments.py:286
+#, python-brace-format
+msgid "Ek dosya çok büyük: {0}. Tek ek en çok {1} olabilir."
+msgstr "Вкладений файл завеликий: {0}. Розмір одного вкладення не може перевищувати {1}."
+
+#: globalPlugins/mail/attachments.py:292
+#, python-brace-format
+msgid "Ek dosyaların toplam boyutu çok büyük. Toplam ek boyutu en çok {0} olabilir."
+msgstr "Загальний розмір вкладень завеликий. Він не може перевищувати {0}."
+
+#: globalPlugins/mail/body_sync.py:165
+msgid "E-posta yapısı sunucudan alınamadı."
+msgstr "Не вдалося отримати структуру листа із сервера."
+
+#: globalPlugins/mail/body_sync.py:170
+msgid "E-posta MIME yapısı çözümlenemedi; gövde boş olarak kaydedilmedi."
+msgstr "Не вдалося розібрати MIME-структуру листа; його текст не збережено як порожній."
+
+#: globalPlugins/mail/body_sync.py:183
+msgid "E-posta MIME yapısı ek indirmeden güvenle çözümlenemedi."
+msgstr "Не вдалося безпечно розібрати MIME-структуру листа без завантаження вкладень."
+
+#: globalPlugins/mail/body_sync.py:194
+#| msgid "EML dosya boyutu okunamadı."
+msgid "E-posta bölüm boyutu doğrulanamadı."
+msgstr "Не вдалося перевірити розмір частини листа."
+
+#: globalPlugins/mail/body_sync.py:196 globalPlugins/mail/body_sync.py:221
+#| msgid "Ayar yedeği güvenli boyut sınırını aşıyor."
+msgid "E-posta metni güvenli boyut sınırını aşıyor."
+msgstr "Текст листа перевищує безпечне обмеження розміру."
+
+#: globalPlugins/mail/body_sync.py:260
+#| msgid "E-posta metni çözümlenemedi; sonraki deneme için gövde boş olarak kaydedilmedi."
+msgid "E-posta metninin bazı bölümleri alınamadı; eksik içerik tamamlanmış olarak kaydedilmedi."
+msgstr "Не вдалося отримати деякі частини тексту листа; неповний вміст не збережено як повний."
+
+#: globalPlugins/mail/body_sync.py:270
+msgid "(Görsel veya biçimlendirilmiş içerik)"
+msgstr "(Зображення або форматований вміст)"
+
+#: globalPlugins/mail/body_sync.py:272
+msgid "(Metin içeriği bulunamadı)"
+msgstr "(Текстовий вміст не знайдено)"
+
+#: globalPlugins/mail/cache_limits.py:44
+msgid "E-posta önbelleği 5 GB güvenlik sınırına ulaştığı için yeni gövde kaydedilmedi."
+msgstr "Новий текст листа не збережено, оскільки кеш пошти досяг безпечного обмеження в 5 ГБ."
+
+#: globalPlugins/mail/cache_limits.py:50
+msgid "Diskte 512 MB güvenli boş alan kalmayacağı için yeni e-posta önbelleğe alınmadı."
+msgstr "Новий лист не кешовано, оскільки після цього на диску залишилося б менше ніж 512 МБ вільного місця."
+
+#: globalPlugins/mail/clipboard_helpers.py:53
+#: globalPlugins/mail/ui/compose_window.py:869
+msgid "Resim"
+msgstr "Зображення"
+
+#: globalPlugins/mail/config.py:108
+msgid "Normal"
+msgstr "Звичайний"
+
+#: globalPlugins/mail/config.py:109 globalPlugins/mail/ui/compose_window.py:428
+#: globalPlugins/mail/ui/compose_window.py:974
+msgid "Kalın"
+msgstr "Жирний"
+
+#: globalPlugins/mail/config.py:110 globalPlugins/mail/ui/compose_window.py:431
+#: globalPlugins/mail/ui/compose_window.py:977
+msgid "İtalik"
+msgstr "Курсив"
+
+#: globalPlugins/mail/config.py:111
+msgid "Kalın İtalik"
+msgstr "Жирний курсив"
+
+#: globalPlugins/mail/config.py:119 globalPlugins/mail/config.py:133
+msgid "Siyah"
+msgstr "Чорний"
+
+#: globalPlugins/mail/config.py:120 globalPlugins/mail/config.py:132
+msgid "Beyaz"
+msgstr "Білий"
+
+#: globalPlugins/mail/config.py:121 globalPlugins/mail/config.py:135
+msgid "Koyu Gri"
+msgstr "Темно-сірий"
+
+#: globalPlugins/mail/config.py:122
+msgid "Mavi"
+msgstr "Синій"
+
+#: globalPlugins/mail/config.py:123
+msgid "Kırmızı"
+msgstr "Червоний"
+
+#: globalPlugins/mail/config.py:124
+msgid "Yeşil"
+msgstr "Зелений"
+
+#: globalPlugins/mail/config.py:134
+msgid "Açık Gri"
+msgstr "Світло-сірий"
+
+#: globalPlugins/mail/config.py:136
+msgid "Açık Sarı"
+msgstr "Світло-жовтий"
+
+#: globalPlugins/mail/config.py:137
+msgid "Açık Mavi"
+msgstr "Світло-синій"
+
+#: globalPlugins/mail/config.py:276
+msgid "Kayıtlı uygulama şifresi Windows DPAPI ile çözüldü."
+msgstr "Збережений пароль додатка розшифровано за допомогою Windows DPAPI."
+
+#: globalPlugins/mail/config.py:280
+msgid "Eski düz metin uygulama şifresi alanı bulundu. Hesap yeniden kaydedildiğinde şifreli alana taşınmalıdır."
+msgstr "Виявлено старе поле з паролем додатка у відкритому тексті. Під час повторного збереження облікового запису пароль потрібно перенести до зашифрованого поля."
+
+#: globalPlugins/mail/config.py:282
+msgid "Kayıtlı uygulama şifresi bulunamadı."
+msgstr "Збережений пароль додатка не знайдено."
+
+#: globalPlugins/mail/config.py:365
+#: globalPlugins/mail/ui/signature_dialog.py:67
+msgid "İmza metni boş bırakılamaz."
+msgstr "Поле підпису не може залишатися порожнім."
+
+#: globalPlugins/mail/config.py:367
+#, python-brace-format
+msgid "İmza en fazla {0} karakter olabilir."
+msgstr "Підпис може містити максимум {0} символів."
+
+#: globalPlugins/mail/config.py:675 globalPlugins/mail/ui/main_window.py:857
+msgid "Yazı tipi boyutu yalnızca rakamlardan oluşmalıdır."
+msgstr "Розмір шрифту має складатися лише з цифр."
+
+#: globalPlugins/mail/config.py:677
+#, python-brace-format
+msgid "Yazı tipi boyutu {0} ile {1} arasında olmalıdır."
+msgstr "Розмір шрифту має бути від {0} до {1}."
+
+#: globalPlugins/mail/config.py:683
+msgid "Geçersiz yazı stili seçildi."
+msgstr "Вибрано недійсний стиль шрифту."
+
+#: globalPlugins/mail/config.py:689
+msgid "Geçersiz metin rengi seçildi."
+msgstr "Вибрано недійсний колір тексту."
+
+#: globalPlugins/mail/config.py:695
+msgid "Geçersiz arka plan rengi seçildi."
+msgstr "Вибрано недійсний колір фону."
+
+#: globalPlugins/mail/connection_diagnostics.py:41
+#: globalPlugins/mail/connection_diagnostics.py:44
+msgid "Şifre çözme"
+msgstr "Розшифрування"
+
+#: globalPlugins/mail/connection_diagnostics.py:41
+#: globalPlugins/mail/connection_diagnostics.py:70
+#: globalPlugins/mail/connection_diagnostics.py:82
+#: globalPlugins/mail/connection_diagnostics.py:87
+#: globalPlugins/mail/connection_diagnostics.py:96
+#: globalPlugins/mail/connection_diagnostics.py:104
+#: globalPlugins/mail/connection_diagnostics.py:119
+#: globalPlugins/mail/connection_diagnostics.py:158
+#: globalPlugins/mail/connection_diagnostics.py:164
+msgid "Başarısız"
+msgstr "Не вдалося"
+
+#: globalPlugins/mail/connection_diagnostics.py:43
+msgid "Şifre saklama biçimi"
+msgstr "Формат зберігання пароля"
+
+#: globalPlugins/mail/connection_diagnostics.py:43
+#: globalPlugins/mail/connection_diagnostics.py:72
+#: globalPlugins/mail/connection_diagnostics.py:100
+#: globalPlugins/mail/connection_diagnostics.py:126
+#: globalPlugins/mail/connection_diagnostics.py:133
+#: globalPlugins/mail/connection_diagnostics.py:154
+msgid "Uyarı"
+msgstr "Попередження"
+
+#: globalPlugins/mail/connection_diagnostics.py:44
+#: globalPlugins/mail/connection_diagnostics.py:80
+#: globalPlugins/mail/connection_diagnostics.py:84
+#: globalPlugins/mail/connection_diagnostics.py:94
+#: globalPlugins/mail/connection_diagnostics.py:102
+#: globalPlugins/mail/connection_diagnostics.py:117
+#: globalPlugins/mail/connection_diagnostics.py:124
+#: globalPlugins/mail/connection_diagnostics.py:131
+#: globalPlugins/mail/connection_diagnostics.py:141
+#: globalPlugins/mail/connection_diagnostics.py:147
+#: globalPlugins/mail/connection_diagnostics.py:156
+#: globalPlugins/mail/connection_diagnostics.py:162
+msgid "Başarılı"
+msgstr "Успішно"
+
+#: globalPlugins/mail/connection_diagnostics.py:49
+msgid "Sorun bulundu."
+msgstr "Виявлено проблему."
+
+#: globalPlugins/mail/connection_diagnostics.py:50
+msgid "Başarılı, ancak uyarı var."
+msgstr "Успішно, але є попередження."
+
+#: globalPlugins/mail/connection_diagnostics.py:51
+#| msgid "Başarılı"
+msgid "Başarılı."
+msgstr "Успішно."
+
+#: globalPlugins/mail/connection_diagnostics.py:52
+#: globalPlugins/mail/connection_diagnostics.py:53
+msgid "Sonuç kesin olarak doğrulanamadı."
+msgstr "Не вдалося остаточно підтвердити результат."
+
+#: globalPlugins/mail/connection_diagnostics.py:54
+#, python-brace-format
+msgid "Bağlantı denetimi tamamlandı. Sonuç: {0}"
+msgstr "Перевірку з’єднання завершено. Результат: {0}"
+
+#: globalPlugins/mail/connection_diagnostics.py:56
+#| msgid "Bağlantı kurulamadı. İnternet bağlantınızı, güvenlik duvarınızı ve kurum ağı ayarlarınızı denetleyin."
+msgid "Sorun varsa önce e-posta adresinizi, uygulama şifrenizi, internet bağlantınızı, güvenlik duvarınızı ve kurum ağı kısıtlamalarını denetleyin."
+msgstr "Якщо виникла проблема, спочатку перевірте адресу електронної пошти, пароль додатка, підключення до Інтернету, брандмауер та обмеження корпоративної мережі."
+
+#: globalPlugins/mail/connection_diagnostics.py:57
+msgid "Ayrıntılar:"
+msgstr "Докладні відомості:"
+
+#: globalPlugins/mail/connection_diagnostics.py:80
+msgid "Engelsiz Mail ayar dosyası NVDA yapılandırma klasöründe bulundu."
+msgstr "Файл налаштувань Доступної пошти знайдено в папці конфігурації NVDA."
+
+#: globalPlugins/mail/connection_diagnostics.py:80
+#: globalPlugins/mail/connection_diagnostics.py:82
+msgid "Ayar dosyası"
+msgstr "Файл налаштувань"
+
+#: globalPlugins/mail/connection_diagnostics.py:82
+msgid "Kayıtlı hesap bilgisi bulunamadı. Hesap menüsünden Bağlan seçeneğiyle hesap bilgilerinizi kaydedin."
+msgstr "Збережені дані облікового запису не знайдено. Виберіть «Підключитися» в меню «Обліковий запис», щоб зберегти їх."
+
+#: globalPlugins/mail/connection_diagnostics.py:84
+msgid "Geçici hesap bilgisi"
+msgstr "Тимчасові дані облікового запису"
+
+#: globalPlugins/mail/connection_diagnostics.py:84
+msgid "Bağlan penceresine yazılan e-posta adresi ve uygulama şifresi denetleniyor."
+msgstr "Перевіряються адреса електронної пошти й пароль додатка, введені у вікні «Підключитися»."
+
+#: globalPlugins/mail/connection_diagnostics.py:87
+#| msgid "Geçici hesap bilgisi"
+msgid "Kayıtlı hesap bilgisi"
+msgstr "Збережені дані облікового запису"
+
+#: globalPlugins/mail/connection_diagnostics.py:94
+msgid "Kayıtlı e-posta adresinin biçimi geçerli görünüyor."
+msgstr "Формат збереженої адреси електронної пошти, схоже, дійсний."
+
+#: globalPlugins/mail/connection_diagnostics.py:94
+#: globalPlugins/mail/connection_diagnostics.py:96
+#: globalPlugins/mail/ui/settings_dialogs.py:107
+msgid "E-posta adresi"
+msgstr "Адреса електронної пошти"
+
+#: globalPlugins/mail/connection_diagnostics.py:96
+msgid "E-posta adresi eksik veya geçersiz görünüyor. Örnek biçim: adiniz@gmail.com"
+msgstr "Адреса електронної пошти, схоже, неповна або недійсна. Приклад: name@gmail.com"
+
+#: globalPlugins/mail/connection_diagnostics.py:100
+msgid "Uygulama şifresi kısa görünüyor. Google uygulama şifreleri 16 karakterden oluşur."
+msgstr "Пароль додатка, схоже, закороткий. Паролі додатків Google складаються з 16 символів."
+
+#: globalPlugins/mail/connection_diagnostics.py:100
+#: globalPlugins/mail/connection_diagnostics.py:102
+#: globalPlugins/mail/connection_diagnostics.py:104
+msgid "Uygulama şifresi"
+msgstr "Пароль додатка"
+
+#: globalPlugins/mail/connection_diagnostics.py:102
+msgid "Uygulama şifresi okunabildi ve denetim için hazırlandı."
+msgstr "Пароль додатка прочитано й підготовлено до перевірки."
+
+#: globalPlugins/mail/connection_diagnostics.py:104
+msgid "Kayıtlı uygulama şifresi okunamadı veya boş. Hesap bilgilerini yeniden kaydetmeniz gerekebilir."
+msgstr "Не вдалося прочитати збережений пароль додатка або він порожній. Можливо, потрібно повторно зберегти дані облікового запису."
+
+#: globalPlugins/mail/connection_diagnostics.py:117
+#: globalPlugins/mail/connection_diagnostics.py:119
+msgid "Gmail IMAP 993 TCP erişimi"
+msgstr "Доступ до Gmail IMAP через TCP-порт 993"
+
+#: globalPlugins/mail/connection_diagnostics.py:117
+#: globalPlugins/mail/connection_diagnostics.py:124
+#: globalPlugins/mail/connection_diagnostics.py:131
+#, python-brace-format
+msgid "{0}:{1} adresine TCP bağlantısı başlatılabildi."
+msgstr "Вдалося ініціювати TCP-з’єднання з адресою {0}:{1}."
+
+#: globalPlugins/mail/connection_diagnostics.py:124
+#: globalPlugins/mail/connection_diagnostics.py:126
+msgid "Gmail SMTP 465 TCP erişimi"
+msgstr "Доступ до Gmail SMTP через TCP-порт 465"
+
+#: globalPlugins/mail/connection_diagnostics.py:131
+#: globalPlugins/mail/connection_diagnostics.py:133
+msgid "Gmail SMTP 587 TCP erişimi"
+msgstr "Доступ до Gmail SMTP через TCP-порт 587"
+
+#: globalPlugins/mail/connection_diagnostics.py:141
+msgid "IMAP kullanıcı doğrulaması"
+msgstr "Автентифікація користувача IMAP"
+
+#: globalPlugins/mail/connection_diagnostics.py:141
+msgid "Gmail IMAP sunucusu e-posta adresini ve uygulama şifresini kabul etti."
+msgstr "Сервер IMAP Gmail прийняв адресу електронної пошти й пароль додатка."
+
+#: globalPlugins/mail/connection_diagnostics.py:145
+msgid "Gmail klasör listesi alınamadı."
+msgstr "Не вдалося отримати список папок Gmail."
+
+#: globalPlugins/mail/connection_diagnostics.py:147
+msgid "Gmail klasör listesi"
+msgstr "Список папок Gmail"
+
+#: globalPlugins/mail/connection_diagnostics.py:147
+#, python-brace-format
+msgid "Klasör listesi okundu. Tanınan özel arşiv klasörü sayısı: {0}. Sistem klasörleri aşağıda tek tek seçilerek denetlenecek."
+msgstr "Список папок прочитано. Розпізнано власних папок архіву: {0}. Нижче системні папки буде перевірено по черзі шляхом їх вибору."
+
+#: globalPlugins/mail/connection_diagnostics.py:154
+msgid "Klasör seçilemedi. Gmail hesabınızda bu klasör farklı adla görünüyor olabilir."
+msgstr "Не вдалося вибрати папку. У вашому обліковому записі Gmail вона може мати іншу назву."
+
+#: globalPlugins/mail/connection_diagnostics.py:154
+#: globalPlugins/mail/connection_diagnostics.py:156
+#, python-brace-format
+msgid "{0} klasörü"
+msgstr "Папка «{0}»"
+
+#: globalPlugins/mail/connection_diagnostics.py:156
+msgid "Klasör seçilebildi."
+msgstr "Вдалося вибрати папку."
+
+#: globalPlugins/mail/connection_diagnostics.py:158
+msgid "IMAP denetimi"
+msgstr "Перевірка IMAP"
+
+#: globalPlugins/mail/connection_diagnostics.py:162
+msgid "SMTP kullanıcı doğrulaması"
+msgstr "Автентифікація користувача SMTP"
+
+#: globalPlugins/mail/connection_diagnostics.py:162
+#, python-brace-format
+msgid "Gmail SMTP sunucusu e-posta adresini ve uygulama şifresini kabul etti. Kullanılan yöntem: {0}. Denetim sırasında e-posta gönderilmedi."
+msgstr "Сервер SMTP Gmail прийняв адресу електронної пошти й пароль додатка. Використаний спосіб: {0}. Під час перевірки листи не надсилалися."
+
+#: globalPlugins/mail/connection_diagnostics.py:164
+msgid "SMTP denetimi"
+msgstr "Перевірка SMTP"
+
+#: globalPlugins/mail/contacts.py:161
+#: globalPlugins/mail/ui/contacts_window.py:76
+#: globalPlugins/mail/ui/settings_dialogs.py:190
+msgid "Lütfen geçerli bir e-posta adresi yazın."
+msgstr "Введіть дійсну адресу електронної пошти."
+
+#: globalPlugins/mail/contacts.py:188
+#, python-brace-format
+msgid "Kişi sayısı sınırına ({0}) ulaşıldı. Yeni kişi eklemek için önce bazı kişileri silin."
+msgstr "Досягнуто обмеження кількості контактів ({0}). Щоб додати новий контакт, спочатку видаліть деякі наявні."
+
+#: globalPlugins/mail/conversation.py:48
+#: globalPlugins/mail/gmail_actions.py:129
+#: globalPlugins/mail/mailbox_loader.py:72
+#: globalPlugins/mail/mailbox_loader.py:73
+#: globalPlugins/mail/mailbox_loader.py:216
+#: globalPlugins/mail/mailbox_loader.py:217
+msgid "[Okunmadı] "
+msgstr "[Непрочитане] "
+
+#: globalPlugins/mail/conversation.py:50
+#, python-brace-format
+msgid "{0} okunmamış, "
+msgstr "Непрочитаних: {0}, "
+
+#: globalPlugins/mail/conversation.py:51
+#, python-brace-format
+msgid "{0}{1}, {2} e-posta"
+msgstr "{0}{1}, листів: {2}"
+
+#: globalPlugins/mail/draft_service.py:45 globalPlugins/mail/imap_client.py:54
+#: globalPlugins/mail/ui/compose_window.py:1428
+msgid "Hesap bilgileri eksik."
+msgstr "Неповні дані облікового запису."
+
+#: globalPlugins/mail/draft_service.py:67
+msgid "Eski taslağın klasörü doğrulanamadı; eski taslak korundu."
+msgstr "Не вдалося перевірити папку попередньої чернетки; чернетку збережено."
+
+#: globalPlugins/mail/draft_service.py:88
+#: globalPlugins/mail/draft_service.py:93
+#: globalPlugins/mail/draft_service.py:104
+#: globalPlugins/mail/draft_service.py:109
+#| msgid "Gönderim sonucu doğrulanamadı. E-posta gönderilmiş olabilir. Yeniden göndermeden önce Gönderilen E-postalar klasörünü denetleyin."
+msgid "Taslak kaydının sonucu doğrulanamadı. Yeniden kaydetmeden önce Taslaklar klasörünü denetleyin."
+msgstr "Не вдалося підтвердити збереження чернетки. Перед повторним збереженням перевірте папку «Чернетки»."
+
+#: globalPlugins/mail/draft_service.py:114
+msgid "Taslak, Gmail'in Taslaklar klasörüne kaydedilemedi."
+msgstr "Не вдалося зберегти чернетку в папці «Чернетки» Gmail."
+
+#: globalPlugins/mail/draft_service.py:128
+msgid "Taslak Gmail'e eklendi ancak ileti kimliği doğrulanamadı; önceki taslak korundu."
+msgstr "Чернетку додано до Gmail, але не вдалося підтвердити ідентифікатор повідомлення; попередню чернетку збережено."
+
+#: globalPlugins/mail/draft_service.py:130
+#| msgid "Taslak, Gmail'in Taslaklar klasörüne kaydedilemedi."
+msgid "Taslak eklendi ancak Taslaklar klasörü doğrulanamadı."
+msgstr "Чернетку додано, але не вдалося підтвердити папку «Чернетки»."
+
+#: globalPlugins/mail/draft_service.py:133
+msgid "Taslak eklendi ancak klasör kimliği doğrulanamadı; önceki taslak korundu."
+msgstr "Чернетку додано, але не вдалося підтвердити ідентифікатор папки; попередню чернетку збережено."
+
+#: globalPlugins/mail/draft_service.py:135
+msgid "Taslak eklendi ancak Gmail taslak kimliği doğrulanamadı; önceki taslak korundu."
+msgstr "Чернетку додано, але не вдалося підтвердити її ідентифікатор у Gmail; попередню чернетку збережено."
+
+#: globalPlugins/mail/draft_service.py:138
+msgid "Taslak Gmail'e eklendi ancak benzersiz kimliği doğrulanamadı; önceki taslak korundu."
+msgstr "Чернетку додано до Gmail, але не вдалося підтвердити її унікальний ідентифікатор; попередню чернетку збережено."
+
+#: globalPlugins/mail/draft_service.py:142
+msgid "Taslak Gmail'e eklendi ancak Gmail ileti kimliği alınamadı; önceki taslak korundu."
+msgstr "Чернетку додано до Gmail, але не вдалося отримати ідентифікатор повідомлення Gmail; попередню чернетку збережено."
+
+#: globalPlugins/mail/draft_service.py:152
+msgid "Önceki taslak kimliği değişti; silinmedi."
+msgstr "Ідентифікатор попередньої чернетки змінився; її не видалено."
+
+#: globalPlugins/mail/draft_service.py:154
+msgid "Önceki taslak aranamadı; silinmedi."
+msgstr "Не вдалося знайти попередню чернетку; її не видалено."
+
+#: globalPlugins/mail/draft_service.py:159
+msgid "Önceki taslağın Gmail kimliği değişti; silinmedi."
+msgstr "Ідентифікатор Gmail попередньої чернетки змінився; її не видалено."
+
+#: globalPlugins/mail/draft_service.py:160
+msgid "Önceki taslak silinemedi."
+msgstr "Не вдалося видалити попередню чернетку."
+
+#: globalPlugins/mail/draft_service.py:162
+msgid "Önceki taslağın silinme sonucu doğrulanamadı."
+msgstr "Не вдалося підтвердити видалення попередньої чернетки."
+
+#: globalPlugins/mail/draft_service.py:164
+msgid "Önceki taslak hâlâ görünüyor."
+msgstr "Попередня чернетка все ще є в списку."
+
+#: globalPlugins/mail/folder_counts.py:28
+#: globalPlugins/mail/ui/search_dialog.py:77
+msgid "Klasör"
+msgstr "Папка"
+
+#: globalPlugins/mail/folder_counts.py:33
+#, python-brace-format
+msgid "{0} klasörü hazır."
+msgstr "Папка «{0}» готова."
+
+#: globalPlugins/mail/folder_counts.py:36
+#: globalPlugins/mail/folder_counts.py:66
+#, python-brace-format
+msgid "Toplam {0} e-posta, {1} okunmamış."
+msgstr "Усього листів: {0}, непрочитаних: {1}."
+
+#: globalPlugins/mail/folder_counts.py:38
+#, python-brace-format
+msgid "Toplam {0} e-posta. Okunmamış e-posta yok."
+msgstr "Усього листів: {0}. Непрочитаних листів немає."
+
+#: globalPlugins/mail/folder_counts.py:40
+#: globalPlugins/mail/folder_counts.py:67
+#, python-brace-format
+msgid "Toplam {0} e-posta."
+msgstr "Усього листів: {0}."
+
+#: globalPlugins/mail/folder_counts.py:42
+#: globalPlugins/mail/folder_counts.py:69
+#, python-brace-format
+msgid "{0} okunmamış e-posta var."
+msgstr "Непрочитаних листів: {0}."
+
+#: globalPlugins/mail/folder_counts.py:46
+#, python-brace-format
+msgid "{0} e-posta listelendi."
+msgstr "Листів у списку: {0}."
+
+#: globalPlugins/mail/folder_counts.py:48
+msgid "Gösterilecek e-posta yok."
+msgstr "Немає листів для показу."
+
+#: globalPlugins/mail/folder_counts.py:63
+msgid "E-posta yok."
+msgstr "Листів немає."
+
+#: globalPlugins/mail/folders.py:41
+msgid "Gelen Kutusu"
+msgstr "Вхідні"
+
+#: globalPlugins/mail/folders.py:42
+msgid "Tüm Postalar"
+msgstr "Уся пошта"
+
+#: globalPlugins/mail/folders.py:43
+msgid "Gönderilen E-postalar"
+msgstr "Надіслані"
+
+#: globalPlugins/mail/folders.py:44
+msgid "Taslaklar"
+msgstr "Чернетки"
+
+#: globalPlugins/mail/folders.py:45
+msgid "Çöp Kutusu"
+msgstr "Кошик"
+
+#: globalPlugins/mail/folders.py:46
+msgid "Spam"
+msgstr "Спам"
+
+#: globalPlugins/mail/folders.py:126
+#: globalPlugins/mail/ui/archive_actions.py:268
+msgid "Arşiv adı boş olamaz."
+msgstr "Назва архіву не може бути порожньою."
+
+#: globalPlugins/mail/folders.py:128
+msgid "Arşiv adı çok uzun. Lütfen en çok 80 karakterlik bir ad yazın."
+msgstr "Назва архіву задовга. Введіть не більше 80 символів."
+
+#: globalPlugins/mail/folders.py:130
+msgid "Arşiv adında satır sonu, sekme veya denetim karakteri bulunamaz."
+msgstr "Назва архіву не може містити символи нового рядка, табуляції чи керівні символи."
+
+#: globalPlugins/mail/folders.py:132
+msgid "Lütfen harf veya rakam içeren geçerli bir arşiv adı yazın."
+msgstr "Введіть дійсну назву архіву, яка містить літери або цифри."
+
+#: globalPlugins/mail/folders.py:134
+msgid "Arşiv adında eğik çizgi veya ters eğik çizgi kullanılamaz."
+msgstr "Назва архіву не може містити скісну чи зворотну скісну риску."
+
+#: globalPlugins/mail/folders.py:136
+msgid "Arşiv adında çift tırnak kullanılamaz."
+msgstr "Назва архіву не може містити подвійні лапки."
+
+#: globalPlugins/mail/folders.py:142
+msgid "Bu ad Gmail sistem klasörü için ayrılmıştır. Lütfen farklı bir arşiv adı yazın."
+msgstr "Цю назву зарезервовано для системної папки Gmail. Введіть іншу назву архіву."
+
+#: globalPlugins/mail/folders.py:148
+msgid "Bu adla bir arşiv klasörü zaten var."
+msgstr "Папка архіву з такою назвою вже існує."
+
+#: globalPlugins/mail/gmail_actions.py:130
+msgid "Okunmadı - "
+msgstr "Непрочитане — "
+
+#: globalPlugins/mail/header_sync.py:55
+#| msgid "Klasör UIDVALIDITY bilgisi alınamadığı için güvenli eşitleme başlatılamadı."
+msgid "Klasör UIDVALIDITY bilgisi doğrulanamadı."
+msgstr "Не вдалося підтвердити UIDVALIDITY папки."
+
+#: globalPlugins/mail/header_sync.py:59
+#| msgid "E-posta başlıkları sunucudan alınamadı."
+msgid "E-posta başlığı sunucudan alınamadı."
+msgstr "Не вдалося отримати заголовок листа із сервера."
+
+#: globalPlugins/mail/header_sync.py:62
+#| msgid "E-posta kalıcı silme için işaretlenemedi."
+msgid "E-posta başlığı istenen UID ile eşleşmedi."
+msgstr "Заголовок листа не відповідає запитаному UID."
+
+#: globalPlugins/mail/header_sync.py:210
+msgid "Klasör UIDVALIDITY bilgisi alınamadığı için güvenli eşitleme başlatılamadı."
+msgstr "Не вдалося розпочати безпечну синхронізацію, оскільки не отримано UIDVALIDITY папки."
+
+#: globalPlugins/mail/header_sync.py:214
+msgid "E-posta UID listesi alınamadı."
+msgstr "Не вдалося отримати список UID листів."
+
+#: globalPlugins/mail/header_sync.py:237
+msgid "E-posta durum bayrakları sunucudan alınamadı."
+msgstr "Не вдалося отримати прапорці стану листів із сервера."
+
+#: globalPlugins/mail/header_sync.py:240
+msgid "Bazı e-posta durumları sunucudan eksik döndü."
+msgstr "Сервер не повернув деякі стани листів."
+
+#: globalPlugins/mail/header_sync.py:261
+msgid "E-posta başlıkları sunucudan alınamadı."
+msgstr "Не вдалося отримати заголовки листів із сервера."
+
+#: globalPlugins/mail/header_sync.py:265
+msgid "Bazı e-posta başlıkları sunucudan eksik döndü; eşitleme daha sonra sürdürülecek."
+msgstr "Сервер не повернув деякі заголовки листів; синхронізацію буде продовжено пізніше."
+
+#: globalPlugins/mail/imap_client.py:66 globalPlugins/mail/imap_client.py:70
+msgid "Gmail hesabına giriş yapılamadı. E-posta adresi veya uygulama şifresi hatalı olabilir."
+msgstr "Не вдалося ввійти в обліковий запис Gmail. Можливо, адреса електронної пошти або пароль додатка неправильні."
+
+#: globalPlugins/mail/imap_client.py:73
+msgid "IMAP sunucusu zamanında yanıt vermedi. İnternet bağlantınızı veya kurum ağı kısıtlamalarını denetleyin."
+msgstr "Сервер IMAP не відповів вчасно. Перевірте підключення до Інтернету або обмеження корпоративної мережі."
+
+#: globalPlugins/mail/imap_client.py:76
+msgid "IMAP sunucusuyla güvenli bağlantı kurulamadı. Kurum ağı, güvenlik yazılımı veya sertifika denetimi bağlantıyı kesiyor olabilir."
+msgstr "Не вдалося встановити безпечне з’єднання із сервером IMAP. Можливо, з’єднання переривають корпоративна мережа, захисне ПЗ або перевірка сертифіката."
+
+#: globalPlugins/mail/imap_client.py:79
+msgid "IMAP sunucusuna bağlantı kurulamadı. İnternet bağlantınızı, güvenlik duvarınızı veya kurum ağı ayarlarınızı denetleyin."
+msgstr "Не вдалося підключитися до сервера IMAP. Перевірте підключення до Інтернету, брандмауер або налаштування корпоративної мережі."
+
+#: globalPlugins/mail/imap_client.py:162
+msgid "IMAP sunucu yetenekleri alınamadı."
+msgstr "Не вдалося отримати відомості про можливості сервера IMAP."
+
+#: globalPlugins/mail/imap_client.py:171
+msgid "Gmail etiket desteği algılanamadı. Güvenli taşıma, arşivleme veya Çöp Kutusuna taşıma işlemi yapılamadı. Lütfen bağlantıyı denetleyin ve hesabın Gmail IMAP desteğini denetleyin."
+msgstr "Не виявлено підтримки міток Gmail. Неможливо безпечно перемістити, архівувати або перемістити листи в кошик. Перевірте з’єднання та підтримку Gmail IMAP в обліковому записі."
+
+#: globalPlugins/mail/imap_client.py:186
+msgid "Geçersiz e-posta kimliği algılandı. İşlem güvenlik nedeniyle durduruldu."
+msgstr "Виявлено недійсний ідентифікатор листа. Дію зупинено з міркувань безпеки."
+
+#: globalPlugins/mail/imap_client.py:200
+msgid "İşlem yapılacak e-posta bulunamadı."
+msgstr "Не знайдено листа для виконання дії."
+
+#: globalPlugins/mail/imap_client.py:204
+msgid "Geçersiz Gmail etiket işlemi."
+msgstr "Недійсна дія з міткою Gmail."
+
+#: globalPlugins/mail/imap_client.py:220
+msgid "Kaynak klasörden kaldırılacak e-posta bulunamadı."
+msgstr "Не знайдено листа, який потрібно вилучити з вихідної папки."
+
+#: globalPlugins/mail/imap_client.py:222
+msgid "E-postalar kaynak klasörden kaldırılmak üzere işaretlenemedi."
+msgstr "Не вдалося позначити листи для вилучення з вихідної папки."
+
+#: globalPlugins/mail/imap_client.py:237
+#: globalPlugins/mail/ui/delete_actions.py:354
+#: globalPlugins/mail/ui/delete_actions.py:383
+msgid "Silinecek e-posta bulunamadı."
+msgstr "Не знайдено листа для видалення."
+
+#: globalPlugins/mail/imap_client.py:239
+msgid "E-posta kalıcı silme için işaretlenemedi."
+msgstr "Не вдалося позначити лист для остаточного видалення."
+
+#: globalPlugins/mail/imap_client.py:267 globalPlugins/mail/imap_client.py:271
+msgid "Kalıcı silinecek e-posta bulunamadı."
+msgstr "Не знайдено листа для остаточного видалення."
+
+#: globalPlugins/mail/imap_client.py:273
+msgid "E-postaların Gmail ileti kimlikleri alınamadı."
+msgstr "Не вдалося отримати ідентифікатори повідомлень Gmail."
+
+#: globalPlugins/mail/imap_client.py:282
+msgid "E-postaların Gmail ileti kimliği doğrulanamadı. Kalıcı silme güvenlik nedeniyle durduruldu."
+msgstr "Не вдалося підтвердити ідентифікатор повідомлення Gmail. Остаточне видалення зупинено з міркувань безпеки."
+
+#: globalPlugins/mail/imap_client.py:308
+msgid "Çöp Kutusu kalıcı silme için açılamadı."
+msgstr "Не вдалося відкрити кошик для остаточного видалення."
+
+#: globalPlugins/mail/imap_client.py:317
+msgid "E-posta Çöp Kutusunda kalıcı silme için bulunamadı."
+msgstr "У кошику не знайдено листа для остаточного видалення."
+
+#: globalPlugins/mail/imap_client.py:325
+msgid "E-posta Çöp Kutusunda doğrulanamadı. Kalıcı silme güvenlik nedeniyle tamamlanmadı."
+msgstr "Не вдалося підтвердити наявність листа в кошику. Остаточне видалення не завершено з міркувань безпеки."
+
+#: globalPlugins/mail/imap_client.py:486
+msgid "Geçersiz e-posta kimliği algılandı."
+msgstr "Виявлено недійсний ідентифікатор листа."
+
+#: globalPlugins/mail/imap_client.py:490 globalPlugins/mail/imap_client.py:492
+msgid "E-posta boyut sınırı geçersiz."
+msgstr "Недійсне обмеження розміру листа."
+
+#: globalPlugins/mail/imap_client.py:495
+#, python-brace-format
+msgid "{0} boyutu alınamadı."
+msgstr "Не вдалося отримати розмір {0}."
+
+#: globalPlugins/mail/imap_client.py:504
+#, python-brace-format
+msgid "{0} çok büyük. Bu işlem için en çok {1:.1f} MB boyutunda e-posta işlenebilir. E-postayı Gmail web arayüzünden veya başka bir posta istemcisinden açmayı deneyin."
+msgstr "{0} завеликий. Для цієї дії можна обробити лист розміром не більше {1:.1f} МБ. Спробуйте відкрити лист у вебінтерфейсі Gmail або іншому поштовому клієнті."
+
+#: globalPlugins/mail/imap_client.py:507
+#, python-brace-format
+msgid "{0} boyutu doğrulanamadı. İşlem güvenlik nedeniyle durduruldu."
+msgstr "Не вдалося підтвердити розмір {0}. Дію зупинено з міркувань безпеки."
+
+#: globalPlugins/mail/mailbox_loader.py:63
+#: globalPlugins/mail/mailbox_loader.py:206
+#: globalPlugins/mail/mailbox_loader.py:207
+#: globalPlugins/mail/message_parser.py:64
+#: globalPlugins/mail/message_parser.py:139
+#: globalPlugins/mail/ui/main_window.py:210
+#: globalPlugins/mail/ui/message_actions.py:233
+#: globalPlugins/mail/ui/message_actions.py:429
+#: globalPlugins/mail/ui/message_actions.py:436
+#: globalPlugins/mail/ui/message_actions.py:509
+#: globalPlugins/mail/ui/message_actions.py:515
+#: globalPlugins/mail/ui/message_actions.py:623
+#: globalPlugins/mail/ui/message_actions.py:656
+#: globalPlugins/mail/ui/message_actions.py:668
+#: globalPlugins/mail/ui/message_actions.py:832
+#: globalPlugins/mail/ui/message_actions.py:838
+#: globalPlugins/mail/ui/message_view.py:93
+#: globalPlugins/mail/ui/search_dialog.py:191
+msgid "Bilinmiyor"
+msgstr "Невідомо"
+
+#: globalPlugins/mail/mailbox_loader.py:66
+#: globalPlugins/mail/mailbox_loader.py:210
+msgid "Alıcı yok"
+msgstr "Немає одержувача"
+
+#: globalPlugins/mail/mailbox_loader.py:80
+#: globalPlugins/mail/mailbox_loader.py:245
+#: globalPlugins/mail/ui/message_actions.py:187
+#: globalPlugins/mail/ui/message_actions.py:244
+#: globalPlugins/mail/ui/message_actions.py:443
+#: globalPlugins/mail/ui/message_actions.py:522
+#: globalPlugins/mail/ui/message_actions.py:673
+#: globalPlugins/mail/ui/message_actions.py:849
+msgid "Konusuz"
+msgstr "Без теми"
+
+#: globalPlugins/mail/mailbox_loader.py:128
+#: globalPlugins/mail/ui/message_actions.py:279
+#: globalPlugins/mail/ui/message_actions.py:489
+#: globalPlugins/mail/ui/message_actions.py:728
+#: globalPlugins/mail/ui/message_actions.py:876
+msgid "Seçili klasör açılamadı."
+msgstr "Не вдалося відкрити вибрану папку."
+
+#: globalPlugins/mail/mailbox_loader.py:131
+msgid "E-posta listesi alınamadı."
+msgstr "Не вдалося отримати список листів."
+
+#: globalPlugins/mail/notifications.py:140
+msgid "Yeni e-postanız var."
+msgstr "У вас новий лист."
+
+#: globalPlugins/mail/notifications.py:142
+#, python-brace-format
+msgid "{0} yeni e-postanız var."
+msgstr "Нових листів: {0}."
+
+#: globalPlugins/mail/notifications.py:147
+#, python-brace-format
+msgid "Gönderen: {0}."
+msgstr "Відправник: {0}."
+
+#: globalPlugins/mail/notifications.py:154
+#, python-brace-format
+msgid "Konu: {0}."
+msgstr "Тема: {0}."
+
+#: globalPlugins/mail/pending_deletions.py:621
+msgid "Toplu işlem için kaynak klasör açılamadı."
+msgstr "Не вдалося відкрити вихідну папку для пакетної обробки."
+
+#: globalPlugins/mail/pending_deletions.py:624
+msgid "Toplu işlem için UIDVALIDITY alınamadı."
+msgstr "Не вдалося отримати UIDVALIDITY для пакетної обробки."
+
+#: globalPlugins/mail/pending_deletions.py:626
+msgid "Toplu işlem için klasör içeriği alınamadı."
+msgstr "Не вдалося отримати вміст папки для пакетної обробки."
+
+#: globalPlugins/mail/pending_deletions.py:780
+msgid "Silme için klasör açılamadı."
+msgstr "Не вдалося відкрити папку для видалення."
+
+#: globalPlugins/mail/pending_deletions.py:783
+msgid "E-posta sunucuda aranamadı."
+msgstr "Не вдалося знайти лист на сервері."
+
+#: globalPlugins/mail/pending_deletions.py:793
+msgid "Silme kuyruğundaki UID artık güvenle doğrulanamıyor; işlem durduruldu."
+msgstr "UID у черзі видалення більше не можна безпечно підтвердити; дію зупинено."
+
+#: globalPlugins/mail/pending_deletions.py:807
+msgid "Çöp Kutusu açılamadı."
+msgstr "Не вдалося відкрити кошик."
+
+#: globalPlugins/mail/pending_deletions.py:809
+msgid "Çöp Kutusu denetlenemedi."
+msgstr "Не вдалося перевірити кошик."
+
+#: globalPlugins/mail/pending_deletions.py:924
+msgid "Silinecek e-posta kaynak klasörde bulunamadı."
+msgstr "У вихідній папці не знайдено листа для видалення."
+
+#: globalPlugins/mail/pending_deletions.py:938
+msgid "Kalıcı silme için Gmail ileti kimliği bulunamadı."
+msgstr "Не знайдено ідентифікатора повідомлення Gmail для остаточного видалення."
+
+#: globalPlugins/mail/pending_deletions.py:951
+msgid "E-posta kalıcı silme için henüz Çöp Kutusunda doğrulanamadı."
+msgstr "Ще не вдалося підтвердити наявність листа в кошику для остаточного видалення."
+
+#: globalPlugins/mail/security.py:34
+msgid "Windows DPAPI bu ortamda kullanılamıyor."
+msgstr "Windows DPAPI недоступний у цьому середовищі."
+
+#: globalPlugins/mail/security.py:117
+msgid "Uygulama şifresi desteklenmeyen bir biçimde saklanmış."
+msgstr "Пароль додатка збережено в непідтримуваному форматі."
+
+#: globalPlugins/mail/security.py:122
+msgid "Kayıtlı uygulama şifresi okunamadı."
+msgstr "Не вдалося прочитати збережений пароль додатка."
+
+#: globalPlugins/mail/settings_backup.py:47
+msgid "Ayar dosyasının içeriği geçerli değil."
+msgstr "Недійсний вміст файлу налаштувань."
+
+#: globalPlugins/mail/settings_backup.py:55
+msgid "Kayıtlı uygulama şifresi yedekleme için çözülemedi."
+msgstr "Не вдалося розшифрувати збережений пароль додатка для резервного копіювання."
+
+#: globalPlugins/mail/settings_backup.py:67
+msgid "Dışa aktarılacak bir Engelsiz Mail ayar dosyası bulunamadı."
+msgstr "Не знайдено файлу налаштувань Доступної пошти для експорту."
+
+#: globalPlugins/mail/settings_backup.py:70
+msgid "Dışa aktarılacak geçerli ayar bulunamadı."
+msgstr "Не знайдено дійсних налаштувань для експорту."
+
+#: globalPlugins/mail/settings_backup.py:84
+msgid "Yedek dosyası için geçerli bir konum seçilmedi."
+msgstr "Не вибрано дійсного розташування файлу резервної копії."
+
+#: globalPlugins/mail/settings_backup.py:90
+msgid "Yedek dosyasının kaydedileceği klasör bulunamadı."
+msgstr "Не знайдено папки для збереження резервної копії."
+
+#: globalPlugins/mail/settings_backup.py:94
+msgid "Ayar yedeği güvenli boyut sınırını aşıyor."
+msgstr "Резервна копія налаштувань перевищує безпечне обмеження розміру."
+
+#: globalPlugins/mail/settings_backup.py:106
+msgid "Ayar yedeği oluşturulamadı."
+msgstr "Не вдалося створити резервну копію налаштувань."
+
+#: globalPlugins/mail/settings_backup.py:118
+msgid "Bir ayar yedeği seçilmedi."
+msgstr "Не вибрано резервної копії налаштувань."
+
+#: globalPlugins/mail/settings_backup.py:121
+msgid "Seçilen yedek dosyası bulunamadı."
+msgstr "Не знайдено вибраного файлу резервної копії."
+
+#: globalPlugins/mail/settings_backup.py:124
+msgid "Seçilen yedek dosyası güvenli boyut sınırını aşıyor."
+msgstr "Вибраний файл резервної копії перевищує безпечне обмеження розміру."
+
+#: globalPlugins/mail/settings_backup.py:128
+msgid "Bu dosya geçerli bir Engelsiz Mail ayar yedeği değil."
+msgstr "Цей файл не є дійсною резервною копією налаштувань Доступної пошти."
+
+#: globalPlugins/mail/settings_backup.py:131
+msgid "Yedekteki ayar dosyası güvenli boyut sınırını aşıyor."
+msgstr "Файл налаштувань у резервній копії перевищує безпечне обмеження розміру."
+
+#: globalPlugins/mail/settings_backup.py:136
+msgid "Seçilen ZIP yedeği okunamadı veya bozuk."
+msgstr "Не вдалося прочитати вибрану резервну копію ZIP або її пошкоджено."
+
+#: globalPlugins/mail/settings_backup.py:141
+msgid "Yedekteki ayar dosyası okunamadı veya bozuk."
+msgstr "Не вдалося прочитати файл налаштувань у резервній копії або його пошкоджено."
+
+#: globalPlugins/mail/settings_backup.py:147
+msgid "Yedek içeriği geçerli değil."
+msgstr "Недійсний вміст резервної копії."
+
+#: globalPlugins/mail/settings_backup.py:149
+msgid "Bu ZIP dosyası Engelsiz Mail ayar yedeği değil."
+msgstr "Цей ZIP-файл не є резервною копією налаштувань Доступної пошти."
+
+#: globalPlugins/mail/settings_backup.py:153
+msgid "Yedek sürümü okunamadı."
+msgstr "Не вдалося прочитати версію резервної копії."
+
+#: globalPlugins/mail/settings_backup.py:155
+msgid "Bu ayar yedeğinin sürümü desteklenmiyor."
+msgstr "Версія цієї резервної копії налаштувань не підтримується."
+
+#: globalPlugins/mail/settings_backup.py:159
+msgid "Yedekte geçerli bir ayar bölümü bulunamadı."
+msgstr "У резервній копії не знайдено дійсного розділу налаштувань."
+
+#: globalPlugins/mail/settings_backup.py:163
+msgid "Ayar şema sürümü okunamadı."
+msgstr "Не вдалося прочитати версію схеми налаштувань."
+
+#: globalPlugins/mail/settings_backup.py:165
+msgid "Yedek, bu Engelsiz Mail sürümünden daha yeni ayarlar içeriyor."
+msgstr "Резервна копія містить налаштування новішої версії Доступної пошти."
+
+#: globalPlugins/mail/settings_backup.py:172
+msgid "Yedekteki e-posta adresi geçerli değil."
+msgstr "Недійсна адреса електронної пошти в резервній копії."
+
+#: globalPlugins/mail/settings_backup.py:174
+msgid "Yedekteki uygulama şifresi geçerli değil."
+msgstr "Недійсний пароль додатка в резервній копії."
+
+#: globalPlugins/mail/settings_backup.py:179
+msgid "Uygulama şifresi bu bilgisayar için şifrelenemedi."
+msgstr "Не вдалося зашифрувати пароль додатка для цього комп’ютера."
+
+#: globalPlugins/mail/settings_backup.py:191
+msgid "İçe aktarılan ayarlar kaydedilemedi."
+msgstr "Не вдалося зберегти імпортовані налаштування."
+
+#: globalPlugins/mail/smtp_client.py:39
+msgid "SMTP kullanıcı doğrulaması başarısız oldu. E-posta adresi veya uygulama şifresi hatalı olabilir."
+msgstr "Не вдалося автентифікувати користувача SMTP. Можливо, адреса електронної пошти або пароль додатка неправильні."
+
+#: globalPlugins/mail/smtp_client.py:41
+msgid "SMTP sunucusu alıcı adreslerini kabul etmedi. Alıcı adreslerini denetleyin."
+msgstr "Сервер SMTP не прийняв адреси одержувачів. Перевірте їх."
+
+#: globalPlugins/mail/smtp_client.py:43
+msgid "SMTP sunucusu gönderen adresini kabul etmedi. Hesap bilgilerini denetleyin."
+msgstr "Сервер SMTP не прийняв адресу відправника. Перевірте дані облікового запису."
+
+#: globalPlugins/mail/smtp_client.py:45
+msgid "SMTP sunucusu e-posta verisini kabul etmedi. Gönderim tamamlanamadı."
+msgstr "Сервер SMTP не прийняв дані листа. Надсилання не завершено."
+
+#: globalPlugins/mail/smtp_client.py:49
+msgid "SMTP sunucusu uluslararası e-posta adreslerini desteklemiyor. Alıcı adresini ASCII karakterlerle yazmayı deneyin."
+msgstr "Сервер SMTP не підтримує міжнародні адреси електронної пошти. Спробуйте ввести адресу одержувача символами ASCII."
+
+#: globalPlugins/mail/smtp_client.py:52
+msgid "SMTP sunucusu gerekli güvenli bağlantı veya kullanıcı doğrulama yöntemini desteklemiyor."
+msgstr "Сервер SMTP не підтримує потрібний спосіб безпечного з’єднання або автентифікації користувача."
+
+#: globalPlugins/mail/smtp_client.py:56
+msgid "Sunucu adı çözümlenemedi. İnternet bağlantınızı, DNS ayarlarınızı veya kurum ağı kısıtlamalarını denetleyin."
+msgstr "Не вдалося визначити адресу сервера за його назвою. Перевірте підключення до Інтернету, налаштування DNS або обмеження корпоративної мережі."
+
+#: globalPlugins/mail/smtp_client.py:58
+msgid "Bağlantı zaman aşımına uğradı. İnternet bağlantınız yavaş olabilir veya kurum ağı Gmail sunucularına erişimi engelliyor olabilir."
+msgstr "Вичерпано час очікування з’єднання. Можливо, підключення до Інтернету повільне або корпоративна мережа блокує доступ до серверів Gmail."
+
+#: globalPlugins/mail/smtp_client.py:60
+msgid "Bağlantı sunucu veya aradaki ağ cihazı tarafından oturum aşamasında kapatıldı. Kurum ağı IMAP/SMTP oturumunu kesiyor olabilir."
+msgstr "Сервер або проміжний мережевий пристрій закрив з’єднання під час сеансу. Можливо, корпоративна мережа перериває сеанс IMAP/SMTP."
+
+#: globalPlugins/mail/smtp_client.py:62
+msgid "Güvenli bağlantı kurulamadı. Sertifika denetimi, güvenlik yazılımı veya kurum ağı bağlantıyı etkiliyor olabilir."
+msgstr "Не вдалося встановити безпечне з’єднання. На нього можуть впливати перевірка сертифіката, захисне ПЗ або корпоративна мережа."
+
+#: globalPlugins/mail/smtp_client.py:64
+msgid "Sunucu bağlantıyı reddetti. Güvenlik duvarı, kurum ağı veya geçici sunucu kısıtlaması olabilir."
+msgstr "Сервер відхилив з’єднання. Причиною може бути брандмауер, корпоративна мережа або тимчасові обмеження сервера."
+
+#: globalPlugins/mail/smtp_client.py:66
+msgid "Bağlantı kurulamadı. İnternet bağlantınızı, güvenlik duvarınızı ve kurum ağı ayarlarınızı denetleyin."
+msgstr "Не вдалося встановити з’єднання. Перевірте підключення до Інтернету, брандмауер та налаштування корпоративної мережі."
+
+#: globalPlugins/mail/smtp_client.py:67
+msgid "Beklenmeyen bir bağlantı hatası oluştu. Ayrıntılı denetim için Hesap menüsündeki Bağlantıyı denetle seçeneğini kullanın."
+msgstr "Сталася неочікувана помилка з’єднання. Для докладної перевірки виберіть «Перевірити з’єднання» в меню «Обліковий запис»."
+
+#: globalPlugins/mail/smtp_client.py:137
+#, python-brace-format
+msgid "SMTP bağlantısı kurulamadı. 465 SSL sonucu: {0} 587 STARTTLS sonucu: {1}"
+msgstr "Не вдалося встановити з’єднання SMTP. Результат 465 SSL: {0}. Результат 587 STARTTLS: {1}"
+
+#: globalPlugins/mail/smtp_client.py:154
+#, python-brace-format
+msgid "E-posta bazı alıcılara gönderildi ancak şu adresler reddedildi: {0}. Kabul edilen alıcılara yeniden göndermeyin."
+msgstr "Лист надіслано деяким одержувачам, але такі адреси відхилено: {0}. Не надсилайте лист повторно одержувачам, які його вже отримали."
+
+#: globalPlugins/mail/smtp_client.py:161 globalPlugins/mail/smtp_client.py:168
+msgid "Gönderim sonucu doğrulanamadı. E-posta gönderilmiş olabilir. Yeniden göndermeden önce Gönderilen E-postalar klasörünü denetleyin."
+msgstr "Не вдалося підтвердити результат надсилання. Можливо, лист надіслано. Перед повторним надсиланням перевірте папку «Надіслані»."
+
+#: globalPlugins/mail/smtp_client.py:201
+#: globalPlugins/mail/ui/compose_window.py:1359
+#, python-brace-format
+msgid "{0} alanında geçersiz e-posta adresi bulundu: {1}"
+msgstr "У полі «{0}» знайдено недійсну адресу електронної пошти: {1}"
+
+#: globalPlugins/mail/smtp_client.py:203
+#, python-brace-format
+msgid "{0} alanında geçerli e-posta adresi bulunamadı."
+msgstr "У полі «{0}» не знайдено дійсної адреси електронної пошти."
+
+#: globalPlugins/mail/smtp_client.py:231
+#: globalPlugins/mail/ui/compose_window.py:1354
+#: globalPlugins/mail/ui/message_list.py:57
+msgid "Kime"
+msgstr "Кому"
+
+#: globalPlugins/mail/smtp_client.py:232
+#: globalPlugins/mail/ui/compose_window.py:1355
+msgid "Bilgi"
+msgstr "Копія"
+
+#: globalPlugins/mail/smtp_client.py:233
+#: globalPlugins/mail/ui/compose_window.py:1356
+msgid "Gizli"
+msgstr "Прихована копія"
+
+#: globalPlugins/mail/smtp_client.py:299
+#, python-brace-format
+msgid "Ek dosya bulunamadı: {0}"
+msgstr "Не знайдено вкладеного файлу: {0}"
+
+#: globalPlugins/mail/text_utils.py:242 globalPlugins/mail/text_utils.py:243
+msgid "Yanıtlanmış"
+msgstr "З відповіддю"
+
+#: globalPlugins/mail/text_utils.py:248 globalPlugins/mail/text_utils.py:249
+msgid "İletilmiş"
+msgstr "Переслане"
+
+#: globalPlugins/mail/text_utils.py:665
+msgid "Tarih yok"
+msgstr "Без дати"
+
+#: globalPlugins/mail/text_utils.py:667
+msgid "Ocak"
+msgstr "Січень"
+
+#: globalPlugins/mail/text_utils.py:668
+msgid "Şubat"
+msgstr "Лютий"
+
+#: globalPlugins/mail/text_utils.py:669
+msgid "Mart"
+msgstr "Березень"
+
+#: globalPlugins/mail/text_utils.py:670
+msgid "Nisan"
+msgstr "Квітень"
+
+#: globalPlugins/mail/text_utils.py:671
+msgid "Mayıs"
+msgstr "Травень"
+
+#: globalPlugins/mail/text_utils.py:672
+msgid "Haziran"
+msgstr "Червень"
+
+#: globalPlugins/mail/text_utils.py:673
+msgid "Temmuz"
+msgstr "Липень"
+
+#: globalPlugins/mail/text_utils.py:674
+msgid "Ağustos"
+msgstr "Серпень"
+
+#: globalPlugins/mail/text_utils.py:675
+msgid "Eylül"
+msgstr "Вересень"
+
+#: globalPlugins/mail/text_utils.py:676
+msgid "Ekim"
+msgstr "Жовтень"
+
+#: globalPlugins/mail/text_utils.py:677
+msgid "Kasım"
+msgstr "Листопад"
+
+#: globalPlugins/mail/text_utils.py:678
+msgid "Aralık"
+msgstr "Грудень"
+
+#: globalPlugins/mail/ui/archive_actions.py:61
+#, python-brace-format
+msgid "{0} konulu e-posta"
+msgstr "Лист із темою «{0}»"
+
+#: globalPlugins/mail/ui/archive_actions.py:69
+#, python-brace-format
+msgid "{0} için {1} arşiv etiketi eklendi. Tüm Postalarda görünmeye devam edebilir."
+msgstr "До {0} додано мітку архіву «{1}». Лист може залишатися в папці «Уся пошта»."
+
+#: globalPlugins/mail/ui/archive_actions.py:70
+#, python-brace-format
+msgid "{0} e-postaya {1} arşiv etiketi eklendi. Tüm Postalarda görünmeye devam edebilirler."
+msgstr "Додано мітку архіву «{1}» до листів: {0}. Вони можуть залишатися в папці «Уся пошта»."
+
+#: globalPlugins/mail/ui/archive_actions.py:72
+#, python-brace-format
+msgid "{0} {1} arşivine taşındı."
+msgstr "{0} переміщено до архіву «{1}»."
+
+#: globalPlugins/mail/ui/archive_actions.py:73
+#, python-brace-format
+msgid "{0} e-posta {1} arşivine taşındı."
+msgstr "До архіву «{1}» переміщено листів: {0}."
+
+#: globalPlugins/mail/ui/archive_actions.py:103
+msgid "Hedef arşiv klasörü önbellek için açılamadı."
+msgstr "Не вдалося відкрити цільову папку архіву для кешування."
+
+#: globalPlugins/mail/ui/archive_actions.py:106
+msgid "Hedef arşiv UID listesi alınamadı."
+msgstr "Не вдалося отримати список UID цільового архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:124
+msgid "Seçili e-postaya özel arşiv etiketi eklenecektir. Tüm Postalar Gmail'in ana görünümü olduğu için e-posta burada görünmeye devam edebilir. Devam etmek istiyor musunuz?"
+msgstr "До вибраного листа буде додано власну мітку архіву. Оскільки «Уся пошта» є основним поданням Gmail, лист може залишатися в ньому. Продовжити?"
+
+#: globalPlugins/mail/ui/archive_actions.py:126
+#, python-brace-format
+msgid "Seçili {0} e-postaya özel arşiv etiketi eklenecektir. Tüm Postalar Gmail'in ana görünümü olduğu için e-postalar burada görünmeye devam edebilir. Devam etmek istiyor musunuz?"
+msgstr "До вибраних листів (кількість: {0}) буде додано власну мітку архіву. Оскільки «Уся пошта» є основним поданням Gmail, листи можуть залишатися в ньому. Продовжити?"
+
+#: globalPlugins/mail/ui/archive_actions.py:128
+msgid "Tüm Postalar için arşivleme uyarısı"
+msgstr "Попередження про архівування в папці «Уся пошта»"
+
+#: globalPlugins/mail/ui/archive_actions.py:133
+#: globalPlugins/mail/ui/message_actions.py:454
+msgid "Devam eden işlem tamamlandıktan sonra yeniden deneyin."
+msgstr "Повторіть спробу після завершення поточної дії."
+
+#: globalPlugins/mail/ui/archive_actions.py:136
+msgid "Arşiv klasörlerini yönetmek için önce Hesap menüsünden Bağlan seçeneğiyle Gmail hesabınızı bağlayın."
+msgstr "Щоб керувати папками архіву, спочатку підключіть обліковий запис Gmail, вибравши «Підключитися» в меню «Обліковий запис»."
+
+#: globalPlugins/mail/ui/archive_actions.py:164
+#: globalPlugins/mail/ui/archive_actions.py:168
+#: globalPlugins/mail/ui/archive_actions.py:336
+msgid "Arşivlenecek e-posta bulunamadı."
+msgstr "Не знайдено листа для архівування."
+
+#: globalPlugins/mail/ui/archive_actions.py:182
+#: globalPlugins/mail/ui/archive_dialogs.py:55
+msgid "Lütfen hedef arşiv klasörünü seçin. Arşiv yoksa E-posta menüsünden Arşiv Klasörlerini Yönet seçeneğiyle yeni arşiv oluşturun."
+msgstr "Виберіть цільову папку архіву. Якщо архівів немає, створіть новий, вибравши «Керувати папками архіву» в меню «Лист»."
+
+#: globalPlugins/mail/ui/archive_actions.py:192
+#, python-brace-format
+msgid "E-postalar {0} klasörüne arşivleniyor."
+msgstr "Листи архівуються в папку «{0}»."
+
+#: globalPlugins/mail/ui/archive_actions.py:194
+#, python-brace-format
+msgid "E-posta {0} klasörüne arşivleniyor."
+msgstr "Лист архівується в папку «{0}»."
+
+#: globalPlugins/mail/ui/archive_actions.py:215
+msgid "Arşiv oluşturuluyor."
+msgstr "Створення архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:234
+msgid "Arşiv klasörü oluşturulamadı."
+msgstr "Не вдалося створити папку архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:235
+#, python-brace-format
+msgid "{0} arşiv klasörü oluşturuldu."
+msgstr "Створено папку архіву «{0}»."
+
+#: globalPlugins/mail/ui/archive_actions.py:242
+msgid "Arşiv klasörü oluşturulurken bir hata oluştu."
+msgstr "Сталася помилка під час створення папки архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:251
+msgid "Arşiv yeniden adlandırılıyor."
+msgstr "Перейменування архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:275
+msgid "Arşiv klasörü yeniden adlandırılamadı."
+msgstr "Не вдалося перейменувати папку архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:282
+#, python-brace-format
+msgid "{0} arşivi {1} olarak yeniden adlandırıldı."
+msgstr "Архів «{0}» перейменовано на «{1}»."
+
+#: globalPlugins/mail/ui/archive_actions.py:289
+msgid "Arşiv klasörü yeniden adlandırılırken bir hata oluştu."
+msgstr "Сталася помилка під час перейменування папки архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:298
+msgid "Arşiv siliniyor."
+msgstr "Видалення архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:316
+msgid "Arşiv klasörü silinemedi."
+msgstr "Не вдалося видалити папку архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:321
+msgid "Arşiv klasörü silindi."
+msgstr "Папку архіву видалено."
+
+#: globalPlugins/mail/ui/archive_actions.py:328
+msgid "Silme işlemi sırasında bir hata oluştu."
+msgstr "Сталася помилка під час видалення."
+
+#: globalPlugins/mail/ui/archive_actions.py:344
+#: globalPlugins/mail/ui/main_window.py:2273
+msgid "Kaynak klasör açılamadı."
+msgstr "Не вдалося відкрити вихідну папку."
+
+#: globalPlugins/mail/ui/archive_actions.py:348
+msgid "Hedef arşiv etiketi hazırlanamadı."
+msgstr "Не вдалося підготувати цільову мітку архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:354
+msgid "E-postalar hedef arşiv etiketine eklenemedi."
+msgstr "Не вдалося додати до листів цільову мітку архіву."
+
+#: globalPlugins/mail/ui/archive_actions.py:355
+#: globalPlugins/mail/ui/main_window.py:2290
+msgid "E-postalar kaynak etiketinden kaldırılamadı."
+msgstr "Не вдалося вилучити з листів вихідну мітку."
+
+#: globalPlugins/mail/ui/archive_actions.py:379
+#: globalPlugins/mail/ui/archive_actions.py:383
+#: globalPlugins/mail/ui/archive_actions.py:387
+#: globalPlugins/mail/ui/main_window.py:2306
+#: globalPlugins/mail/ui/main_window.py:2310
+#: globalPlugins/mail/ui/main_window.py:2314
+msgid "Liste yenileniyor..."
+msgstr "Оновлення списку..."
+
+#: globalPlugins/mail/ui/archive_actions.py:386
+msgid "Arşivleme sırasında bir hata oluştu."
+msgstr "Сталася помилка під час архівування."
+
+#: globalPlugins/mail/ui/archive_actions.py:392
+msgid "Arşivlemek için önce bir klasöre girin ve e-posta seçin."
+msgstr "Для архівування спочатку відкрийте папку й виберіть лист."
+
+#: globalPlugins/mail/ui/archive_actions.py:400
+msgid "Lütfen arşive göndermek için e-posta seçin."
+msgstr "Виберіть лист для архівування."
+
+#: globalPlugins/mail/ui/archive_dialogs.py:24
+msgid "Engelsiz Mail - Arşive gönderme"
+msgstr "Доступна пошта — переміщення до архіву"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:29
+msgid "&Hedef arşivi seçin:"
+msgstr "Виберіть &цільовий архів:"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:32
+msgid "Hedef arşiv klasörleri"
+msgstr "Цільові папки архіву"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:38
+#: globalPlugins/mail/ui/main_window.py:2566
+msgid "&Taşı"
+msgstr "&Перемістити"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:43
+#: globalPlugins/mail/ui/archive_dialogs.py:80
+#: globalPlugins/mail/ui/archive_dialogs.py:119
+#: globalPlugins/mail/ui/compose_window.py:198
+#: globalPlugins/mail/ui/contacts_window.py:51
+#: globalPlugins/mail/ui/contacts_window.py:324
+#: globalPlugins/mail/ui/feedback_dialog.py:111
+#: globalPlugins/mail/ui/image_dialog.py:43
+#: globalPlugins/mail/ui/link_dialog.py:56
+#: globalPlugins/mail/ui/settings_dialogs.py:135
+#: globalPlugins/mail/ui/settings_dialogs.py:350
+#: globalPlugins/mail/ui/settings_dialogs.py:435
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:59
+#: globalPlugins/mail/ui/signature_dialog.py:46
+#: globalPlugins/mail/ui/table_dialog.py:69
+msgid "İ&ptal"
+msgstr "&Скасувати"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:64
+msgid "Engelsiz Mail - Yeni arşiv klasörü"
+msgstr "Доступна пошта — нова папка архіву"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:69
+msgid "&Yeni arşiv klasörünün adını yazın:"
+msgstr "Введіть &назву нової папки архіву:"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:71
+#: globalPlugins/mail/ui/archive_dialogs.py:110
+msgid "Yeni arşiv klasörü adı"
+msgstr "Назва нової папки архіву"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:75
+msgid "&Oluştur"
+msgstr "&Створити"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:102
+msgid "Engelsiz Mail - Arşiv klasörünü yeniden adlandır"
+msgstr "Доступна пошта — перейменування папки архіву"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:108
+msgid "&Yeni arşiv klasörü adını yazın:"
+msgstr "Введіть &нову назву папки архіву:"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:114
+#: globalPlugins/mail/ui/image_dialog.py:42
+#: globalPlugins/mail/ui/link_dialog.py:55
+#: globalPlugins/mail/ui/settings_dialogs.py:345
+#: globalPlugins/mail/ui/settings_dialogs.py:430
+#: globalPlugins/mail/ui/table_dialog.py:68
+msgid "&Tamam"
+msgstr "&Гаразд"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:146
+msgid "Arşiv adı değişmedi. Lütfen farklı bir ad yazın veya iptal düğmesine basın."
+msgstr "Назва архіву не змінилася. Введіть іншу назву або натисніть «Скасувати»."
+
+#: globalPlugins/mail/ui/archive_dialogs.py:160
+msgid "Engelsiz Mail - Arşiv klasörlerini yönet"
+msgstr "Доступна пошта — керування папками архіву"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:164
+msgid "&Arşiv klasörleri:"
+msgstr "&Папки архіву:"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:167
+msgid "Arşiv klasörleri listesi"
+msgstr "Список папок архіву"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:174
+msgid "&Yeni oluştur"
+msgstr "Створити &нову"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:178
+msgid "Yeniden &adlandır"
+msgstr "П&ерейменувати"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:182
+#: globalPlugins/mail/ui/contacts_window.py:101
+#: globalPlugins/mail/ui/main_window.py:559
+#: globalPlugins/mail/ui/main_window.py:632
+#: globalPlugins/mail/ui/main_window.py:2572
+#: globalPlugins/mail/ui/message_view.py:242
+#: globalPlugins/mail/ui/signature_dialog.py:44
+msgid "&Sil"
+msgstr "&Видалити"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:186
+#: globalPlugins/mail/ui/contacts_window.py:102
+#: globalPlugins/mail/ui/message_view.py:256
+#: globalPlugins/mail/ui/other_addons.py:378
+#: globalPlugins/mail/ui/search_dialog.py:85
+#: globalPlugins/mail/ui/settings_dialogs.py:294
+msgid "&Kapat"
+msgstr "&Закрити"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:216
+msgid "Lütfen yeniden adlandırmak istediğiniz arşivi seçin."
+msgstr "Виберіть архів, який потрібно перейменувати."
+
+#: globalPlugins/mail/ui/archive_dialogs.py:241
+msgid "Lütfen silmek istediğiniz arşivi seçin."
+msgstr "Виберіть архів, який потрібно видалити."
+
+#: globalPlugins/mail/ui/archive_dialogs.py:245
+#, python-brace-format
+msgid "{0} adlı arşiv klasörünü silmek istiyor musunuz? Yalnızca arşiv etiketi kaldırılır; içindeki e-postalar silinmez, Tüm Postalar klasöründe kalır."
+msgstr "Видалити папку архіву «{0}»? Буде вилучено лише мітку архіву; листи не видалятимуться й залишаться в папці «Уся пошта»."
+
+#: globalPlugins/mail/ui/archive_dialogs.py:246
+msgid "Arşiv silme onayı"
+msgstr "Підтвердження видалення архіву"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:257
+#: globalPlugins/mail/ui/delete_actions.py:260
+msgid "Kalıcı silme onayı"
+msgstr "Підтвердження остаточного видалення"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:262
+msgid ""
+"\n"
+"\n"
+"Bu işlem geri alınamaz."
+msgstr ""
+"\n"
+"\n"
+"Цю дію не можна скасувати."
+
+#: globalPlugins/mail/ui/archive_dialogs.py:269
+#: globalPlugins/mail/ui/delete_actions.py:216
+msgid "Bu uyarıyı bir daha gösterme"
+msgstr "Більше не показувати це попередження"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:273
+#: globalPlugins/mail/ui/delete_actions.py:220
+msgid "&Evet"
+msgstr "&Так"
+
+#: globalPlugins/mail/ui/archive_dialogs.py:274
+#: globalPlugins/mail/ui/delete_actions.py:221
+msgid "&Hayır"
+msgstr "&Ні"
+
+#: globalPlugins/mail/ui/compose_window.py:63
+msgid "Engelsiz Mail - E-posta yaz"
+msgstr "Доступна пошта — написати листа"
+
+#: globalPlugins/mail/ui/compose_window.py:108
+msgid "&Kime (e-posta adresi):"
+msgstr "&Кому (адреса електронної пошти):"
+
+#: globalPlugins/mail/ui/compose_window.py:116
+msgid "Alıcı e-posta adresleri"
+msgstr "Адреси електронної пошти одержувачів"
+
+#: globalPlugins/mail/ui/compose_window.py:118
+msgid "Kişilerden &seç"
+msgstr "Вибрати з &контактів"
+
+#: globalPlugins/mail/ui/compose_window.py:124
+msgid "&Bilgi (e-posta adresi):"
+msgstr "К&опія (адреса електронної пошти):"
+
+#: globalPlugins/mail/ui/compose_window.py:126
+msgid "Bilgi alıcılarının e-posta adresleri"
+msgstr "Адреси одержувачів копії"
+
+#: globalPlugins/mail/ui/compose_window.py:131
+msgid "&Gizli (e-posta adresi):"
+msgstr "&Прихована копія (адреса електронної пошти):"
+
+#: globalPlugins/mail/ui/compose_window.py:133
+msgid "Gizli alıcıların e-posta adresleri"
+msgstr "Адреси одержувачів прихованої копії"
+
+#: globalPlugins/mail/ui/compose_window.py:138
+msgid "K&onu:"
+msgstr "&Тема:"
+
+#: globalPlugins/mail/ui/compose_window.py:140
+msgid "E-posta konusu"
+msgstr "Тема листа"
+
+#: globalPlugins/mail/ui/compose_window.py:144
+msgid "&E-posta metni:"
+msgstr "Т&екст повідомлення:"
+
+#: globalPlugins/mail/ui/compose_window.py:146
+msgid "E-posta metni"
+msgstr "Текст повідомлення"
+
+#: globalPlugins/mail/ui/compose_window.py:147
+msgid "Kalın: Ctrl+B, İtalik: Ctrl+I, Altı çizili: Ctrl+U, Bağlantı: Ctrl+K, Tablo: Ctrl+Shift+T veya sağ tık menüsü"
+msgstr "Жирний: Ctrl+B, курсив: Ctrl+I, підкреслення: Ctrl+U, посилання: Ctrl+K, таблиця: Ctrl+Shift+T або контекстне меню"
+
+#: globalPlugins/mail/ui/compose_window.py:154
+msgid "&Ekler:"
+msgstr "&Вкладення:"
+
+#: globalPlugins/mail/ui/compose_window.py:156
+msgid "Ekler listesi"
+msgstr "Список вкладень"
+
+#: globalPlugins/mail/ui/compose_window.py:175
+msgid "Dosya e&kle"
+msgstr "&Додати файл"
+
+#: globalPlugins/mail/ui/compose_window.py:179
+msgid "Eki k&aldır"
+msgstr "Ви&лучити вкладення"
+
+#: globalPlugins/mail/ui/compose_window.py:183
+msgid "Gönder\tCtrl+Enter"
+msgstr "Надіслати\tCtrl+Enter"
+
+#: globalPlugins/mail/ui/compose_window.py:187
+msgid "Taslaklara &kaydet"
+msgstr "&Зберегти в чернетках"
+
+#: globalPlugins/mail/ui/compose_window.py:192
+msgid "Taslağı &sil"
+msgstr "В&идалити чернетку"
+
+#: globalPlugins/mail/ui/compose_window.py:268
+#: globalPlugins/mail/ui/compose_window.py:1182
+#: globalPlugins/mail/ui/compose_window.py:1220
+msgid "E-posta gönderiliyor. Lütfen işlemin tamamlanmasını bekleyin."
+msgstr "Надсилання листа. Дочекайтеся завершення дії."
+
+#: globalPlugins/mail/ui/compose_window.py:276
+#: globalPlugins/mail/ui/compose_window.py:1185
+#: globalPlugins/mail/ui/compose_window.py:1326
+msgid "Taslak kaydediliyor. Lütfen işlemin tamamlanmasını bekleyin."
+msgstr "Збереження чернетки. Дочекайтеся завершення дії."
+
+#: globalPlugins/mail/ui/compose_window.py:284
+#: globalPlugins/mail/ui/compose_window.py:1188
+msgid "Taslak Gmail'e kaydediliyor. Lütfen tamamlanmasını bekleyin."
+msgstr "Збереження чернетки в Gmail. Дочекайтеся завершення."
+
+#: globalPlugins/mail/ui/compose_window.py:301
+msgid "Kayıtlı kişi yok. E-posta menüsünden Kişiler seçeneğiyle kişi oluşturabilirsiniz."
+msgstr "Збережених контактів немає. Можна створити контакт, вибравши «Контакти» в меню «Лист»."
+
+#: globalPlugins/mail/ui/compose_window.py:320
+msgid "Seçilen kişilerde geçerli e-posta adresi bulunamadı."
+msgstr "У вибраних контактах не знайдено дійсної адреси електронної пошти."
+
+#: globalPlugins/mail/ui/compose_window.py:335
+#, python-brace-format
+msgid "{0} kişi alıcı alanına eklendi."
+msgstr "До поля одержувачів додано контактів: {0}."
+
+#: globalPlugins/mail/ui/compose_window.py:341
+msgid "Eklenecek dosyaları seçin"
+msgstr "Виберіть файли для додавання"
+
+#: globalPlugins/mail/ui/compose_window.py:358
+#, python-brace-format
+msgid "{0} dosya eklendi."
+msgstr "Додано файлів: {0}."
+
+#: globalPlugins/mail/ui/compose_window.py:368
+msgid "Lütfen kaldırmak istediğiniz eki listeden seçin."
+msgstr "Виберіть зі списку вкладення, яке потрібно вилучити."
+
+#: globalPlugins/mail/ui/compose_window.py:374
+#, python-brace-format
+msgid "Ek kaldırıldı: {0}"
+msgstr "Вкладення вилучено: {0}"
+
+#: globalPlugins/mail/ui/compose_window.py:387
+msgid "Taslak silme işlemi başlatılamadı."
+msgstr "Не вдалося розпочати видалення чернетки."
+
+#: globalPlugins/mail/ui/compose_window.py:434
+#: globalPlugins/mail/ui/compose_window.py:980
+msgid "Altı çizili"
+msgstr "Підкреслений"
+
+#: globalPlugins/mail/ui/compose_window.py:510
+#, python-brace-format
+msgid "{0} kaldırıldı."
+msgstr "Вилучено: {0}."
+
+#: globalPlugins/mail/ui/compose_window.py:510
+#, python-brace-format
+#| msgid "{0} boyutu alınamadı."
+msgid "{0} yapıldı."
+msgstr "Застосовано: {0}."
+
+#: globalPlugins/mail/ui/compose_window.py:534
+#, python-brace-format
+msgid "{0} açık."
+msgstr "{0} — увімкнено."
+
+#: globalPlugins/mail/ui/compose_window.py:534
+#, python-brace-format
+#| msgid "{0} klasörü hazır."
+msgid "{0} kapalı."
+msgstr "{0} — вимкнено."
+
+#: globalPlugins/mail/ui/compose_window.py:565
+msgid "Ortalandı."
+msgstr "Вирівняно по центру."
+
+#: globalPlugins/mail/ui/compose_window.py:568
+msgid "Sağa yaslandı."
+msgstr "Вирівняно праворуч."
+
+#: globalPlugins/mail/ui/compose_window.py:571
+msgid "Sola hizalandı."
+msgstr "Вирівняно ліворуч."
+
+#: globalPlugins/mail/ui/compose_window.py:612
+msgid "Başlık 1 yapıldı."
+msgstr "Застосовано заголовок рівня 1."
+
+#: globalPlugins/mail/ui/compose_window.py:616
+msgid "Başlık 2 yapıldı."
+msgstr "Застосовано заголовок рівня 2."
+
+#: globalPlugins/mail/ui/compose_window.py:620
+msgid "Başlık 3 yapıldı."
+msgstr "Застосовано заголовок рівня 3."
+
+#: globalPlugins/mail/ui/compose_window.py:624
+msgid "Başlık 4 yapıldı."
+msgstr "Застосовано заголовок рівня 4."
+
+#: globalPlugins/mail/ui/compose_window.py:628
+msgid "Başlık 5 yapıldı."
+msgstr "Застосовано заголовок рівня 5."
+
+#: globalPlugins/mail/ui/compose_window.py:633
+msgid "Başlık 6 yapıldı."
+msgstr "Застосовано заголовок рівня 6."
+
+#: globalPlugins/mail/ui/compose_window.py:638
+msgid "Normal metin yapıldı."
+msgstr "Застосовано звичайний текст."
+
+#: globalPlugins/mail/ui/compose_window.py:717
+msgid "Madde işaretli liste yapıldı."
+msgstr "Створено маркований список."
+
+#: globalPlugins/mail/ui/compose_window.py:726
+msgid "Numaralı liste yapıldı."
+msgstr "Створено нумерований список."
+
+#: globalPlugins/mail/ui/compose_window.py:730
+msgid "Liste kaldırıldı."
+msgstr "Список вилучено."
+
+#: globalPlugins/mail/ui/compose_window.py:795
+msgid "Bağlantı kaldırıldı."
+msgstr "Посилання вилучено."
+
+#: globalPlugins/mail/ui/compose_window.py:847
+msgid "Bağlantı güncellendi."
+msgstr "Посилання оновлено."
+
+#: globalPlugins/mail/ui/compose_window.py:847
+msgid "Bağlantı eklendi."
+msgstr "Посилання додано."
+
+#: globalPlugins/mail/ui/compose_window.py:890
+#, python-brace-format
+msgid "Resim eklendi: {0}"
+msgstr "Додано зображення: {0}"
+
+#: globalPlugins/mail/ui/compose_window.py:902
+#| msgid "EML dosyası çok büyük. En çok {0} boyutunda EML dosyası açılabilir."
+msgid "Resim çok büyük. E-postaya en çok 10 MB boyutunda resim eklenebilir."
+msgstr "Зображення завелике. До листа можна додати зображення розміром не більше 10 МБ."
+
+#: globalPlugins/mail/ui/compose_window.py:925
+msgid "Tablo eklendi."
+msgstr "Таблицю додано."
+
+#: globalPlugins/mail/ui/compose_window.py:952
+msgid "Tablo yapıştırıldı."
+msgstr "Таблицю вставлено."
+
+#: globalPlugins/mail/ui/compose_window.py:965
+msgid "Tablo Ekle...\tCtrl+Shift+T"
+msgstr "Додати таблицю...\tCtrl+Shift+T"
+
+#: globalPlugins/mail/ui/compose_window.py:968
+msgid "Bağlantı Ekle...\tCtrl+K"
+msgstr "Додати посилання...\tCtrl+K"
+
+#: globalPlugins/mail/ui/compose_window.py:973
+#| msgid "Kalın"
+msgid "Kalın\tCtrl+B"
+msgstr "Жирний\tCtrl+B"
+
+#: globalPlugins/mail/ui/compose_window.py:976
+#| msgid "İtalik"
+msgid "İtalik\tCtrl+I"
+msgstr "Курсив\tCtrl+I"
+
+#: globalPlugins/mail/ui/compose_window.py:979
+msgid "Altı çizili\tCtrl+U"
+msgstr "Підкреслений\tCtrl+U"
+
+#: globalPlugins/mail/ui/compose_window.py:985
+msgid "Sola Hizala\tCtrl+L"
+msgstr "Вирівняти ліворуч\tCtrl+L"
+
+#: globalPlugins/mail/ui/compose_window.py:987
+msgid "Ortala\tCtrl+E"
+msgstr "Вирівняти по центру\tCtrl+E"
+
+#: globalPlugins/mail/ui/compose_window.py:989
+msgid "Sağa Yasla\tCtrl+R"
+msgstr "Вирівняти праворуч\tCtrl+R"
+
+#: globalPlugins/mail/ui/compose_window.py:991
+msgid "Hizala"
+msgstr "Вирівнювання"
+
+#: globalPlugins/mail/ui/compose_window.py:995
+#, python-brace-format
+msgid "Başlık {0}\tCtrl+Alt+{0}"
+msgstr "Заголовок {0}\tCtrl+Alt+{0}"
+
+#: globalPlugins/mail/ui/compose_window.py:998
+msgid "Normal Metin\tCtrl+Alt+0"
+msgstr "Звичайний текст\tCtrl+Alt+0"
+
+#: globalPlugins/mail/ui/compose_window.py:1000
+#| msgid "Taslaklar"
+msgid "Başlıklar"
+msgstr "Заголовки"
+
+#: globalPlugins/mail/ui/compose_window.py:1003
+msgid "Madde İşaretli Liste\tCtrl+Shift+L"
+msgstr "Маркований список\tCtrl+Shift+L"
+
+#: globalPlugins/mail/ui/compose_window.py:1005
+msgid "Numaralı Liste"
+msgstr "Нумерований список"
+
+#: globalPlugins/mail/ui/compose_window.py:1008
+msgid "Listeyi Kaldır"
+msgstr "Вилучити список"
+
+#: globalPlugins/mail/ui/compose_window.py:1010
+msgid "Liste"
+msgstr "Список"
+
+#: globalPlugins/mail/ui/compose_window.py:1014
+msgid "Kes\tCtrl+X"
+msgstr "Вирізати\tCtrl+X"
+
+#: globalPlugins/mail/ui/compose_window.py:1017
+msgid "Kopyala\tCtrl+C"
+msgstr "Копіювати\tCtrl+C"
+
+#: globalPlugins/mail/ui/compose_window.py:1020
+msgid "Yapıştır\tCtrl+V"
+msgstr "Вставити\tCtrl+V"
+
+#: globalPlugins/mail/ui/compose_window.py:1140
+msgid "Yeni Gmail taslağı kaydedildi ancak önceki taslak kaldı. Kopya oluşmaması için otomatik kayıt durduruldu; Taslaklar klasörünü denetleyin."
+msgstr "Нову чернетку Gmail збережено, але попередня залишилася. Щоб уникнути дублікатів, автоматичне збереження зупинено; перевірте папку «Чернетки»."
+
+#: globalPlugins/mail/ui/compose_window.py:1144
+msgid "Gmail taslağının yeni kimliği doğrulanamadı. Önceki taslak korunuyor."
+msgstr "Не вдалося підтвердити новий ідентифікатор чернетки Gmail. Попередню чернетку збережено."
+
+#: globalPlugins/mail/ui/compose_window.py:1155
+#, python-brace-format
+msgid "Gmail'e otomatik taslak kaydedilemedi. Önceki taslak korunuyor. {0}"
+msgstr "Не вдалося автоматично зберегти чернетку в Gmail. Попередню чернетку збережено. {0}"
+
+#: globalPlugins/mail/ui/compose_window.py:1203
+msgid "Bu e-posta gönderilmedi. Değişiklikler taslaklara kaydedilsin mi?"
+msgstr "Цей лист не надіслано. Зберегти зміни в чернетках?"
+
+#: globalPlugins/mail/ui/compose_window.py:1204
+msgid "Taslağı kaydet"
+msgstr "Зберегти чернетку"
+
+#: globalPlugins/mail/ui/compose_window.py:1225
+msgid "Kaydedilecek taslak içeriği bulunamadı."
+msgstr "Не знайдено вмісту чернетки для збереження."
+
+#: globalPlugins/mail/ui/compose_window.py:1252
+msgid "Taslaklara kaydediliyor."
+msgstr "Збереження в чернетках."
+
+#: globalPlugins/mail/ui/compose_window.py:1286
+msgid "Taslak kaydedilemedi. Lütfen bağlantınızı ve Google uygulama şifrenizi denetleyin."
+msgstr "Не вдалося зберегти чернетку. Перевірте з’єднання та пароль додатка Google."
+
+#: globalPlugins/mail/ui/compose_window.py:1302
+#| msgid "Taslak, Gmail'in Taslaklar klasörüne kaydedilemedi."
+msgid "Taslak Gmail'in Taslaklar klasörüne kaydedildi."
+msgstr "Чернетку збережено в папці «Чернетки» Gmail."
+
+#: globalPlugins/mail/ui/compose_window.py:1304
+#| msgid "Taslak, Gmail'in Taslaklar klasörüne kaydedilemedi."
+msgid "Önceki taslak da kaldı. Taslaklar klasörünü denetleyin."
+msgstr "Попередня чернетка також залишилася. Перевірте папку «Чернетки»."
+
+#: globalPlugins/mail/ui/compose_window.py:1363
+#, python-brace-format
+msgid "{0} alanında geçerli bir e-posta adresi bulunamadı."
+msgstr "У полі «{0}» не знайдено дійсної адреси електронної пошти."
+
+#: globalPlugins/mail/ui/compose_window.py:1376
+msgid "Lütfen geçerli en az bir alıcı adresi girin."
+msgstr "Введіть принаймні одну дійсну адресу одержувача."
+
+#: globalPlugins/mail/ui/compose_window.py:1382
+msgid "Bu e-postanın konusu boş. Yine de göndermek istiyor musunuz?"
+msgstr "Тема цього листа порожня. Усе одно надіслати?"
+
+#: globalPlugins/mail/ui/compose_window.py:1383
+msgid "Konu boş"
+msgstr "Порожня тема"
+
+#: globalPlugins/mail/ui/compose_window.py:1420
+msgid "E-postanız gönderiliyor."
+msgstr "Надсилання листа."
+
+#: globalPlugins/mail/ui/compose_window.py:1456
+msgid "Gönderim başarısız oldu. Lütfen bağlantınızı ve Google uygulama şifrenizi denetleyin."
+msgstr "Не вдалося надіслати лист. Перевірте з’єднання та пароль додатка Google."
+
+#: globalPlugins/mail/ui/compose_window.py:1494
+msgid "E-posta başarıyla gönderildi."
+msgstr "Лист успішно надіслано."
+
+#: globalPlugins/mail/ui/contacts_window.py:30
+#: globalPlugins/mail/ui/contacts_window.py:210
+msgid "Kişi Oluştur"
+msgstr "Створити контакт"
+
+#: globalPlugins/mail/ui/contacts_window.py:34
+#: globalPlugins/mail/ui/feedback_dialog.py:54
+msgid "&Ad:"
+msgstr "&Ім’я:"
+
+#: globalPlugins/mail/ui/contacts_window.py:36
+msgid "Kişi adı"
+msgstr "Ім’я контакту"
+
+#: globalPlugins/mail/ui/contacts_window.py:39
+#: globalPlugins/mail/ui/feedback_dialog.py:59
+msgid "&Soyad:"
+msgstr "&Прізвище:"
+
+#: globalPlugins/mail/ui/contacts_window.py:41
+msgid "Kişi soyadı"
+msgstr "Прізвище контакту"
+
+#: globalPlugins/mail/ui/contacts_window.py:44
+msgid "&E-posta adresi:"
+msgstr "&Адреса електронної пошти:"
+
+#: globalPlugins/mail/ui/contacts_window.py:46
+msgid "Kişi e-posta adresi"
+msgstr "Адреса електронної пошти контакту"
+
+#: globalPlugins/mail/ui/contacts_window.py:50
+#: globalPlugins/mail/ui/signature_dialog.py:45
+msgid "&Kaydet"
+msgstr "&Зберегти"
+
+#: globalPlugins/mail/ui/contacts_window.py:72
+msgid "Lütfen ad veya soyad alanlarından en az birini yazın."
+msgstr "Введіть принаймні ім’я або прізвище."
+
+#: globalPlugins/mail/ui/contacts_window.py:84
+msgid "Engelsiz Mail - Kişiler"
+msgstr "Доступна пошта — контакти"
+
+#: globalPlugins/mail/ui/contacts_window.py:90
+#: globalPlugins/mail/ui/contacts_window.py:305
+msgid "&Kişiler:"
+msgstr "&Контакти:"
+
+#: globalPlugins/mail/ui/contacts_window.py:92
+msgid "Kişiler listesi"
+msgstr "Список контактів"
+
+#: globalPlugins/mail/ui/contacts_window.py:99
+#: globalPlugins/mail/ui/contacts_window.py:323
+msgid "&Ekle"
+msgstr "&Додати"
+
+#: globalPlugins/mail/ui/contacts_window.py:100
+msgid "&Düzenle"
+msgstr "&Редагувати"
+
+#: globalPlugins/mail/ui/contacts_window.py:165
+msgid "Rehberinizde kayıtlı kişi bulunamadı."
+msgstr "У списку контактів немає збережених контактів."
+
+#: globalPlugins/mail/ui/contacts_window.py:166
+#, python-brace-format
+msgid "Rehberde {0} kişi listelendi."
+msgstr "Контактів у списку: {0}."
+
+#: globalPlugins/mail/ui/contacts_window.py:228
+msgid "Kişi kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти контакт. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/contacts_window.py:232
+msgid "Kişi kaydedildi."
+msgstr "Контакт збережено."
+
+#: globalPlugins/mail/ui/contacts_window.py:237
+msgid "Kişi kaydedilemedi."
+msgstr "Не вдалося зберегти контакт."
+
+#: globalPlugins/mail/ui/contacts_window.py:242
+msgid "Düzenlenecek kişi seçilmedi."
+msgstr "Не вибрано контакту для редагування."
+
+#: globalPlugins/mail/ui/contacts_window.py:245
+msgid "Kişi Düzenle"
+msgstr "Редагувати контакт"
+
+#: globalPlugins/mail/ui/contacts_window.py:263
+msgid "Kişi güncellenemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося оновити контакт. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/contacts_window.py:267
+msgid "Kişi güncellendi."
+msgstr "Контакт оновлено."
+
+#: globalPlugins/mail/ui/contacts_window.py:272
+msgid "Kişi güncellenemedi."
+msgstr "Не вдалося оновити контакт."
+
+#: globalPlugins/mail/ui/contacts_window.py:277
+msgid "Silinecek kişi seçilmedi."
+msgstr "Не вибрано контакту для видалення."
+
+#: globalPlugins/mail/ui/contacts_window.py:280
+msgid "seçili kişi"
+msgstr "вибраний контакт"
+
+#: globalPlugins/mail/ui/contacts_window.py:281
+#, python-brace-format
+msgid "{0} silinsin mi?"
+msgstr "Видалити {0}?"
+
+#: globalPlugins/mail/ui/contacts_window.py:281
+msgid "Kişiyi sil"
+msgstr "Видалити контакт"
+
+#: globalPlugins/mail/ui/contacts_window.py:287
+msgid "Kişi silinemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося видалити контакт. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/contacts_window.py:291
+msgid "Kişi silindi."
+msgstr "Контакт видалено."
+
+#: globalPlugins/mail/ui/contacts_window.py:294
+msgid "Kişi silinemedi."
+msgstr "Не вдалося видалити контакт."
+
+#: globalPlugins/mail/ui/contacts_window.py:299
+msgid "Kişilerden alıcı seç"
+msgstr "Вибрати одержувачів із контактів"
+
+#: globalPlugins/mail/ui/contacts_window.py:312
+msgid "Seçilecek kişiler listesi"
+msgstr "Список контактів для вибору"
+
+#: globalPlugins/mail/ui/contacts_window.py:313
+msgid "Durum"
+msgstr "Стан"
+
+#: globalPlugins/mail/ui/contacts_window.py:319
+msgid "Boşluk tuşuyla kişileri işaretleyip kaldırabilirsiniz. Ekle düğmesi işaretli kişileri alıcı alanına ekler."
+msgstr "Пробілом можна позначати контакти та знімати позначки. Кнопка «Додати» додає позначені контакти до поля одержувачів."
+
+#: globalPlugins/mail/ui/contacts_window.py:341
+#: globalPlugins/mail/ui/contacts_window.py:367
+msgid "İşaretli"
+msgstr "Позначено"
+
+#: globalPlugins/mail/ui/contacts_window.py:341
+#: globalPlugins/mail/ui/contacts_window.py:367
+msgid "İşaretli değil"
+msgstr "Не позначено"
+
+#: globalPlugins/mail/ui/contacts_window.py:356
+msgid "işaretli"
+msgstr "позначено"
+
+#: globalPlugins/mail/ui/contacts_window.py:356
+msgid "işaretli değil"
+msgstr "не позначено"
+
+#: globalPlugins/mail/ui/contacts_window.py:358
+#, python-brace-format
+msgid "{0}, {1}."
+msgstr "{0}, {1}."
+
+#: globalPlugins/mail/ui/contacts_window.py:384
+msgid "Kayıtlı kişi yok."
+msgstr "Збережених контактів немає."
+
+#: globalPlugins/mail/ui/contacts_window.py:388
+msgid "Lütfen boşluk tuşuyla en az bir kişi işaretleyin."
+msgstr "Позначте пробілом принаймні один контакт."
+
+#: globalPlugins/mail/ui/contacts_window.py:393
+msgid "Geçerli kişi seçilemedi."
+msgstr "Не вдалося вибрати дійсний контакт."
+
+#: globalPlugins/mail/ui/delete_actions.py:61
+msgid "Silme hatası"
+msgstr "Помилка видалення"
+
+#: globalPlugins/mail/ui/delete_actions.py:64
+#: globalPlugins/mail/ui/delete_actions.py:71
+msgid "E-posta silinemedi."
+msgstr "Не вдалося видалити лист."
+
+#: globalPlugins/mail/ui/delete_actions.py:115
+msgid "Silme işlemi yerel olarak kaydedilemedi."
+msgstr "Не вдалося зберегти відомості про видалення локально."
+
+#: globalPlugins/mail/ui/delete_actions.py:116
+msgid "E-posta Silinemedi"
+msgstr "Не вдалося видалити лист"
+
+#: globalPlugins/mail/ui/delete_actions.py:180
+msgid "Bu taslağı kalıcı olarak silmek istiyor musunuz?"
+msgstr "Видалити цю чернетку назавжди?"
+
+#: globalPlugins/mail/ui/delete_actions.py:182
+#, python-brace-format
+msgid "Seçili {0} taslağı kalıcı olarak silmek istiyor musunuz?"
+msgstr "Видалити назавжди вибрані чернетки (кількість: {0})?"
+
+#: globalPlugins/mail/ui/delete_actions.py:186
+msgid "Taslak silme onayı"
+msgstr "Підтвердження видалення чернетки"
+
+#: globalPlugins/mail/ui/delete_actions.py:202
+#, python-brace-format
+#| msgid "{0} konulu e-posta"
+msgid "{0} konulu"
+msgstr "із темою «{0}»"
+
+#: globalPlugins/mail/ui/delete_actions.py:206
+#: globalPlugins/mail/ui/delete_actions.py:281
+msgid "Silme onayı"
+msgstr "Підтвердження видалення"
+
+#: globalPlugins/mail/ui/delete_actions.py:253
+#: globalPlugins/mail/ui/delete_actions.py:311
+#: globalPlugins/mail/ui/main_window.py:2187
+msgid "Seçili"
+msgstr "Вибраний"
+
+#: globalPlugins/mail/ui/delete_actions.py:256
+#, python-brace-format
+msgid "{0} e-posta Çöp Kutusundan kalıcı olarak silinecektir. Devam etmek istiyor musunuz?"
+msgstr "Лист ({0}) буде видалено з кошика назавжди. Продовжити?"
+
+#: globalPlugins/mail/ui/delete_actions.py:258
+#, python-brace-format
+msgid "Seçili {0} e-posta Çöp Kutusundan kalıcı olarak silinecektir. Devam etmek istiyor musunuz?"
+msgstr "Вибрані листи (кількість: {0}) буде видалено з кошика назавжди. Продовжити?"
+
+#: globalPlugins/mail/ui/delete_actions.py:263
+#, python-brace-format
+msgid "{0} spam e-postası Çöp Kutusuna taşınacaktır. Devam etmek istiyor musunuz?"
+msgstr "Спам-лист ({0}) буде переміщено в кошик. Продовжити?"
+
+#: globalPlugins/mail/ui/delete_actions.py:265
+#, python-brace-format
+msgid "Seçili {0} spam e-postası Çöp Kutusuna taşınacaktır. Devam etmek istiyor musunuz?"
+msgstr "Вибрані спам-листи (кількість: {0}) буде переміщено в кошик. Продовжити?"
+
+#: globalPlugins/mail/ui/delete_actions.py:267
+msgid "Spam silme uyarısı"
+msgstr "Попередження про видалення спаму"
+
+#: globalPlugins/mail/ui/delete_actions.py:270
+#, python-brace-format
+msgid "{0} e-posta Tüm Postalar klasöründen Çöp Kutusuna taşınacaktır. Bu işlem, Gmail hesabınızda e-postayı Çöp Kutusuna taşıyabilir. Devam etmek istiyor musunuz?"
+msgstr "Лист ({0}) буде переміщено з папки «Уся пошта» в кошик. Ця дія може перемістити лист у кошик вашого облікового запису Gmail. Продовжити?"
+
+#: globalPlugins/mail/ui/delete_actions.py:272
+#, python-brace-format
+msgid "Seçili {0} e-posta Tüm Postalar klasöründen Çöp Kutusuna taşınacaktır. Bu işlem, Gmail hesabınızda e-postaları Çöp Kutusuna taşıyabilir. Devam etmek istiyor musunuz?"
+msgstr "Вибрані листи (кількість: {0}) буде переміщено з папки «Уся пошта» в кошик. Ця дія може перемістити листи в кошик вашого облікового запису Gmail. Продовжити?"
+
+#: globalPlugins/mail/ui/delete_actions.py:274
+msgid "Tüm Postalar silme uyarısı"
+msgstr "Попередження про видалення з папки «Уся пошта»"
+
+#: globalPlugins/mail/ui/delete_actions.py:277
+#, python-brace-format
+msgid "{0} e-postayı Çöp Kutusuna taşımak istiyor musunuz?"
+msgstr "Перемістити лист ({0}) в кошик?"
+
+#: globalPlugins/mail/ui/delete_actions.py:279
+#, python-brace-format
+msgid "Seçili {0} e-postayı Çöp Kutusuna taşımak istiyor musunuz?"
+msgstr "Перемістити вибрані листи (кількість: {0}) в кошик?"
+
+#: globalPlugins/mail/ui/delete_actions.py:314
+#, python-brace-format
+msgid "{0} taslak kalıcı olarak silinecektir. Devam etmek istiyor musunuz?"
+msgstr "Чернетку ({0}) буде видалено назавжди. Продовжити?"
+
+#: globalPlugins/mail/ui/delete_actions.py:316
+#, python-brace-format
+msgid "Seçili {0} taslak kalıcı olarak silinecektir. Devam etmek istiyor musunuz?"
+msgstr "Вибрані чернетки (кількість: {0}) буде видалено назавжди. Продовжити?"
+
+#: globalPlugins/mail/ui/delete_actions.py:320
+#, python-brace-format
+msgid "{0} e-posta kalıcı olarak silinecektir. Devam etmek istiyor musunuz?"
+msgstr "Лист ({0}) буде видалено назавжди. Продовжити?"
+
+#: globalPlugins/mail/ui/delete_actions.py:322
+#, python-brace-format
+msgid "Seçili {0} e-posta kalıcı olarak silinecektir. Devam etmek istiyor musunuz?"
+msgstr "Вибрані листи (кількість: {0}) буде видалено назавжди. Продовжити?"
+
+#: globalPlugins/mail/ui/delete_actions.py:361
+#: globalPlugins/mail/ui/delete_actions.py:416
+#: globalPlugins/mail/ui/draft_actions.py:150
+msgid "Taslak siliniyor."
+msgstr "Видалення чернетки."
+
+#: globalPlugins/mail/ui/delete_actions.py:406
+msgid "Lütfen silmek için e-posta seçin."
+msgstr "Виберіть лист для видалення."
+
+#: globalPlugins/mail/ui/delete_actions.py:416
+msgid "Taslaklar siliniyor."
+msgstr "Видалення чернеток."
+
+#: globalPlugins/mail/ui/delete_actions.py:439
+msgid "Lütfen kalıcı olarak silmek için e-posta seçin."
+msgstr "Виберіть лист для остаточного видалення."
+
+#: globalPlugins/mail/ui/delete_actions.py:480
+#: globalPlugins/mail/ui/main_window.py:1714
+#: globalPlugins/mail/ui/main_window.py:2758
+#: globalPlugins/mail/ui/main_window.py:2780
+msgid "Bu klasörde gösterilecek e-posta yok."
+msgstr "У цій папці немає листів для показу."
+
+#: globalPlugins/mail/ui/draft_actions.py:64
+msgid ""
+"Bu taslak biçimlendirme (bağlantı, resim, başlık gibi) içeriyor. Eklentide düzenleyip kaydederseniz bu biçimlendirme kaybolur ve özgün taslak silinir.\n"
+"\n"
+"Yine de düzenlemek istiyor musunuz?"
+msgstr ""
+"Ця чернетка містить форматування (наприклад, посилання, зображення, заголовки). Якщо відредагувати й зберегти її в додатку, форматування буде втрачено, а початкову чернетку видалено.\n"
+"\n"
+"Усе одно редагувати?"
+
+#: globalPlugins/mail/ui/draft_actions.py:67
+msgid "Taslak biçimlendirmesi"
+msgstr "Форматування чернетки"
+
+#: globalPlugins/mail/ui/draft_actions.py:103
+msgid "Engelsiz Mail - Taslak Düzenle"
+msgstr "Доступна пошта — редагування чернетки"
+
+#: globalPlugins/mail/ui/draft_actions.py:123
+msgid "Taslak kaldırıldı."
+msgstr "Чернетку вилучено."
+
+#: globalPlugins/mail/ui/draft_actions.py:144
+#: globalPlugins/mail/ui/draft_actions.py:193
+msgid "Silinecek taslak bulunamadı."
+msgstr "Не знайдено чернетки для видалення."
+
+#: globalPlugins/mail/ui/draft_actions.py:182
+#| msgid "E-posta UID listesi alınamadı."
+msgid "Taslak UID listesi doğrulanamadı."
+msgstr "Не вдалося підтвердити список UID чернеток."
+
+#: globalPlugins/mail/ui/draft_actions.py:201
+msgid "Taslak kimliği doğrulanamadığı için eski taslak korunuyor. Listeyi yenileyip yeniden deneyin."
+msgstr "Не вдалося підтвердити ідентифікатор чернетки, тому попередню чернетку збережено. Оновіть список і повторіть спробу."
+
+#: globalPlugins/mail/ui/draft_actions.py:206
+#: globalPlugins/mail/ui/message_actions.py:773
+#| msgid "Seçili klasör açılamadı."
+msgid "Taslak klasörü açılamadı."
+msgstr "Не вдалося відкрити папку «Чернетки»."
+
+#: globalPlugins/mail/ui/draft_actions.py:209
+msgid "Taslak klasörünün kimliği değişti; güvenli silme durduruldu."
+msgstr "Ідентифікатор папки «Чернетки» змінився; безпечне видалення зупинено."
+
+#: globalPlugins/mail/ui/draft_actions.py:212
+msgid "Taslak özgün klasöründe bulunamadı; başka klasörde silme denenmedi."
+msgstr "Чернетку не знайдено в її початковій папці; спроба видалення з іншої папки не виконувалася."
+
+#: globalPlugins/mail/ui/draft_actions.py:215
+#| msgid "E-postaların Gmail ileti kimliği doğrulanamadı. Kalıcı silme güvenlik nedeniyle durduruldu."
+msgid "Taslağın Gmail ileti kimliği değişti; güvenli silme durduruldu."
+msgstr "Ідентифікатор повідомлення Gmail чернетки змінився; безпечне видалення зупинено."
+
+#: globalPlugins/mail/ui/draft_actions.py:216
+msgid "Taslak kalıcı olarak kaldırılamadı."
+msgstr "Не вдалося видалити чернетку назавжди."
+
+#: globalPlugins/mail/ui/draft_actions.py:219
+msgid "Taslak silme sonucu doğrulanamadı. Eski taslağın durumu korunuyor."
+msgstr "Не вдалося підтвердити видалення чернетки. Стан попередньої чернетки збережено."
+
+#: globalPlugins/mail/ui/draft_actions.py:221
+msgid "Taslak silme sonrasında hâlâ görünüyor."
+msgstr "Чернетка все ще є в списку після видалення."
+
+#: globalPlugins/mail/ui/draft_actions.py:230
+msgid "Taslak Silinemedi"
+msgstr "Не вдалося видалити чернетку"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:38
+msgid "Engelsiz Mail - Öneri ve görüş bildir"
+msgstr "Доступна пошта — надіслати пропозиції та відгуки"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:46
+msgid ""
+"İletişim formu\n"
+"Öneri, görüş ve düşüncelerinizi bize iletebilirsiniz.\n"
+"Bildiriminiz, bağlı Gmail hesabınız üzerinden gönderilecektir.\n"
+"Gmail adresiniz, adınız ve yanıt için yazdığınız e-posta adresi geliştiriciye iletilir.\n"
+"Bildiriminiz değerlendirilecek ve size en kısa sürede yanıt verilecektir."
+msgstr ""
+"Форма зворотного зв’язку\n"
+"Ви можете надіслати нам свої пропозиції, відгуки та думки.\n"
+"Повідомлення буде надіслано через підключений обліковий запис Gmail.\n"
+"Вашу адресу Gmail, ім’я та адресу для відповіді буде передано розробнику.\n"
+"Ваше повідомлення буде розглянуто, і ви отримаєте відповідь якомога швидше."
+
+#: globalPlugins/mail/ui/feedback_dialog.py:56
+msgid "Ad"
+msgstr "Ім’я"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:61
+msgid "Soyad"
+msgstr "Прізвище"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:64
+msgid "Yanıt için &e-posta adresiniz:"
+msgstr "&Адреса електронної пошти для відповіді:"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:68
+msgid "Lütfen e-posta adresinizi doğru yazdığınızdan emin olun."
+msgstr "Переконайтеся, що правильно ввели свою адресу електронної пошти."
+
+#: globalPlugins/mail/ui/feedback_dialog.py:75
+msgid "Yanıt için e-posta adresi"
+msgstr "Адреса електронної пошти для відповіді"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:78
+msgid "&Konu:"
+msgstr "&Тема:"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:82
+msgid "Bildiriminizin konusu"
+msgstr "Тема вашого повідомлення"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:89
+#: globalPlugins/mail/ui/search_dialog.py:76
+msgid "Konu"
+msgstr "Тема"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:92
+msgid "&Bildirim metni:"
+msgstr "&Текст відгуку:"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:96
+msgid "Bildirim metniniz"
+msgstr "Текст вашого відгуку"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:103
+msgid "Bildirim metni"
+msgstr "Текст відгуку"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:107
+msgid "&Gönder"
+msgstr "&Надіслати"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:154
+msgid "Lütfen ad alanını doldurun."
+msgstr "Заповніть поле «Ім’я»."
+
+#: globalPlugins/mail/ui/feedback_dialog.py:157
+msgid "Lütfen soyad alanını doldurun."
+msgstr "Заповніть поле «Прізвище»."
+
+#: globalPlugins/mail/ui/feedback_dialog.py:160
+msgid "Size yanıt verilebilmesi için lütfen geçerli bir e-posta adresi yazın."
+msgstr "Введіть дійсну адресу електронної пошти, щоб отримати відповідь."
+
+#: globalPlugins/mail/ui/feedback_dialog.py:163
+msgid "Lütfen konu alanını doldurun."
+msgstr "Заповніть поле «Тема»."
+
+#: globalPlugins/mail/ui/feedback_dialog.py:166
+msgid "Lütfen bildirim metni alanını doldurun."
+msgstr "Заповніть поле «Текст відгуку»."
+
+#: globalPlugins/mail/ui/feedback_dialog.py:174
+msgid "Öneri ve görüş göndermek için önce Hesap menüsünden Bağlan seçeneğiyle Gmail hesabınızı bağlayın."
+msgstr "Щоб надіслати пропозиції та відгуки, спочатку підключіть обліковий запис Gmail, вибравши «Підключитися» в меню «Обліковий запис»."
+
+#: globalPlugins/mail/ui/feedback_dialog.py:175
+msgid "Hesap bilgisi eksik"
+msgstr "Неповні дані облікового запису"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:199
+msgid "Öneri ve görüş gönderiliyor."
+msgstr "Надсилання пропозицій та відгуків."
+
+#: globalPlugins/mail/ui/feedback_dialog.py:206
+msgid "Konu belirtilmedi"
+msgstr "Тему не зазначено"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:207
+#, python-brace-format
+msgid "[Engelsiz Mail] Öneri ve Görüş: {0}"
+msgstr "[Доступна пошта] Пропозиції та відгуки: {0}"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:209
+#, python-brace-format
+msgid ""
+"Engelsiz Mail eklentisi üzerinden öneri ve görüş bildirimi gönderildi.\n"
+"\n"
+"Ad: {0}\n"
+"Soyad: {1}\n"
+"Yanıt için e-posta: {2}\n"
+"Eklenti: Engelsiz Mail\n"
+"Gönderen Gmail hesabı: {3}\n"
+"Konu: {4}\n"
+"\n"
+"Bildirim metni:\n"
+"{5}\n"
+msgstr ""
+"Пропозиції та відгуки надіслано через додаток «Доступна пошта».\n"
+"\n"
+"Ім’я: {0}\n"
+"Прізвище: {1}\n"
+"Адреса для відповіді: {2}\n"
+"Додаток: Доступна пошта\n"
+"Обліковий запис Gmail відправника: {3}\n"
+"Тема: {4}\n"
+"\n"
+"Текст відгуку:\n"
+"{5}\n"
+
+#: globalPlugins/mail/ui/feedback_dialog.py:228
+msgid "Öneri ve görüş gönderilemedi. Lütfen bağlantınızı ve Google uygulama şifrenizi denetleyin."
+msgstr "Не вдалося надіслати пропозиції та відгуки. Перевірте з’єднання та пароль додатка Google."
+
+#: globalPlugins/mail/ui/feedback_dialog.py:239
+msgid "Öneri ve görüşünüz gönderildi."
+msgstr "Ваші пропозиції та відгуки надіслано."
+
+#: globalPlugins/mail/ui/folder_view.py:43
+#: globalPlugins/mail/ui/main_window.py:444
+msgid "E-posta klasörleri"
+msgstr "Поштові папки"
+
+#: globalPlugins/mail/ui/folder_view.py:48
+#: globalPlugins/mail/ui/main_window.py:445
+msgid "Klasörler"
+msgstr "Папки"
+
+#: globalPlugins/mail/ui/image_dialog.py:20
+msgid "Resim Açıklaması"
+msgstr "Опис зображення"
+
+#: globalPlugins/mail/ui/image_dialog.py:30
+msgid "&Resim açıklaması (ekran okuyucular için isteğe bağlı):"
+msgstr "&Опис зображення (для читачів екрана, необов’язково):"
+
+#: globalPlugins/mail/ui/image_dialog.py:37
+msgid "Resim açıklaması"
+msgstr "Опис зображення"
+
+#: globalPlugins/mail/ui/image_dialog.py:38
+msgid "Resmi betimleyen kısa bir açıklama yazabilirsiniz. Boş bırakırsanız varsayılan isim kullanılır."
+msgstr "Можна ввести короткий опис зображення. Якщо залишити поле порожнім, буде використано початкову назву."
+
+#: globalPlugins/mail/ui/keyboard_handlers.py:89
+#: globalPlugins/mail/ui/main_window.py:2584
+msgid "İşaretlenecek e-posta yok."
+msgstr "Немає листів для позначення."
+
+#: globalPlugins/mail/ui/keyboard_handlers.py:98
+msgid "İşaret kaldırıldı."
+msgstr "Позначку знято."
+
+#: globalPlugins/mail/ui/keyboard_handlers.py:102
+#: globalPlugins/mail/ui/main_window.py:2591
+#: globalPlugins/mail/ui/message_list.py:99
+msgid "[İşaretli] "
+msgstr "[Позначено] "
+
+#: globalPlugins/mail/ui/keyboard_handlers.py:105
+msgid "E-posta işaretlendi."
+msgstr "Лист позначено."
+
+#: globalPlugins/mail/ui/link_dialog.py:24
+msgid "Bağlantıyı Düzenle"
+msgstr "Редагувати посилання"
+
+#: globalPlugins/mail/ui/link_dialog.py:24
+msgid "Bağlantı Ekle"
+msgstr "Додати посилання"
+
+#: globalPlugins/mail/ui/link_dialog.py:38
+msgid "&Görünen metin:"
+msgstr "&Текст посилання:"
+
+#: globalPlugins/mail/ui/link_dialog.py:40
+msgid "Görünen metin"
+msgstr "Текст посилання"
+
+#: globalPlugins/mail/ui/link_dialog.py:43
+msgid "&Web adresi (URL):"
+msgstr "&Вебадреса (URL):"
+
+#: globalPlugins/mail/ui/link_dialog.py:45
+msgid "Web adresi (URL)"
+msgstr "Вебадреса (URL)"
+
+#: globalPlugins/mail/ui/link_dialog.py:51
+msgid "Bağlantıyı &Kaldır"
+msgstr "&Вилучити посилання"
+
+#: globalPlugins/mail/ui/link_dialog.py:82
+#| msgid "Lütfen geçerli bir e-posta adresi yazın."
+msgid "Lütfen bir web adresi yazın."
+msgstr "Введіть вебадресу."
+
+#: globalPlugins/mail/ui/main_window.py:191
+msgid "Yenilikler dosyası bulunamadı. Lütfen eklenti klasörünü denetleyin."
+msgstr "Не знайдено файлу зі списком нововведень. Перевірте папку додатка."
+
+#: globalPlugins/mail/ui/main_window.py:215
+#, python-brace-format
+msgid ""
+"{0}\n"
+"\n"
+"Eklenti sürümü: {1}\n"
+"NVDA sürümü: {2}\n"
+"Geliştirici: Mehmet Aykurt\n"
+"E-posta: m.aykurt38@gmail.com\n"
+"Lisans: GNU Genel Kamu Lisansı, sürüm 2.0\n"
+"\n"
+"Engelsiz Mail, NVDA ekran okuyucusu kullanıcıları için geliştirilen erişilebilir e-posta eklentisidir."
+msgstr ""
+"{0}\n"
+"\n"
+"Версія додатка: {1}\n"
+"Версія NVDA: {2}\n"
+"Розробник: Mehmet Aykurt\n"
+"Електронна пошта: m.aykurt38@gmail.com\n"
+"Ліцензія: GNU General Public License, версія 2.0\n"
+"\n"
+"Доступна пошта — доступний поштовий додаток для користувачів читача екрана NVDA."
+
+#: globalPlugins/mail/ui/main_window.py:220
+#: globalPlugins/mail/ui/main_window.py:225
+#, python-brace-format
+msgid "{0} Hakkında"
+msgstr "Про {0}"
+
+#: globalPlugins/mail/ui/main_window.py:531
+msgid "&Yeni e-posta yaz\tCtrl+N"
+msgstr "&Написати листа\tCtrl+N"
+
+#: globalPlugins/mail/ui/main_window.py:532
+msgid "&Aç...\tCtrl+O"
+msgstr "&Відкрити...\tCtrl+O"
+
+#: globalPlugins/mail/ui/main_window.py:533
+msgid "&Kaydet...\tCtrl+S"
+msgstr "&Зберегти...\tCtrl+S"
+
+#: globalPlugins/mail/ui/main_window.py:535
+msgid "&Çıkış\tAlt+F4"
+msgstr "Ви&хід\tAlt+F4"
+
+#: globalPlugins/mail/ui/main_window.py:536
+msgid "&Dosya"
+msgstr "&Файл"
+
+#: globalPlugins/mail/ui/main_window.py:539
+msgid "&Bağlan...\tAlt+B"
+msgstr "&Підключитися...\tAlt+B"
+
+#: globalPlugins/mail/ui/main_window.py:540
+msgid "Bağlantıyı &denetle...\tF9"
+msgstr "П&еревірити з’єднання...\tF9"
+
+#: globalPlugins/mail/ui/main_window.py:541
+msgid "Hesap bilgilerini &sil"
+msgstr "&Видалити дані облікового запису"
+
+#: globalPlugins/mail/ui/main_window.py:542
+msgid "&Hesap"
+msgstr "&Обліковий запис"
+
+#: globalPlugins/mail/ui/main_window.py:545
+msgid "&Ara...\tCtrl+F"
+msgstr "&Пошук...\tCtrl+F"
+
+#: globalPlugins/mail/ui/main_window.py:547
+msgid "&Tümünü işaretle\tCtrl+A"
+msgstr "Позначити &все\tCtrl+A"
+
+#: globalPlugins/mail/ui/main_window.py:548
+msgid "İşaretleri &kaldır\tCtrl+Shift+A"
+msgstr "Зн&яти позначки\tCtrl+Shift+A"
+
+#: globalPlugins/mail/ui/main_window.py:551
+msgid "A&rşive gönder\tAlt+R"
+msgstr "&Архівувати\tAlt+R"
+
+#: globalPlugins/mail/ui/main_window.py:552
+msgid "Arşiv klasörlerini &yönet...\tAlt+Shift+R"
+msgstr "&Керувати папками архіву...\tAlt+Shift+R"
+
+#: globalPlugins/mail/ui/main_window.py:553
+msgid "A&rşiv"
+msgstr "&Архів"
+
+#: globalPlugins/mail/ui/main_window.py:554
+msgid "Kişil&er...\tAlt+K"
+msgstr "&Контакти...\tAlt+K"
+
+#: globalPlugins/mail/ui/main_window.py:555
+msgid "İm&za...\tAlt+I"
+msgstr "&Підпис...\tAlt+I"
+
+#: globalPlugins/mail/ui/main_window.py:557
+#: globalPlugins/mail/ui/main_window.py:2570
+msgid "&Sil\tAlt+S"
+msgstr "&Видалити\tAlt+S"
+
+#: globalPlugins/mail/ui/main_window.py:558
+#: globalPlugins/mail/ui/main_window.py:2571
+msgid "&Kalıcı olarak sil\tShift+Delete"
+msgstr "Видалити &назавжди\tShift+Delete"
+
+#: globalPlugins/mail/ui/main_window.py:561
+msgid "&Yenile\tF5"
+msgstr "&Оновити\tF5"
+
+#: globalPlugins/mail/ui/main_window.py:562
+msgid "&E-posta"
+msgstr "&Лист"
+
+#: globalPlugins/mail/ui/main_window.py:565
+msgid "&Yazı tipi..."
+msgstr "&Шрифт..."
+
+#: globalPlugins/mail/ui/main_window.py:566
+msgid "Yazı &boyutu..."
+msgstr "&Розмір шрифту..."
+
+#: globalPlugins/mail/ui/main_window.py:567
+msgid "Yazı &stili..."
+msgstr "&Стиль шрифту..."
+
+#: globalPlugins/mail/ui/main_window.py:569
+msgid "&Metin rengi..."
+msgstr "&Колір тексту..."
+
+#: globalPlugins/mail/ui/main_window.py:570
+msgid "&Arka plan rengi..."
+msgstr "Колір &фону..."
+
+#: globalPlugins/mail/ui/main_window.py:571
+msgid "Sistem &renklerini kullan"
+msgstr "Використовувати &системні кольори"
+
+#: globalPlugins/mail/ui/main_window.py:580
+msgid "&Metin Görünümü"
+msgstr "&Текстовий вигляд"
+
+#: globalPlugins/mail/ui/main_window.py:583
+msgid "&HTML Görünümü"
+msgstr "&Вигляд HTML"
+
+#: globalPlugins/mail/ui/main_window.py:592
+msgid "&E-posta görünümü"
+msgstr "Вигляд &листа"
+
+#: globalPlugins/mail/ui/main_window.py:594
+msgid "&Varsayılan görünüme dön"
+msgstr "Повернутися до &початкового вигляду"
+
+#: globalPlugins/mail/ui/main_window.py:595
+msgid "&Görünüm"
+msgstr "&Вигляд"
+
+#: globalPlugins/mail/ui/main_window.py:598
+msgid "&E-posta sayısı..."
+msgstr "&Кількість листів..."
+
+#: globalPlugins/mail/ui/main_window.py:599
+msgid "Taslak otomatik kayıt &aralığı..."
+msgstr "Інтервал &автоматичного збереження чернеток..."
+
+#: globalPlugins/mail/ui/main_window.py:600
+msgid "&Bildirimler..."
+msgstr "&Сповіщення..."
+
+#: globalPlugins/mail/ui/main_window.py:601
+msgid "Ön i&zleme"
+msgstr "По&передній перегляд"
+
+#: globalPlugins/mail/ui/main_window.py:606
+msgid "&Konuşmaları grupla"
+msgstr "Г&рупувати повідомлення в ланцюжки"
+
+#: globalPlugins/mail/ui/main_window.py:613
+msgid "E-posta içeriğini &olduğu gibi göster (resimler ve biçim yüklenir)"
+msgstr "Показувати &початковий вміст листа (із завантаженням зображень і форматування)"
+
+#: globalPlugins/mail/ui/main_window.py:620
+msgid "Silme işleminden önce onay i&ste"
+msgstr "Запитувати &підтвердження перед видаленням"
+
+#: globalPlugins/mail/ui/main_window.py:626
+msgid "&Kalıcı silme işleminden önce onay iste"
+msgstr "Запитувати підтвердження перед видаленням &назавжди"
+
+#: globalPlugins/mail/ui/main_window.py:633
+msgid "Gönderilen e-posta adreslerini oto&matik kaydet"
+msgstr "Автоматично з&берігати адреси одержувачів надісланих листів"
+
+#: globalPlugins/mail/ui/main_window.py:638
+msgid "Escape tuşuyla eklentiyi kapa&t"
+msgstr "Закривати додаток клавішею &Escape"
+
+#: globalPlugins/mail/ui/main_window.py:643
+msgid "İçe/&dışa aktar..."
+msgstr "І&мпорт/експорт..."
+
+#: globalPlugins/mail/ui/main_window.py:645
+msgid "&Yerel veritabanını sıfırla..."
+msgstr "&Скинути локальну базу даних..."
+
+#: globalPlugins/mail/ui/main_window.py:646
+msgid "&Ayarlar"
+msgstr "&Налаштування"
+
+#: globalPlugins/mail/ui/main_window.py:649
+msgid "&Yardım kılavuzu\tF1"
+msgstr "&Посібник користувача\tF1"
+
+#: globalPlugins/mail/ui/main_window.py:650
+msgid "Ye&nilikler"
+msgstr "Що &нового"
+
+#: globalPlugins/mail/ui/main_window.py:651
+msgid "Geliştiricinin diğer &eklentilerine göz at..."
+msgstr "Переглянути інші &додатки розробника..."
+
+#: globalPlugins/mail/ui/main_window.py:653
+msgid "&Hakkında"
+msgstr "&Про додаток"
+
+#: globalPlugins/mail/ui/main_window.py:654
+msgid "Öneri ve &görüş bildir..."
+msgstr "Надіслати &пропозиції та відгуки..."
+
+#: globalPlugins/mail/ui/main_window.py:655
+msgid "&Yardım"
+msgstr "&Довідка"
+
+#: globalPlugins/mail/ui/main_window.py:664
+#| msgid "Taslak, Gmail'in Taslaklar klasörüne kaydedilemedi."
+msgid "Taslağın kaç saniyede bir Gmail Taslaklar klasörüne kaydedileceğini seçin."
+msgstr "Виберіть, через скільки секунд чернетка автоматично зберігатиметься в папці «Чернетки» Gmail."
+
+#: globalPlugins/mail/ui/main_window.py:665
+msgid "Saniye (1 ile 60 arasında)"
+msgstr "Секунди (від 1 до 60)"
+
+#: globalPlugins/mail/ui/main_window.py:666
+msgid "Taslak otomatik kayıt aralığı"
+msgstr "Інтервал автоматичного збереження чернеток"
+
+#: globalPlugins/mail/ui/main_window.py:674
+#| msgid "Taslak, Gmail'in Taslaklar klasörüne kaydedilemedi."
+msgid "Taslak otomatik kayıt aralığı kaydedilemedi."
+msgstr "Не вдалося зберегти інтервал автоматичного збереження чернеток."
+
+#: globalPlugins/mail/ui/main_window.py:676
+#, python-brace-format
+#| msgid "Taslak, Gmail'in Taslaklar klasörüne kaydedilemedi."
+msgid "Taslaklar her {0} saniyede bir Gmail Taslaklar klasörüne kaydedilecek."
+msgstr "Чернетки зберігатимуться в папці «Чернетки» Gmail з інтервалом {0} с."
+
+#: globalPlugins/mail/ui/main_window.py:679
+msgid "Taslak otomatik kayıt aralığı değiştirilemedi."
+msgstr "Не вдалося змінити інтервал автоматичного збереження чернеток."
+
+#: globalPlugins/mail/ui/main_window.py:726
+msgid "İmza"
+msgstr "Підпис"
+
+#: globalPlugins/mail/ui/main_window.py:731
+msgid "İmza kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти підпис. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/main_window.py:733
+msgid "İmza kaydedildi."
+msgstr "Підпис збережено."
+
+#: globalPlugins/mail/ui/main_window.py:736
+msgid "Kayıtlı imzayı silmek istediğinizden emin misiniz?"
+msgstr "Ви справді хочете видалити збережений підпис?"
+
+#: globalPlugins/mail/ui/main_window.py:737
+msgid "İmzayı sil"
+msgstr "Видалити підпис"
+
+#: globalPlugins/mail/ui/main_window.py:744
+msgid "İmza silinemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося видалити підпис. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/main_window.py:746
+msgid "İmza silindi."
+msgstr "Підпис видалено."
+
+#: globalPlugins/mail/ui/main_window.py:751
+msgid "İmza işlemi sırasında bir hata oluştu."
+msgstr "Сталася помилка під час роботи з підписом."
+
+#: globalPlugins/mail/ui/main_window.py:758
+#: globalPlugins/mail/ui/search_dialog.py:140
+msgid "Arama yapmak için önce Gmail hesabınızı bağlayın."
+msgstr "Щоб виконати пошук, спочатку підключіть обліковий запис Gmail."
+
+#: globalPlugins/mail/ui/main_window.py:766
+msgid "Arama sonucunun bulunduğu klasör açılamadı."
+msgstr "Не вдалося відкрити папку, у якій міститься результат пошуку."
+
+#: globalPlugins/mail/ui/main_window.py:770
+msgid "E-postanın bulunduğu klasör açılıyor..."
+msgstr "Відкриття папки, у якій міститься лист..."
+
+#: globalPlugins/mail/ui/main_window.py:804
+msgid "Yazı tipini seçin:"
+msgstr "Виберіть шрифт:"
+
+#: globalPlugins/mail/ui/main_window.py:805
+msgid "Yazı tipi"
+msgstr "Шрифт"
+
+#: globalPlugins/mail/ui/main_window.py:816
+#: globalPlugins/mail/ui/main_window.py:828
+msgid "Yazı tipi seçilemedi."
+msgstr "Не вдалося вибрати шрифт."
+
+#: globalPlugins/mail/ui/main_window.py:820
+msgid "Yazı tipi ayarı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти налаштування шрифту. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/main_window.py:823
+#, python-brace-format
+msgid "Yazı tipi {0} olarak ayarlandı."
+msgstr "Вибрано шрифт «{0}»."
+
+#: globalPlugins/mail/ui/main_window.py:842
+#, python-brace-format
+msgid "Yazı tipi boyutunu {0} ile {1} arasında yazın:"
+msgstr "Введіть розмір шрифту від {0} до {1}:"
+
+#: globalPlugins/mail/ui/main_window.py:843
+msgid "Yazı boyutu"
+msgstr "Розмір шрифту"
+
+#: globalPlugins/mail/ui/main_window.py:852
+msgid "Yazı tipi boyutu ayarı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти розмір шрифту. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/main_window.py:855
+#, python-brace-format
+msgid "Yazı tipi boyutu {0} olarak ayarlandı."
+msgstr "Установлено розмір шрифту {0}."
+
+#: globalPlugins/mail/ui/main_window.py:862
+msgid "Yazı tipi boyutu ayarlanamadı."
+msgstr "Не вдалося встановити розмір шрифту."
+
+#: globalPlugins/mail/ui/main_window.py:873
+msgid "Yazı stilini seçin:"
+msgstr "Виберіть стиль шрифту:"
+
+#: globalPlugins/mail/ui/main_window.py:874
+msgid "Yazı stili"
+msgstr "Стиль шрифту"
+
+#: globalPlugins/mail/ui/main_window.py:888
+msgid "Yazı stili ayarı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти стиль шрифту. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/main_window.py:891
+#, python-brace-format
+msgid "Yazı stili {0} olarak ayarlandı."
+msgstr "Установлено стиль шрифту «{0}»."
+
+#: globalPlugins/mail/ui/main_window.py:896
+msgid "Yazı stili ayarlanamadı."
+msgstr "Не вдалося встановити стиль шрифту."
+
+#: globalPlugins/mail/ui/main_window.py:907
+msgid "Metin rengini seçin:"
+msgstr "Виберіть колір тексту:"
+
+#: globalPlugins/mail/ui/main_window.py:908
+msgid "Metin rengi"
+msgstr "Колір тексту"
+
+#: globalPlugins/mail/ui/main_window.py:922
+msgid "Metin rengi ayarı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти колір тексту. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/main_window.py:925
+#, python-brace-format
+msgid "Metin rengi {0} olarak ayarlandı."
+msgstr "Установлено колір тексту «{0}»."
+
+#: globalPlugins/mail/ui/main_window.py:930
+msgid "Metin rengi ayarlanamadı."
+msgstr "Не вдалося встановити колір тексту."
+
+#: globalPlugins/mail/ui/main_window.py:941
+msgid "Arka plan rengini seçin:"
+msgstr "Виберіть колір фону:"
+
+#: globalPlugins/mail/ui/main_window.py:942
+msgid "Arka plan rengi"
+msgstr "Колір фону"
+
+#: globalPlugins/mail/ui/main_window.py:956
+msgid "Arka plan rengi ayarı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти колір фону. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/main_window.py:959
+#, python-brace-format
+msgid "Arka plan rengi {0} olarak ayarlandı."
+msgstr "Установлено колір фону «{0}»."
+
+#: globalPlugins/mail/ui/main_window.py:964
+msgid "Arka plan rengi ayarlanamadı."
+msgstr "Не вдалося встановити колір фону."
+
+#: globalPlugins/mail/ui/main_window.py:974
+msgid "Sistem renkleri kullanılacak."
+msgstr "Використовуватимуться системні кольори."
+
+#: globalPlugins/mail/ui/main_window.py:974
+msgid "Özel renk ayarları kullanılacak."
+msgstr "Використовуватимуться власні налаштування кольорів."
+
+#: globalPlugins/mail/ui/main_window.py:976
+msgid "Sistem renkleri ayarı kaydedilemedi."
+msgstr "Не вдалося зберегти налаштування системних кольорів."
+
+#: globalPlugins/mail/ui/main_window.py:979
+msgid "Sistem renkleri ayarı değiştirilemedi."
+msgstr "Не вдалося змінити налаштування системних кольорів."
+
+#: globalPlugins/mail/ui/main_window.py:988
+msgid "E-posta görünümü: Metin olarak ayarlandı."
+msgstr "Вигляд листа: текстовий."
+
+#: globalPlugins/mail/ui/main_window.py:994
+#: globalPlugins/mail/ui/main_window.py:1018
+msgid "E-posta görünümü ayarı kaydedilemedi."
+msgstr "Не вдалося зберегти налаштування вигляду листа."
+
+#: globalPlugins/mail/ui/main_window.py:1001
+#: globalPlugins/mail/ui/main_window.py:1025
+msgid "E-posta görünümü ayarı değiştirilemedi."
+msgstr "Не вдалося змінити вигляд листа."
+
+#: globalPlugins/mail/ui/main_window.py:1012
+msgid "E-posta görünümü: HTML olarak ayarlandı."
+msgstr "Вигляд листа: HTML."
+
+#: globalPlugins/mail/ui/main_window.py:1038
+msgid "Yazı tipi, yazı tipi boyutu, yazı stili, metin rengi ve arka plan rengi varsayılana döndürüldü."
+msgstr "Відновлено початкові шрифт, розмір і стиль шрифту, колір тексту й колір фону."
+
+#: globalPlugins/mail/ui/main_window.py:1040
+msgid "Görünüm ayarları sıfırlanamadı. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося скинути налаштування вигляду. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/main_window.py:1071
+msgid ""
+"Hesap bilgisi bulunamadı.\n"
+"Şimdi bir hesap eklemek ister misiniz?"
+msgstr ""
+"Дані облікового запису не знайдено.\n"
+"Додати обліковий запис зараз?"
+
+#: globalPlugins/mail/ui/main_window.py:1085
+msgid "Silinecek kayıtlı hesap bilgisi yok."
+msgstr "Немає збережених даних облікового запису для видалення."
+
+#: globalPlugins/mail/ui/main_window.py:1088
+msgid "Kayıtlı hesap bilgilerini silmek istediğinizden emin misiniz?"
+msgstr "Ви справді хочете видалити збережені дані облікового запису?"
+
+#: globalPlugins/mail/ui/main_window.py:1089
+msgid "Hesap bilgilerini sil"
+msgstr "Видалити дані облікового запису"
+
+#: globalPlugins/mail/ui/main_window.py:1097
+msgid "Hesap bilgileri silinemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося видалити дані облікового запису. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/main_window.py:1103
+#: globalPlugins/mail/ui/main_window.py:1126
+msgid "Hesap bilgileriniz silinmiştir."
+msgstr "Дані вашого облікового запису видалено."
+
+#: globalPlugins/mail/ui/main_window.py:1104
+msgid "Hesap bilgileri silindi"
+msgstr "Дані облікового запису видалено"
+
+#: globalPlugins/mail/ui/main_window.py:1109
+msgid "Yerel e-posta önbelleği de silinsin mi? Bu bilgisayarda saklanan e-posta başlıkları, okunmuş e-postaların içerikleri ve ek dosyaları silinir. Gmail hesabınızdaki e-postalar etkilenmez."
+msgstr "Видалити також локальний кеш пошти? Збережені на цьому комп’ютері заголовки листів, вміст прочитаних листів і вкладення буде видалено. Листи у вашому обліковому записі Gmail не постраждають."
+
+#: globalPlugins/mail/ui/main_window.py:1112
+msgid "Yerel e-posta önbelleği"
+msgstr "Локальний кеш пошти"
+
+#: globalPlugins/mail/ui/main_window.py:1132
+msgid "Hesap bilgileri silinirken bir hata oluştu."
+msgstr "Сталася помилка під час видалення даних облікового запису."
+
+#: globalPlugins/mail/ui/main_window.py:1138
+msgid "Yerel e-posta önbelleği silindi."
+msgstr "Локальний кеш пошти видалено."
+
+#: globalPlugins/mail/ui/main_window.py:1140
+msgid "Tamamlanmamış silme istekleri olduğu için yerel e-posta önbelleği silinmedi. Daha sonra Ayarlar menüsünden yerel veritabanını sıfırlayabilirsiniz."
+msgstr "Локальний кеш пошти не видалено через незавершені запити на видалення. Пізніше можна скинути локальну базу даних у меню «Налаштування»."
+
+#: globalPlugins/mail/ui/main_window.py:1144
+msgid "Yerel e-posta önbelleği silinemedi."
+msgstr "Не вдалося видалити локальний кеш пошти."
+
+#: globalPlugins/mail/ui/main_window.py:1149
+msgid "Bağlantı denetimi zaten devam ediyor. Lütfen bekleyin."
+msgstr "Перевірка з’єднання вже триває. Зачекайте."
+
+#: globalPlugins/mail/ui/main_window.py:1153
+msgid "Bağlantı denetimi başlatıldı. Lütfen bekleyin."
+msgstr "Розпочато перевірку з’єднання. Зачекайте."
+
+#: globalPlugins/mail/ui/main_window.py:1165
+msgid ""
+"Bağlantı denetimi tamamlanamadı.\n"
+"\n"
+msgstr ""
+"Не вдалося завершити перевірку з’єднання.\n"
+"\n"
+
+#: globalPlugins/mail/ui/main_window.py:1188
+msgid "E-postalar yeni sayıya göre yükleniyor..."
+msgstr "Завантаження листів відповідно до нової кількості..."
+
+#: globalPlugins/mail/ui/main_window.py:1198
+msgid "Silme işleminden önce onay sorulacak."
+msgstr "Перед видаленням запитуватиметься підтвердження."
+
+#: globalPlugins/mail/ui/main_window.py:1198
+msgid "Silme işleminden önce onay sorulmayacak."
+msgstr "Перед видаленням підтвердження не запитуватиметься."
+
+#: globalPlugins/mail/ui/main_window.py:1200
+msgid "Silme onayı ayarı kaydedilemedi."
+msgstr "Не вдалося зберегти налаштування підтвердження видалення."
+
+#: globalPlugins/mail/ui/main_window.py:1214
+msgid "Kalıcı silme işleminden önce onay sorulacak."
+msgstr "Перед видаленням назавжди запитуватиметься підтвердження."
+
+#: globalPlugins/mail/ui/main_window.py:1214
+msgid "Kalıcı silme işleminden önce onay sorulmayacak."
+msgstr "Перед видаленням назавжди підтвердження не запитуватиметься."
+
+#: globalPlugins/mail/ui/main_window.py:1216
+msgid "Kalıcı silme onayı ayarı kaydedilemedi."
+msgstr "Не вдалося зберегти налаштування підтвердження остаточного видалення."
+
+#: globalPlugins/mail/ui/main_window.py:1229
+msgid "Gönderilen adresler otomatik kaydedilecek."
+msgstr "Адреси одержувачів надісланих листів зберігатимуться автоматично."
+
+#: globalPlugins/mail/ui/main_window.py:1229
+msgid "Gönderilen adresler otomatik kaydedilmeyecek."
+msgstr "Адреси одержувачів надісланих листів не зберігатимуться автоматично."
+
+#: globalPlugins/mail/ui/main_window.py:1231
+msgid "Adres otomatik kaydetme ayarı kaydedilemedi."
+msgstr "Не вдалося зберегти налаштування автоматичного збереження адрес."
+
+#: globalPlugins/mail/ui/main_window.py:1244
+msgid "Escape tuşu eklentiyi kapatacak."
+msgstr "Клавіша Escape закриватиме додаток."
+
+#: globalPlugins/mail/ui/main_window.py:1244
+msgid "Escape tuşu eklentiyi kapatmayacak."
+msgstr "Клавіша Escape не закриватиме додаток."
+
+#: globalPlugins/mail/ui/main_window.py:1246
+msgid "Escape ile kapatma ayarı kaydedilemedi."
+msgstr "Не вдалося зберегти налаштування закриття клавішею Escape."
+
+#: globalPlugins/mail/ui/main_window.py:1277
+msgid "Ön izleme etkinleştirildi."
+msgstr "Попередній перегляд увімкнено."
+
+#: globalPlugins/mail/ui/main_window.py:1283
+msgid "Ön izleme kapatıldı."
+msgstr "Попередній перегляд вимкнено."
+
+#: globalPlugins/mail/ui/main_window.py:1292
+msgid "Ön izleme ayarı kaydedilemedi."
+msgstr "Не вдалося зберегти налаштування попереднього перегляду."
+
+#: globalPlugins/mail/ui/main_window.py:1298
+msgid "Ön izleme hazırlanıyor..."
+msgstr "Підготовка попереднього перегляду..."
+
+#: globalPlugins/mail/ui/main_window.py:1322
+#| msgid "İçe aktarılan ayarlar kaydedilemedi."
+msgid "E-posta içeriği ayarı kaydedilemedi."
+msgstr "Не вдалося зберегти налаштування вмісту листа."
+
+#: globalPlugins/mail/ui/main_window.py:1325
+msgid "E-posta içeriği olduğu gibi gösterilecek. Resimler ve biçim internetten yüklenir."
+msgstr "Показуватиметься початковий вміст листа. Зображення й форматування завантажуватимуться з Інтернету."
+
+#: globalPlugins/mail/ui/main_window.py:1327
+msgid "E-postalarda resimler ve harici içerik gizlenecek."
+msgstr "Зображення й зовнішній вміст у листах буде приховано."
+
+#: globalPlugins/mail/ui/main_window.py:1342
+msgid "Konuşma gruplama ayarı kaydedilemedi."
+msgstr "Не вдалося зберегти налаштування групування ланцюжків повідомлень."
+
+#: globalPlugins/mail/ui/main_window.py:1345
+msgid "Konuşmalar gruplanacak."
+msgstr "Повідомлення групуватимуться в ланцюжки."
+
+#: globalPlugins/mail/ui/main_window.py:1345
+msgid "E-postalar ayrı ayrı gösterilecek."
+msgstr "Листи показуватимуться окремо."
+
+#: globalPlugins/mail/ui/main_window.py:1350
+msgid "Konuşmalar hazırlanıyor..."
+msgstr "Підготовка ланцюжків повідомлень..."
+
+#: globalPlugins/mail/ui/main_window.py:1350
+msgid "E-postalar hazırlanıyor..."
+msgstr "Підготовка листів..."
+
+#: globalPlugins/mail/ui/main_window.py:1394
+msgid "Ön izleme için klasör açılamadı."
+msgstr "Не вдалося відкрити папку для попереднього перегляду."
+
+#: globalPlugins/mail/ui/main_window.py:1582
+#, python-brace-format
+msgid "Seçili e-postaya '{0}' etiketi eklenecektir. Tüm Postalar Gmail'in ana görünümü olduğu için e-posta burada görünmeye devam edebilir. Devam etmek istiyor musunuz?"
+msgstr "До вибраного листа буде додано мітку «{0}». Оскільки «Уся пошта» є основним поданням Gmail, лист може залишатися в ньому. Продовжити?"
+
+#: globalPlugins/mail/ui/main_window.py:1584
+#, python-brace-format
+msgid "Seçili {0} e-postaya '{1}' etiketi eklenecektir. Tüm Postalar Gmail'in ana görünümü olduğu için e-postalar burada görünmeye devam edebilir. Devam etmek istiyor musunuz?"
+msgstr "До вибраних листів (кількість: {0}) буде додано мітку «{1}». Оскільки «Уся пошта» є основним поданням Gmail, листи можуть залишатися в ньому. Продовжити?"
+
+#: globalPlugins/mail/ui/main_window.py:1586
+msgid "Tüm Postalar taşıma uyarısı"
+msgstr "Попередження про переміщення з папки «Уся пошта»"
+
+#: globalPlugins/mail/ui/main_window.py:1649
+msgid "Devam eden işlem tamamlanınca e-posta listesi otomatik yenilenecek."
+msgstr "Після завершення поточної дії список листів оновиться автоматично."
+
+#: globalPlugins/mail/ui/main_window.py:1911
+msgid "Klasörler güncelleniyor."
+msgstr "Оновлення папок."
+
+#: globalPlugins/mail/ui/main_window.py:1917
+msgid "E-posta listesi güncelleniyor."
+msgstr "Оновлення списку листів."
+
+#: globalPlugins/mail/ui/main_window.py:2012
+msgid "Silme Hatası"
+msgstr "Помилка видалення"
+
+#: globalPlugins/mail/ui/main_window.py:2028
+msgid "Klasör yüklenirken lütfen bekleyin."
+msgstr "Зачекайте, поки завантажиться папка."
+
+#: globalPlugins/mail/ui/main_window.py:2061
+msgid "Taslaklar sunucudan yenilenecek."
+msgstr "Чернетки буде оновлено із сервера."
+
+#: globalPlugins/mail/ui/main_window.py:2083
+#: globalPlugins/mail/ui/main_window.py:2099
+#, python-brace-format
+msgid "{0} yükleniyor..."
+msgstr "Завантаження {0}..."
+
+#: globalPlugins/mail/ui/main_window.py:2189
+#, python-brace-format
+msgid "{0} e-posta '{1}' klasörüne taşınacaktır. Devam etmek istiyor musunuz?"
+msgstr "Лист ({0}) буде переміщено в папку «{1}». Продовжити?"
+
+#: globalPlugins/mail/ui/main_window.py:2191
+#, python-brace-format
+msgid "Seçili {0} e-posta '{1}' klasörüne taşınacaktır. Devam etmek istiyor musunuz?"
+msgstr "Вибрані листи (кількість: {0}) буде переміщено в папку «{1}». Продовжити?"
+
+#: globalPlugins/mail/ui/main_window.py:2193
+msgid "Taşıma onayı"
+msgstr "Підтвердження переміщення"
+
+#: globalPlugins/mail/ui/main_window.py:2198
+msgid "Lütfen taşımak için e-posta seçin."
+msgstr "Виберіть лист для переміщення."
+
+#: globalPlugins/mail/ui/main_window.py:2202
+#: globalPlugins/mail/ui/main_window.py:2267
+msgid "Hedef klasör bulunamadı."
+msgstr "Цільову папку не знайдено."
+
+#: globalPlugins/mail/ui/main_window.py:2205
+msgid "E-posta zaten seçili klasörde bulunuyor."
+msgstr "Лист уже міститься у вибраній папці."
+
+#: globalPlugins/mail/ui/main_window.py:2210
+#: globalPlugins/mail/ui/main_window.py:2269
+msgid "Kaynak ve hedef klasör aynı."
+msgstr "Вихідна й цільова папки однакові."
+
+#: globalPlugins/mail/ui/main_window.py:2244
+#, python-brace-format
+msgid "E-postalar '{0}' klasörüne taşınıyor."
+msgstr "Листи переміщуються в папку «{0}»."
+
+#: globalPlugins/mail/ui/main_window.py:2246
+#, python-brace-format
+msgid "E-posta '{0}' klasörüne taşınıyor."
+msgstr "Лист переміщується в папку «{0}»."
+
+#: globalPlugins/mail/ui/main_window.py:2263
+msgid "Taşınacak e-posta bulunamadı."
+msgstr "Не знайдено листа для переміщення."
+
+#: globalPlugins/mail/ui/main_window.py:2283
+msgid "Hedef klasör etiketi hazırlanamadı."
+msgstr "Не вдалося підготувати мітку цільової папки."
+
+#: globalPlugins/mail/ui/main_window.py:2289
+msgid "E-postalar hedef etikete eklenemedi."
+msgstr "Не вдалося додати до листів цільову мітку."
+
+#: globalPlugins/mail/ui/main_window.py:2296
+#, python-brace-format
+msgid "E-postaya '{0}' etiketi eklendi. Tüm Postalarda görünmeye devam edebilir."
+msgstr "До листа додано мітку «{0}». Він може залишатися в папці «Уся пошта»."
+
+#: globalPlugins/mail/ui/main_window.py:2296
+#, python-brace-format
+msgid "E-postalara '{0}' etiketi eklendi. Tüm Postalarda görünmeye devam edebilirler."
+msgstr "До листів додано мітку «{0}». Вони можуть залишатися в папці «Уся пошта»."
+
+#: globalPlugins/mail/ui/main_window.py:2298
+#, python-brace-format
+msgid "E-posta '{0}' klasörüne taşındı."
+msgstr "Лист переміщено в папку «{0}»."
+
+#: globalPlugins/mail/ui/main_window.py:2298
+#, python-brace-format
+msgid "E-postalar '{0}' klasörüne taşındı."
+msgstr "Листи переміщено в папку «{0}»."
+
+#: globalPlugins/mail/ui/main_window.py:2313
+msgid "Taşıma işlemi sırasında bir hata oluştu."
+msgstr "Сталася помилка під час переміщення."
+
+#: globalPlugins/mail/ui/main_window.py:2318
+msgid "Yerel veritabanı, çevrim dışı e-posta içerikleri ve önbelleğe alınmış ekler tamamen silinecektir. Gmail hesabınızdaki e-postalar, hesap bilgileriniz, kişileriniz ve ayarlarınız silinmeyecektir. Devam etmek istiyor musunuz?"
+msgstr "Локальну базу даних, вміст листів для читання офлайн і кешовані вкладення буде повністю видалено. Листи у вашому обліковому записі Gmail, дані облікового запису, контакти й налаштування не буде видалено. Продовжити?"
+
+#: globalPlugins/mail/ui/main_window.py:2322
+msgid "Yerel veritabanını sıfırla"
+msgstr "Скинути локальну базу даних"
+
+#: globalPlugins/mail/ui/main_window.py:2326
+msgid "Bekleyen yerel silme istekleri de iptal edilecektir. Sunucuda daha önce tamamlanmış silmeler geri alınmaz. Bekleyen istekleri iptal ederek sıfırlamak istiyor musunuz?"
+msgstr "Запити на локальне видалення, що очікують виконання, також буде скасовано. Уже виконані на сервері видалення не можна скасувати. Скинути базу даних зі скасуванням цих запитів?"
+
+#: globalPlugins/mail/ui/main_window.py:2327
+msgid "Bekleyen silme isteklerini iptal et"
+msgstr "Скасувати запити на видалення, що очікують виконання"
+
+#: globalPlugins/mail/ui/main_window.py:2331
+msgid "Yerel veritabanı sıfırlanıyor."
+msgstr "Скидання локальної бази даних."
+
+#: globalPlugins/mail/ui/main_window.py:2348
+msgid "Yerel veritabanı ve ek önbelleği sıfırlandı. E-postalar yeniden eşitlenecektir."
+msgstr "Локальну базу даних і кеш вкладень скинуто. Листи буде синхронізовано повторно."
+
+#: globalPlugins/mail/ui/main_window.py:2353
+#: globalPlugins/mail/ui/main_window.py:2375
+#: globalPlugins/mail/ui/main_window.py:2400
+msgid "Önce Gmail hesabınıza bağlanın."
+msgstr "Спочатку підключіть обліковий запис Gmail."
+
+#: globalPlugins/mail/ui/main_window.py:2356
+msgid "Çöp Kutusundaki bütün e-postalar Gmail hesabınızdan kalıcı olarak silinecektir. Bu işlem geri alınamaz. Devam etmek istiyor musunuz?"
+msgstr "Усі листи в кошику буде назавжди видалено з облікового запису Gmail. Цю дію не можна скасувати. Продовжити?"
+
+#: globalPlugins/mail/ui/main_window.py:2359
+msgid "Çöp Kutusunu boşalt"
+msgstr "Очистити кошик"
+
+#: globalPlugins/mail/ui/main_window.py:2369
+msgid "Çöp Kutusu listeden temizlendi. Kalıcı silme arka planda sürüyor."
+msgstr "Список кошика очищено. Остаточне видалення триває у фоновому режимі."
+
+#: globalPlugins/mail/ui/main_window.py:2378
+msgid "Spam klasöründeki bütün e-postalar Gmail hesabınızdan kalıcı olarak silinecektir. Bu işlem geri alınamaz. Devam etmek istiyor musunuz?"
+msgstr "Усі листи в папці «Спам» буде назавжди видалено з облікового запису Gmail. Цю дію не можна скасувати. Продовжити?"
+
+#: globalPlugins/mail/ui/main_window.py:2381
+msgid "Spam klasörünü boşalt"
+msgstr "Очистити папку «Спам»"
+
+#: globalPlugins/mail/ui/main_window.py:2394
+msgid "Spam klasörü listeden temizlendi. Kalıcı silme arka planda sürüyor."
+msgstr "Список папки «Спам» очищено. Остаточне видалення триває у фоновому режимі."
+
+#: globalPlugins/mail/ui/main_window.py:2403
+msgid "Gönderilen E-postalar klasöründeki bütün e-postalar Çöp Kutusuna taşınacaktır. Bu e-postalar Çöp Kutusu boşaltılana kadar geri alınabilir. Devam etmek istiyor musunuz?"
+msgstr "Усі листи з папки «Надіслані» буде переміщено в кошик. Їх можна відновити, доки кошик не очищено. Продовжити?"
+
+#: globalPlugins/mail/ui/main_window.py:2408
+msgid "Gönderilenleri Çöp Kutusuna taşı"
+msgstr "Перемістити надіслані листи в кошик"
+
+#: globalPlugins/mail/ui/main_window.py:2427
+msgid "Gönderilen E-postalar listeden temizlendi. Taşıma arka planda sürüyor."
+msgstr "Список надісланих листів очищено. Переміщення триває у фоновому режимі."
+
+#: globalPlugins/mail/ui/main_window.py:2464
+msgid "Bu klasör için toplu işlem zaten arka planda sürüyor."
+msgstr "Пакетна обробка цієї папки вже триває у фоновому режимі."
+
+#: globalPlugins/mail/ui/main_window.py:2494
+msgid "İşlem başlatılamadı. Lütfen yeniden deneyin."
+msgstr "Не вдалося розпочати дію. Повторіть спробу."
+
+#: globalPlugins/mail/ui/main_window.py:2536
+msgid "Gönderilenleri Çöp Kutusuna &taşı..."
+msgstr "&Перемістити надіслані листи в кошик..."
+
+#: globalPlugins/mail/ui/main_window.py:2539
+msgid "Çöp Kutusunu &boşalt..."
+msgstr "&Очистити кошик..."
+
+#: globalPlugins/mail/ui/main_window.py:2541
+msgid "Spam klasörünü &boşalt..."
+msgstr "О&чистити папку «Спам»..."
+
+#: globalPlugins/mail/ui/main_window.py:2549
+msgid "&Yanıtla\tCtrl+R"
+msgstr "&Відповісти\tCtrl+R"
+
+#: globalPlugins/mail/ui/main_window.py:2550
+msgid "İ&let\tCtrl+Shift+F"
+msgstr "&Переслати\tCtrl+Shift+F"
+
+#: globalPlugins/mail/ui/main_window.py:2564
+msgid "Taşınabilecek klasör yok"
+msgstr "Немає папок для переміщення"
+
+#: globalPlugins/mail/ui/main_window.py:2581
+msgid "İşaretlemek için önce bir klasöre girin."
+msgstr "Щоб позначити листи, спочатку відкрийте папку."
+
+#: globalPlugins/mail/ui/main_window.py:2594
+#, python-brace-format
+msgid "{0} e-posta işaretlendi."
+msgstr "Позначено листів: {0}."
+
+#: globalPlugins/mail/ui/main_window.py:2598
+#: globalPlugins/mail/ui/main_window.py:2601
+msgid "Kaldırılacak işaret yok."
+msgstr "Немає позначок для зняття."
+
+#: globalPlugins/mail/ui/main_window.py:2610
+msgid "İşaretler kaldırıldı."
+msgstr "Позначки знято."
+
+#: globalPlugins/mail/ui/message_actions.py:85
+msgid "Daha önce kaydettiğiniz EML dosyasını seçin."
+msgstr "Виберіть раніше збережений файл EML."
+
+#: globalPlugins/mail/ui/message_actions.py:86
+msgid "EML dosyaları (*.eml)|*.eml"
+msgstr "Файли EML (*.eml)|*.eml"
+
+#: globalPlugins/mail/ui/message_actions.py:103
+#: globalPlugins/mail/ui/message_actions.py:138
+msgid "Lütfen EML uzantılı bir dosya seçin."
+msgstr "Виберіть файл із розширенням EML."
+
+#: globalPlugins/mail/ui/message_actions.py:115
+msgid "Seçtiğiniz EML dosyası Gelen Kutusuna eklenecektir. Bu işlem e-postayı yeniden göndermez; yalnızca Gmail hesabınıza bir kopya olarak ekler. Devam etmek istiyor musunuz?"
+msgstr "Вибраний файл EML буде додано до папки «Вхідні». Ця дія не надсилає лист повторно, а лише додає його копію до вашого облікового запису Gmail. Продовжити?"
+
+#: globalPlugins/mail/ui/message_actions.py:118
+msgid "EML dosyasını aç"
+msgstr "Відкрити файл EML"
+
+#: globalPlugins/mail/ui/message_actions.py:126
+msgid "EML dosyası açılıyor."
+msgstr "Відкриття файлу EML."
+
+#: globalPlugins/mail/ui/message_actions.py:136
+msgid "EML dosyası bulunamadı."
+msgstr "Файл EML не знайдено."
+
+#: globalPlugins/mail/ui/message_actions.py:153
+msgid "EML dosyası Gelen Kutusuna eklenemedi."
+msgstr "Не вдалося додати файл EML до папки «Вхідні»."
+
+#: globalPlugins/mail/ui/message_actions.py:155
+msgid "EML dosyası Gelen Kutusuna eklendi."
+msgstr "Файл EML додано до папки «Вхідні»."
+
+#: globalPlugins/mail/ui/message_actions.py:159
+msgid "Gelen Kutusu yenileniyor..."
+msgstr "Оновлення папки «Вхідні»..."
+
+#: globalPlugins/mail/ui/message_actions.py:170
+msgid "EML dosyası açılırken bir hata oluştu. Lütfen dosyayı, bağlantınızı ve hesap bilgilerinizi denetleyin."
+msgstr "Сталася помилка під час відкриття файлу EML. Перевірте файл, з’єднання та дані облікового запису."
+
+#: globalPlugins/mail/ui/message_actions.py:178
+msgid "Kaydetmek için önce bir klasöre girin ve e-posta seçin."
+msgstr "Щоб зберегти лист, спочатку відкрийте папку й виберіть лист."
+
+#: globalPlugins/mail/ui/message_actions.py:180
+msgid "Kaydetmek için e-posta seçin."
+msgstr "Виберіть лист для збереження."
+
+#: globalPlugins/mail/ui/message_actions.py:192
+msgid "E-postayı kaydet"
+msgstr "Зберегти лист"
+
+#: globalPlugins/mail/ui/message_actions.py:195
+msgid "EML dosyaları (*.eml)|*.eml|TXT dosyaları (*.txt)|*.txt"
+msgstr "Файли EML (*.eml)|*.eml|Файли TXT (*.txt)|*.txt"
+
+#: globalPlugins/mail/ui/message_actions.py:219
+#, python-brace-format
+msgid "E-posta {0} olarak kaydediliyor."
+msgstr "Збереження листа у форматі {0}."
+
+#: globalPlugins/mail/ui/message_actions.py:249
+#: globalPlugins/mail/ui/message_actions.py:632
+#, python-brace-format
+#| msgid "Konu: {0}."
+msgid "Kimden: {0}"
+msgstr "Від: {0}"
+
+#: globalPlugins/mail/ui/message_actions.py:250
+#: globalPlugins/mail/ui/message_actions.py:633
+#, python-brace-format
+#| msgid "Konu: {0}."
+msgid "Kime: {0}"
+msgstr "Кому: {0}"
+
+#: globalPlugins/mail/ui/message_actions.py:253
+#, python-brace-format
+msgid "Bilgi: {0}"
+msgstr "Копія: {0}"
+
+#: globalPlugins/mail/ui/message_actions.py:256
+#, python-brace-format
+#| msgid "Konu: {0}."
+msgid "Konu: {0}"
+msgstr "Тема: {0}"
+
+#: globalPlugins/mail/ui/message_actions.py:257
+#: globalPlugins/mail/ui/message_actions.py:634
+#, python-brace-format
+#| msgid "Tarih yok"
+msgid "Tarih: {0}"
+msgstr "Дата: {0}"
+
+#: globalPlugins/mail/ui/message_actions.py:258
+#, python-brace-format
+msgid "Klasör: {0}"
+msgstr "Папка: {0}"
+
+#: globalPlugins/mail/ui/message_actions.py:259
+#, python-brace-format
+msgid "IMAP klasörü: {0}"
+msgstr "Папка IMAP: {0}"
+
+#: globalPlugins/mail/ui/message_actions.py:260
+#, python-brace-format
+msgid "Ek sayısı: {0}"
+msgstr "Кількість вкладень: {0}"
+
+#: globalPlugins/mail/ui/message_actions.py:264
+msgid "Ekler:"
+msgstr "Вкладення:"
+
+#: globalPlugins/mail/ui/message_actions.py:274
+msgid "Desteklenmeyen kaydetme biçimi."
+msgstr "Непідтримуваний формат збереження."
+
+#: globalPlugins/mail/ui/message_actions.py:285
+#: globalPlugins/mail/ui/message_actions.py:293
+msgid "Kaydedilecek e-posta"
+msgstr "Лист для збереження"
+
+#: globalPlugins/mail/ui/message_actions.py:289
+msgid "E-posta sunucudan alınamadı."
+msgstr "Не вдалося отримати лист із сервера."
+
+#: globalPlugins/mail/ui/message_actions.py:292
+#: globalPlugins/mail/ui/message_actions.py:497
+msgid "E-posta içeriği alınamadı."
+msgstr "Не вдалося отримати вміст листа."
+
+#: globalPlugins/mail/ui/message_actions.py:307
+#, python-brace-format
+msgid "E-posta dosyaya yazılamadı: {0}. Seçilen klasör yazma korumalı olabilir, disk dolu olabilir veya güvenlik yazılımı dosyayı kilitlemiş olabilir."
+msgstr "Не вдалося записати лист у файл: {0}. Можливо, вибрану папку захищено від запису, диск заповнений або файл заблоковано захисним ПЗ."
+
+#: globalPlugins/mail/ui/message_actions.py:317
+msgid "Kaydetme işlemi sırasında bir hata oluştu. Lütfen dosya izinlerini ve bağlantınızı denetleyin."
+msgstr "Сталася помилка під час збереження. Перевірте дозволи на доступ до файлів і з’єднання."
+
+#: globalPlugins/mail/ui/message_actions.py:322
+msgid "E-posta kaydedildi"
+msgstr "Лист збережено"
+
+#: globalPlugins/mail/ui/message_actions.py:328
+#, python-brace-format
+msgid ""
+"E-postanız {0} formatında kaydedilmiştir.\n"
+"\n"
+"Klasör: {1}"
+msgstr ""
+"Ваш лист збережено у форматі {0}.\n"
+"\n"
+"Папка: {1}"
+
+#: globalPlugins/mail/ui/message_actions.py:334
+msgid "Klasörü aç"
+msgstr "Відкрити папку"
+
+#: globalPlugins/mail/ui/message_actions.py:335
+msgid "Kapat"
+msgstr "Закрити"
+
+#: globalPlugins/mail/ui/message_actions.py:351
+msgid "Kaydedilen klasör bulunamadı."
+msgstr "Не знайдено папки зі збереженим файлом."
+
+#: globalPlugins/mail/ui/message_actions.py:358
+msgid "Kaydedilen klasör açılamadı."
+msgstr "Не вдалося відкрити папку зі збереженим файлом."
+
+#: globalPlugins/mail/ui/message_actions.py:395
+#: globalPlugins/mail/ui/message_actions.py:402
+msgid "E-posta yazma penceresi açılamadı."
+msgstr "Не вдалося відкрити вікно написання листа."
+
+#: globalPlugins/mail/ui/message_actions.py:396
+msgid "E-posta yazma hatası"
+msgstr "Помилка написання листа"
+
+#: globalPlugins/mail/ui/message_actions.py:458
+msgid "Lütfen işlem yapmak istediğiniz e-postayı seçin."
+msgstr "Виберіть лист, з яким потрібно виконати дію."
+
+#: globalPlugins/mail/ui/message_actions.py:471
+msgid "Yanıt hazırlanıyor."
+msgstr "Підготовка відповіді."
+
+#: globalPlugins/mail/ui/message_actions.py:472
+#: globalPlugins/mail/ui/message_view.py:667
+msgid "İletilecek e-posta hazırlanıyor."
+msgstr "Підготовка листа для пересилання."
+
+#: globalPlugins/mail/ui/message_actions.py:494
+#: globalPlugins/mail/ui/message_actions.py:501
+msgid "Yanıt veya iletme için e-posta"
+msgstr "Лист для відповіді або пересилання"
+
+#: globalPlugins/mail/ui/message_actions.py:508
+msgid "Bütün ekler alınamadığı için iletme hazırlığı durduruldu."
+msgstr "Підготовку до пересилання зупинено, оскільки не вдалося отримати всі вкладення."
+
+#: globalPlugins/mail/ui/message_actions.py:543
+msgid "E-posta hazırlanırken bir hata oluştu."
+msgstr "Сталася помилка під час підготовки листа."
+
+#: globalPlugins/mail/ui/message_actions.py:552
+#: globalPlugins/mail/ui/message_view.py:645
+#, python-brace-format
+msgid ""
+"\n"
+"\n"
+"\n"
+"--- Orijinal E-posta ---\n"
+"{0}"
+msgstr ""
+"\n"
+"\n"
+"\n"
+"--- Початковий лист ---\n"
+"{0}"
+
+#: globalPlugins/mail/ui/message_actions.py:558
+#, python-brace-format
+msgid ""
+"\n"
+"\n"
+"\n"
+"--- İletilen E-posta ---\n"
+"{0}"
+msgstr ""
+"\n"
+"\n"
+"\n"
+"--- Пересланий лист ---\n"
+"{0}"
+
+#: globalPlugins/mail/ui/message_actions.py:609
+msgid "Konuşmanın bulunduğu klasör açılamadı."
+msgstr "Не вдалося відкрити папку, що містить ланцюжок повідомлень."
+
+#: globalPlugins/mail/ui/message_actions.py:619
+msgid "Konuşmadaki e-postalar bulunamadı."
+msgstr "Не знайдено листів у ланцюжку повідомлень."
+
+#: globalPlugins/mail/ui/message_actions.py:626
+#: globalPlugins/mail/ui/message_view.py:89
+#, python-brace-format
+msgid "Bilgi: {0}\n"
+msgstr "Копія: {0}\n"
+
+#: globalPlugins/mail/ui/message_actions.py:628
+msgid "İleti gövdesi önbelleğe alınamadı."
+msgstr "Не вдалося кешувати текст повідомлення."
+
+#: globalPlugins/mail/ui/message_actions.py:629
+#: globalPlugins/mail/ui/message_view.py:110
+#, python-brace-format
+msgid "{0}. ileti"
+msgstr "Повідомлення {0}"
+
+#: globalPlugins/mail/ui/message_actions.py:642
+#: globalPlugins/mail/ui/message_view.py:137
+msgid "Bilgi:"
+msgstr "Копія:"
+
+#: globalPlugins/mail/ui/message_actions.py:644
+#: globalPlugins/mail/ui/message_actions.py:646
+#: globalPlugins/mail/ui/message_view.py:135
+msgid "Kimden:"
+msgstr "Від:"
+
+#: globalPlugins/mail/ui/message_actions.py:644
+#: globalPlugins/mail/ui/message_actions.py:646
+#: globalPlugins/mail/ui/message_view.py:136
+msgid "Kime:"
+msgstr "Кому:"
+
+#: globalPlugins/mail/ui/message_actions.py:644
+#: globalPlugins/mail/ui/message_actions.py:646
+#: globalPlugins/mail/ui/message_view.py:138
+#| msgid "Tarih yok"
+msgid "Tarih:"
+msgstr "Дата:"
+
+#: globalPlugins/mail/ui/message_actions.py:703
+msgid "Konuşma açılırken bir hata oluştu."
+msgstr "Сталася помилка під час відкриття ланцюжка повідомлень."
+
+#: globalPlugins/mail/ui/message_actions.py:716
+msgid "Eklerin indirileceği e-posta bilgisi bulunamadı."
+msgstr "Не знайдено даних листа, вкладення якого потрібно завантажити."
+
+#: globalPlugins/mail/ui/message_actions.py:731
+#| msgid "Gösterilecek e-posta yok."
+msgid "Ekleri indirilecek e-posta"
+msgstr "Лист, вкладення якого потрібно завантажити"
+
+#: globalPlugins/mail/ui/message_actions.py:733
+msgid "Ekler sunucudan alınamadı."
+msgstr "Не вдалося отримати вкладення із сервера."
+
+#: globalPlugins/mail/ui/message_actions.py:736
+msgid "Ekler için e-posta içeriği boş döndü."
+msgstr "Отримано порожній вміст листа під час отримання вкладень."
+
+#: globalPlugins/mail/ui/message_actions.py:745
+msgid "Bu e-postada kaydedilebilir ek dosya bulunamadı."
+msgstr "У цьому листі не знайдено вкладень, які можна зберегти."
+
+#: globalPlugins/mail/ui/message_actions.py:753
+msgid "Kaydedilebilir ek dosya bulunamadı."
+msgstr "Не знайдено вкладень, які можна зберегти."
+
+#: globalPlugins/mail/ui/message_actions.py:755
+#, python-brace-format
+msgid "{0} ek dosya kaydedildi, ancak {1} e-postanın ekleri alınamadı. Klasör: {2}"
+msgstr "Збережено вкладень: {0}, але не вдалося отримати вкладення з листів (кількість: {1}). Папка: {2}"
+
+#: globalPlugins/mail/ui/message_actions.py:759
+#: globalPlugins/mail/ui/message_view.py:626
+#, python-brace-format
+msgid "{0} ek dosya kaydedildi. Klasör: {1}"
+msgstr "Збережено вкладень: {0}. Папка: {1}"
+
+#: globalPlugins/mail/ui/message_actions.py:766
+msgid "Ekler indirilemedi. Lütfen bağlantınızı ve dosya izinlerini denetleyin."
+msgstr "Не вдалося завантажити вкладення. Перевірте з’єднання й дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/message_actions.py:776
+msgid "Taslak kimliği doğrulanamadı."
+msgstr "Не вдалося підтвердити ідентифікатор чернетки."
+
+#: globalPlugins/mail/ui/message_actions.py:778
+#: globalPlugins/mail/ui/message_actions.py:782
+#| msgid "Taslaklar"
+msgid "Taslak"
+msgstr "Чернетка"
+
+#: globalPlugins/mail/ui/message_actions.py:780
+#| msgid "Toplu işlem için klasör içeriği alınamadı."
+msgid "Taslak içeriği alınamadı."
+msgstr "Не вдалося отримати вміст чернетки."
+
+#: globalPlugins/mail/ui/message_actions.py:788
+msgid "Taslağın bütün ekleri alınamadığı için düzenleme açılmadı. Eski taslak korundu."
+msgstr "Редагування не відкрито, оскільки не вдалося отримати всі вкладення чернетки. Попередню чернетку збережено."
+
+#: globalPlugins/mail/ui/message_actions.py:890
+msgid "E-posta metni ek dosyaları indirmeden alınamadı."
+msgstr "Не вдалося отримати текст листа без завантаження вкладень."
+
+#: globalPlugins/mail/ui/message_actions.py:899
+msgid "E-posta açılırken bir hata oluştu."
+msgstr "Сталася помилка під час відкриття листа."
+
+#: globalPlugins/mail/ui/message_list.py:20
+msgid "Eki var. "
+msgstr "З вкладенням. "
+
+#: globalPlugins/mail/ui/message_list.py:31
+msgid "Bilgi yok."
+msgstr "Немає відомостей."
+
+#: globalPlugins/mail/ui/message_list.py:58
+#: globalPlugins/mail/ui/search_dialog.py:75
+msgid "Kimden"
+msgstr "Від"
+
+#: globalPlugins/mail/ui/message_list.py:93
+msgid "okunmamış"
+msgstr "непрочитане"
+
+#: globalPlugins/mail/ui/message_list.py:110
+msgid "E-posta listesi"
+msgstr "Список листів"
+
+#: globalPlugins/mail/ui/message_view.py:63
+msgid "E-posta"
+msgstr "Лист"
+
+#: globalPlugins/mail/ui/message_view.py:85
+#, python-brace-format
+msgid ""
+"\n"
+"Bu e-postada {0} ek dosya var.\n"
+msgstr ""
+"\n"
+"Кількість вкладень у цьому листі: {0}.\n"
+
+#: globalPlugins/mail/ui/message_view.py:87
+msgid "Bazı ekler çevrim dışı önbellekte bulunmuyor.\n"
+msgstr "Деяких вкладень немає в кеші для читання офлайн.\n"
+
+#: globalPlugins/mail/ui/message_view.py:88
+#, python-brace-format
+#| msgid "Konu: {0}."
+msgid "Kime: {0}\n"
+msgstr "Кому: {0}\n"
+
+#: globalPlugins/mail/ui/message_view.py:96
+#, python-brace-format
+#| msgid "Konu: {0}."
+msgid "Kimden: {0}\n"
+msgstr "Від: {0}\n"
+
+#: globalPlugins/mail/ui/message_view.py:98
+#, python-brace-format
+#| msgid "Tarih yok"
+msgid "Tarih: {0}\n"
+msgstr "Дата: {0}\n"
+
+#: globalPlugins/mail/ui/message_view.py:99
+#, python-brace-format
+#| msgid "Konu: {0}."
+msgid "Konu: {0}\n"
+msgstr "Тема: {0}\n"
+
+#: globalPlugins/mail/ui/message_view.py:122
+#: globalPlugins/mail/ui/message_view.py:200
+msgid "E-posta içeriği"
+msgstr "Вміст листа"
+
+#: globalPlugins/mail/ui/message_view.py:139
+#| msgid "Konu: {0}."
+msgid "Konu:"
+msgstr "Тема:"
+
+#: globalPlugins/mail/ui/message_view.py:197
+msgid "E-posta üst bilgileri"
+msgstr "Заголовки листа"
+
+#: globalPlugins/mail/ui/message_view.py:225
+#, python-brace-format
+msgid "&Ekleri kaydet ({0})"
+msgstr "&Зберегти вкладення ({0})"
+
+#: globalPlugins/mail/ui/message_view.py:225
+msgid "&Ekleri kaydet"
+msgstr "&Зберегти вкладення"
+
+#: globalPlugins/mail/ui/message_view.py:230
+msgid "&Yanıtla"
+msgstr "&Відповісти"
+
+#: globalPlugins/mail/ui/message_view.py:234
+msgid "İ&let"
+msgstr "&Переслати"
+
+#: globalPlugins/mail/ui/message_view.py:238
+msgid "A&rşivle"
+msgstr "&Архівувати"
+
+#: globalPlugins/mail/ui/message_view.py:247
+#: globalPlugins/mail/ui/message_view.py:404
+msgid "&HTML Görünümüne Geç (F7)"
+msgstr "Перейти до вигляду &HTML (F7)"
+
+#: globalPlugins/mail/ui/message_view.py:247
+#: globalPlugins/mail/ui/message_view.py:416
+msgid "&Metin Görünümüne Geç (F7)"
+msgstr "Перейти до &текстового вигляду (F7)"
+
+#: globalPlugins/mail/ui/message_view.py:385
+msgid "Bu e-postada HTML görünümü bulunmuyor."
+msgstr "Цей лист не має вигляду HTML."
+
+#: globalPlugins/mail/ui/message_view.py:393
+msgid "HTML görünümü bu sistemde kullanılamıyor."
+msgstr "Вигляд HTML недоступний у цій системі."
+
+#: globalPlugins/mail/ui/message_view.py:407
+msgid "Metin görünümüne geçildi."
+msgstr "Вибрано текстовий вигляд."
+
+#: globalPlugins/mail/ui/message_view.py:419
+msgid "HTML görünümüne geçildi."
+msgstr "Вибрано вигляд HTML."
+
+#: globalPlugins/mail/ui/message_view.py:473
+msgid "Bu e-postada bağlantı bulunmuyor."
+msgstr "У цьому листі немає посилань."
+
+#: globalPlugins/mail/ui/message_view.py:505
+#, python-brace-format
+msgid "Bağlantı {0} bölü {1}. {2}"
+msgstr "Посилання {0} із {1}. {2}"
+
+#: globalPlugins/mail/ui/message_view.py:509
+msgid "Bağlantıya gidilemedi."
+msgstr "Не вдалося перейти до посилання."
+
+#: globalPlugins/mail/ui/message_view.py:514
+msgid "İmlecin bulunduğu yerde bağlantı yok."
+msgstr "У поточній позиції курсора немає посилання."
+
+#: globalPlugins/mail/ui/message_view.py:524
+msgid "Pano açılamadı."
+msgstr "Не вдалося відкрити буфер обміну."
+
+#: globalPlugins/mail/ui/message_view.py:528
+msgid "Bağlantı panoya yazılamadı."
+msgstr "Не вдалося записати посилання в буфер обміну."
+
+#: globalPlugins/mail/ui/message_view.py:535
+msgid "Bağlantı panoya kopyalandı."
+msgstr "Посилання скопійовано в буфер обміну."
+
+#: globalPlugins/mail/ui/message_view.py:538
+msgid "Bağlantı panoya kopyalanamadı."
+msgstr "Не вдалося скопіювати посилання в буфер обміну."
+
+#: globalPlugins/mail/ui/message_view.py:547
+msgid "Geçersiz HTTP bağlantısı."
+msgstr "Недійсне посилання HTTP."
+
+#: globalPlugins/mail/ui/message_view.py:549
+#: globalPlugins/mail/ui/message_view.py:564
+msgid "Bağlantı varsayılan tarayıcıda açılıyor."
+msgstr "Посилання відкривається в основному браузері."
+
+#: globalPlugins/mail/ui/message_view.py:555
+#: globalPlugins/mail/ui/message_view.py:561
+#: globalPlugins/mail/ui/message_view.py:572
+msgid "Bağlantı açılamadı."
+msgstr "Не вдалося відкрити посилання."
+
+#: globalPlugins/mail/ui/message_view.py:569
+msgid "Varsayılan tarayıcı açılamadı."
+msgstr "Не вдалося відкрити основний браузер."
+
+#: globalPlugins/mail/ui/message_view.py:604
+msgid "Eklerin kaydedileceği klasörü seçin:"
+msgstr "Виберіть папку для збереження вкладень:"
+
+#: globalPlugins/mail/ui/message_view.py:611
+#, python-brace-format
+msgid "E-posta_Ekleri_{0}"
+msgstr "Вкладення_листа_{0}"
+
+#: globalPlugins/mail/ui/message_view.py:616
+msgid "Ekler indiriliyor."
+msgstr "Завантаження вкладень."
+
+#: globalPlugins/mail/ui/message_view.py:628
+msgid "Kaydedilecek ek dosya bulunamadı."
+msgstr "Не знайдено вкладень для збереження."
+
+#: globalPlugins/mail/ui/message_view.py:631
+msgid "Ekler kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти вкладення. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/message_view.py:664
+#| msgid "Silinecek e-posta bulunamadı."
+msgid "İletilecek e-postanın kimliği bulunamadı."
+msgstr "Не знайдено ідентифікатора листа для пересилання."
+
+#: globalPlugins/mail/ui/other_addons.py:39
+msgid "Geliştiricinin diğer eklentileri tarayıcıda açılıyor."
+msgstr "Інші додатки розробника відкриваються в браузері."
+
+#: globalPlugins/mail/ui/other_addons.py:50
+#| msgid "Toplu işlem için kaynak klasör açılamadı."
+msgid "Geliştiricinin sayfası açılamadı."
+msgstr "Не вдалося відкрити сторінку розробника."
+
+#: globalPlugins/mail/ui/other_addons.py:79
+msgid "Engelsiz Nota"
+msgstr "Engelsiz Nota"
+
+#: globalPlugins/mail/ui/other_addons.py:81
+msgid "Engelsiz Nota e-katalog sisteminde eser aramanızı, eser ayrıntılarını incelemenizi ve favorilerinizi yönetmenizi sağlayan erişilebilir müzik kütüphanesi asistanıdır."
+msgstr "Engelsiz Nota — доступний помічник для роботи з музичною бібліотекою, який дає змогу шукати твори в електронному каталозі, переглядати докладні відомості про них і керувати обраним."
+
+#: globalPlugins/mail/ui/other_addons.py:92
+msgid "GETEM E-Kütüphane"
+msgstr "GETEM — електронна бібліотека"
+
+#: globalPlugins/mail/ui/other_addons.py:94
+msgid "GETEM e-katalog sisteminde kitap aramanızı, kitap ayrıntılarını incelemenizi ve kişisel favori okuma listenizi yönetmenizi sağlayan erişilebilir kütüphane eklentisidir."
+msgstr "Доступний бібліотечний додаток для пошуку книжок в електронному каталозі GETEM, перегляду відомостей про них і керування власним списком обраного для читання."
+
+#: globalPlugins/mail/ui/other_addons.py:105
+msgid "Kurum Rehberi"
+msgstr "Довідник установ"
+
+#: globalPlugins/mail/ui/other_addons.py:107
+msgid "Kurum ve personel iletişim bilgilerini kaydetme, arama, düzenleme, yedekleme, içe ve dışa aktarma özellikleri sunan erişilebilir ve özelleştirilebilir rehber eklentisidir."
+msgstr "Доступний і налаштовуваний додаток-довідник для збереження, пошуку, редагування, резервного копіювання, імпорту та експорту контактних даних установ і працівників."
+
+#: globalPlugins/mail/ui/other_addons.py:118
+msgid "Suno AI Prompt Oluşturucu"
+msgstr "Генератор запитів для Suno AI"
+
+#: globalPlugins/mail/ui/other_addons.py:120
+msgid "Müzik türü, makam, tempo, duygu, enstrüman, vokal ve prodüksiyon seçenekleriyle Suno AI için erişilebilir biçimde İngilizce müzik promptları oluşturmanızı sağlar."
+msgstr "Дає змогу доступним способом створювати англомовні музичні запити для Suno AI, вибираючи жанр, макам, темп, настрій, інструменти, вокал і параметри продакшну."
+
+#: globalPlugins/mail/ui/other_addons.py:131
+msgid "Ek Ayarlar (extraSettings)"
+msgstr "Додаткові налаштування (extraSettings)"
+
+#: globalPlugins/mail/ui/other_addons.py:133
+msgid ""
+"Bu eklenti:\n"
+"\n"
+"Web gezinme döngüsü,\n"
+"Web sayfalarında boş satırları atlama,\n"
+"Pano bildirimleri,\n"
+"Konuşma geçmişi,\n"
+"Uygulama tuşu yerine kısayol atama,\n"
+"Panoya metin ekleme,\n"
+"Sözcük karakter sayımı,\n"
+"Panodaki metin/tablo/dosya bilgilerini inceleme,\n"
+"Klasör ve web sayfası yer imleri,\n"
+"Hızlı bul ile belgeye özel kısayollarla kayıtlı metin konumlarına gitme,\n"
+"Sayısal tuş takımıyla gezinme,\n"
+"Çeviri gibi en çok ihtiyaç duyulan özellikleri NVDA'ya kazandırmaktadır.\n"
+"NVDA menüsü / Tercihler / Ayarlar altında yer alan Ek ayarlar bölümünden istediğiniz özelliği aktif edebilir;\n"
+"Eklenmesini istediğiniz özellikler için m.aykurt38@gmail.com adresine bildiride bulunabilirsiniz."
+msgstr ""
+"Цей додаток додає до NVDA найбільш потрібні функції:\n"
+"\n"
+"Циклічна навігація вебсторінками,\n"
+"Пропуск порожніх рядків на вебсторінках,\n"
+"Сповіщення буфера обміну,\n"
+"Історія мовлення,\n"
+"Призначення комбінації клавіш замість клавіші контекстного меню,\n"
+"Додавання тексту до буфера обміну,\n"
+"Підрахунок слів і символів,\n"
+"Перегляд відомостей про текст, таблиці й файли в буфері обміну,\n"
+"Закладки папок і вебсторінок,\n"
+"Перехід до збережених позицій тексту за допомогою швидкого пошуку й комбінацій клавіш для окремих документів,\n"
+"Навігація цифровим блоком клавіатури,\n"
+"Переклад.\n"
+"Потрібну функцію можна увімкнути в розділі «Додаткові налаштування» (меню NVDA / Параметри / Налаштування).\n"
+"Пропозиції щодо нових функцій можна надсилати на адресу m.aykurt38@gmail.com."
+
+#: globalPlugins/mail/ui/other_addons.py:167
+msgid "İndirme adresi geçersiz."
+msgstr "Недійсна адреса завантаження."
+
+#: globalPlugins/mail/ui/other_addons.py:170
+msgid "Güvenli bir indirme adresi alınamadı."
+msgstr "Не вдалося отримати безпечну адресу завантаження."
+
+#: globalPlugins/mail/ui/other_addons.py:189
+msgid "İndirilenler klasörü bulunamadı."
+msgstr "Не знайдено папки «Завантаження»."
+
+#: globalPlugins/mail/ui/other_addons.py:206
+msgid "Eklenti bilgileri internetten alınamadı."
+msgstr "Не вдалося отримати відомості про додаток з Інтернету."
+
+#: globalPlugins/mail/ui/other_addons.py:209
+msgid "Eklenti bilgi dosyası beklenenden büyük."
+msgstr "Файл відомостей про додаток більший, ніж очікувалося."
+
+#: globalPlugins/mail/ui/other_addons.py:213
+msgid "Eklenti bilgi dosyası okunamadı."
+msgstr "Не вдалося прочитати файл відомостей про додаток."
+
+#: globalPlugins/mail/ui/other_addons.py:215
+msgid "Eklenti bilgi dosyasının biçimi geçersiz."
+msgstr "Недійсний формат файлу відомостей про додаток."
+
+#: globalPlugins/mail/ui/other_addons.py:225
+msgid "İndirilecek dosyanın adı alınamadı."
+msgstr "Не вдалося отримати назву файлу для завантаження."
+
+#: globalPlugins/mail/ui/other_addons.py:227
+msgid "Bağlantı bir NVDA eklenti dosyasına ait değil."
+msgstr "Посилання не веде до файлу додатка NVDA."
+
+#: globalPlugins/mail/ui/other_addons.py:234
+msgid "Eklentinin doğrulama bilgisi geçersiz."
+msgstr "Недійсні дані перевірки додатка."
+
+#: globalPlugins/mail/ui/other_addons.py:264
+#: globalPlugins/mail/ui/other_addons.py:283
+msgid "Eklenti dosyası beklenenden büyük."
+msgstr "Файл додатка більший, ніж очікувалося."
+
+#: globalPlugins/mail/ui/other_addons.py:288
+msgid "İndirilen eklenti dosyası boş."
+msgstr "Завантажений файл додатка порожній."
+
+#: globalPlugins/mail/ui/other_addons.py:291
+msgid "İndirilen dosyanın güvenlik doğrulaması başarısız oldu."
+msgstr "Завантажений файл не пройшов перевірку безпеки."
+
+#: globalPlugins/mail/ui/other_addons.py:299
+#: globalPlugins/mail/ui/other_addons.py:333
+#: globalPlugins/mail/ui/other_addons.py:339
+msgid "Eklenti indirilemedi."
+msgstr "Не вдалося завантажити додаток."
+
+#: globalPlugins/mail/ui/other_addons.py:321
+msgid "İndirilenler klasörü açılamadı."
+msgstr "Не вдалося відкрити папку «Завантаження»."
+
+#: globalPlugins/mail/ui/other_addons.py:363
+msgid "Açıklama:"
+msgstr "Опис:"
+
+#: globalPlugins/mail/ui/other_addons.py:373
+msgid "Açıklama"
+msgstr "Опис"
+
+#: globalPlugins/mail/ui/other_addons.py:377
+msgid "&İndir"
+msgstr "&Завантажити"
+
+#: globalPlugins/mail/ui/other_addons.py:393
+#, python-brace-format
+msgid "{0} indiriliyor."
+msgstr "Завантаження {0}."
+
+#: globalPlugins/mail/ui/search_dialog.py:33
+msgid "Gönderen adına veya adresine göre"
+msgstr "За іменем або адресою відправника"
+
+#: globalPlugins/mail/ui/search_dialog.py:34
+msgid "Konuya göre"
+msgstr "За темою"
+
+#: globalPlugins/mail/ui/search_dialog.py:35
+msgid "E-posta içeriğine göre"
+msgstr "За вмістом листа"
+
+#: globalPlugins/mail/ui/search_dialog.py:36
+msgid "Okunmamış e-postalar"
+msgstr "Непрочитані листи"
+
+#: globalPlugins/mail/ui/search_dialog.py:37
+msgid "Okunmuş e-postalar"
+msgstr "Прочитані листи"
+
+#: globalPlugins/mail/ui/search_dialog.py:44
+msgid "E-postalarda ara"
+msgstr "Пошук у пошті"
+
+#: globalPlugins/mail/ui/search_dialog.py:53
+msgid "Arama &türünü seçin:"
+msgstr "Виберіть &тип пошуку:"
+
+#: globalPlugins/mail/ui/search_dialog.py:55
+msgid "Arama türünü seçin"
+msgstr "Виберіть тип пошуку"
+
+#: globalPlugins/mail/ui/search_dialog.py:60
+msgid "&Aranacak metin:"
+msgstr "&Текст для пошуку:"
+
+#: globalPlugins/mail/ui/search_dialog.py:62
+msgid "Aranacak metin"
+msgstr "Текст для пошуку"
+
+#: globalPlugins/mail/ui/search_dialog.py:66
+msgid "&Ara"
+msgstr "&Шукати"
+
+#: globalPlugins/mail/ui/search_dialog.py:70
+msgid "Arama ölçütlerini seçip aranacak metni yazın."
+msgstr "Виберіть критерії пошуку й введіть текст для пошуку."
+
+#: globalPlugins/mail/ui/search_dialog.py:74
+msgid "Arama sonuçları"
+msgstr "Результати пошуку"
+
+#: globalPlugins/mail/ui/search_dialog.py:78
+msgid "Tarih"
+msgstr "Дата"
+
+#: globalPlugins/mail/ui/search_dialog.py:83
+msgid "E-postayı &aç"
+msgstr "&Відкрити лист"
+
+#: globalPlugins/mail/ui/search_dialog.py:84
+msgid "&Klasöre git"
+msgstr "&Перейти до папки"
+
+#: globalPlugins/mail/ui/search_dialog.py:121
+msgid "İçerik araması önbelleğe alınmış e-posta metinlerinde yapılır."
+msgstr "Пошук за вмістом виконується в кешованих текстах листів."
+
+#: globalPlugins/mail/ui/search_dialog.py:126
+msgid "Aranacak metni yazıp Enter tuşuna basın."
+msgstr "Введіть текст для пошуку й натисніть Enter."
+
+#: globalPlugins/mail/ui/search_dialog.py:134
+msgid "Lütfen aranacak metni yazın."
+msgstr "Введіть текст для пошуку."
+
+#: globalPlugins/mail/ui/search_dialog.py:148
+msgid "Aranıyor."
+msgstr "Пошук."
+
+#: globalPlugins/mail/ui/search_dialog.py:175
+msgid "Arama sırasında bir hata oluştu."
+msgstr "Сталася помилка під час пошуку."
+
+#: globalPlugins/mail/ui/search_dialog.py:176
+msgid "E-postalar aranırken bir hata oluştu."
+msgstr "Сталася помилка під час пошуку листів."
+
+#: globalPlugins/mail/ui/search_dialog.py:199
+msgid "Sonuç bulunamadı."
+msgstr "Результатів не знайдено."
+
+#: globalPlugins/mail/ui/search_dialog.py:201
+#, python-brace-format
+msgid "İlk {0} arama sonucu gösteriliyor."
+msgstr "Показано перші {0} результатів пошуку."
+
+#: globalPlugins/mail/ui/search_dialog.py:203
+#: globalPlugins/mail/ui/search_dialog.py:265
+#, python-brace-format
+msgid "{0} arama sonucu bulundu."
+msgstr "Знайдено результатів пошуку: {0}."
+
+#: globalPlugins/mail/ui/search_dialog.py:206
+msgid "Arama sonucunda e-posta bulunamadı."
+msgstr "За результатами пошуку листів не знайдено."
+
+#: globalPlugins/mail/ui/search_dialog.py:208
+#, python-brace-format
+msgid "Arama sonucunda 500'den fazla e-posta bulundu. İlk {0} sonuç gösteriliyor."
+msgstr "Знайдено понад 500 листів. Показано перші {0} результатів."
+
+#: globalPlugins/mail/ui/search_dialog.py:210
+#, python-brace-format
+msgid "Arama sonucunda toplam {0} e-posta bulundu."
+msgstr "Усього знайдено листів: {0}."
+
+#: globalPlugins/mail/ui/search_dialog.py:230
+msgid "Lütfen bir arama sonucu seçin."
+msgstr "Виберіть результат пошуку."
+
+#: globalPlugins/mail/ui/search_dialog.py:242
+msgid "E-posta açılıyor..."
+msgstr "Відкриття листа..."
+
+#: globalPlugins/mail/ui/search_dialog.py:256
+msgid "E-posta açılamadı. Başka bir sonuç seçebilirsiniz."
+msgstr "Не вдалося відкрити лист. Можна вибрати інший результат."
+
+#: globalPlugins/mail/ui/search_dialog.py:262
+msgid "Okunmamış e-postalar güncelleniyor..."
+msgstr "Оновлення непрочитаних листів..."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:68
+msgid "Yardım dosyası bulunamadı. Lütfen eklenti klasörünü denetleyin."
+msgstr "Не знайдено файлу довідки. Перевірте папку додатка."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:83
+msgid "Uygulama şifresi sayfası açılamadı. Adresi tarayıcınızda açabilirsiniz: https://myaccount.google.com/apppasswords"
+msgstr "Не вдалося відкрити сторінку паролів додатків. Можна відкрити адресу в браузері: https://myaccount.google.com/apppasswords"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:88
+msgid "Engelsiz Mail - Hesaba bağlan"
+msgstr "Доступна пошта — підключення облікового запису"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:100
+msgid "&Görünen adınız:"
+msgstr "Ваше &ім’я для показу:"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:102
+msgid "Görünen ad"
+msgstr "Ім’я для показу"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:105
+msgid "&E-posta adresiniz:"
+msgstr "Ваша &адреса електронної пошти:"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:110
+msgid "&Google uygulama şifreniz (16 karakter):"
+msgstr "Ваш &пароль додатка Google (16 символів):"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:112
+msgid "Google uygulama şifresi"
+msgstr "Пароль додатка Google"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:117
+msgid "Kayıtlı uygulama şifresi korunacaktır. Değiştirmek istemiyorsanız bu alanı boş bırakabilirsiniz."
+msgstr "Поточний пароль додатка буде збережено. Якщо не хочете його змінювати, залиште це поле порожнім."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:122
+msgid "&Kaydet ve bağlan"
+msgstr "&Зберегти й підключитися"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:127
+msgid "Uygulama şifresi &oluştur"
+msgstr "&Створити пароль додатка"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:131
+msgid "Uygulama şifresi &yardımı"
+msgstr "&Довідка про паролі додатків"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:152
+msgid "Bağlantı denetleniyor. Lütfen işlemin tamamlanmasını bekleyin."
+msgstr "Перевірка з’єднання. Дочекайтеся завершення дії."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:186
+msgid "Lütfen e-posta adresi alanını doldurun."
+msgstr "Заповніть поле адреси електронної пошти."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:195
+msgid "E-posta adresini değiştirdiğiniz için yeni Google uygulama şifresini yazmanız gerekir."
+msgstr "Оскільки адресу електронної пошти змінено, потрібно ввести новий пароль додатка Google."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:197
+msgid "Lütfen Google uygulama şifresi alanını doldurun."
+msgstr "Заповніть поле пароля додатка Google."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:201
+msgid "Uygulama şifresi eksik görünüyor. Lütfen Google tarafından verilen şifreyi boşluksuz yazın."
+msgstr "Пароль додатка неповний. Введіть пароль, наданий Google, без пробілів."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:214
+msgid "Bağlantı denetleniyor. Lütfen bekleyin."
+msgstr "Перевірка з’єднання. Зачекайте."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:234
+msgid "Gmail bağlantısı kuruldu. E-posta adresiniz ve uygulama şifreniz kaydedildi."
+msgstr "З’єднання з Gmail встановлено. Вашу адресу електронної пошти й пароль додатка збережено."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:235
+msgid "Bağlantı başarılı"
+msgstr "З’єднання встановлено"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:241
+msgid "Hesap bilgileri kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти дані облікового запису. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:249
+msgid "Gmail hesabına bağlanılamadı. Lütfen e-posta adresinizi, Google uygulama şifrenizi ve internet bağlantınızı denetleyin. Ayrıntılı denetim için Hesap menüsündeki Bağlantıyı denetle seçeneğini kullanabilirsiniz."
+msgstr "Не вдалося підключитися до облікового запису Gmail. Перевірте адресу електронної пошти, пароль додатка Google та підключення до Інтернету. Для докладної перевірки виберіть «Перевірити з’єднання» в меню «Обліковий запис»."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:250
+msgid "Bağlantı başarısız"
+msgstr "Не вдалося встановити з’єднання"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:259
+msgid "Listelenecek e-posta sayısı boş bırakılamaz."
+msgstr "Поле кількості листів у списку не може бути порожнім."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:263
+msgid "Listelenecek e-posta sayısı yalnızca rakamlardan oluşmalıdır."
+msgstr "Кількість листів у списку має складатися лише з цифр."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:265
+#, python-brace-format
+msgid "Listelenecek e-posta sayısı {0} ile {1} arasında olmalıdır."
+msgstr "Кількість листів у списку має бути від {0} до {1}."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:271
+msgid "Engelsiz Mail - Bağlantı denetimi"
+msgstr "Доступна пошта — перевірка з’єднання"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:278
+msgid "Bağlantı denetimi özeti:"
+msgstr "Підсумок перевірки з’єднання:"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:280
+msgid "Bağlantı denetimi özeti"
+msgstr "Підсумок перевірки з’єднання"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:284
+msgid "Bağlantı denetimi ayrıntıları"
+msgstr "Докладні відомості про перевірку з’єднання"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:290
+#: globalPlugins/mail/ui/settings_dialogs.py:323
+msgid "&Ayrıntıları görüntüle"
+msgstr "&Показати докладні відомості"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:305
+msgid "Bağlantı denetimi tamamlandı. Sorun algılandı. Ayrıntıları görüntüleyerek sorunun hangi aşamada oluştuğunu inceleyebilirsiniz."
+msgstr "Перевірку з’єднання завершено. Виявлено проблему. Перегляньте докладні відомості, щоб з’ясувати, на якому етапі вона виникла."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:307
+msgid "Bağlantı denetimi tamamlandı. Bağlantınız çalışıyor; ancak uyarı var. Ayrıntıları görüntüleyerek uyarıları inceleyebilirsiniz."
+msgstr "Перевірку з’єднання завершено. З’єднання працює, але є попередження. Перегляньте докладні відомості, щоб дізнатися більше."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:309
+msgid "Bağlantı denetimi tamamlandı. Bağlantınız başarılı. Herhangi bir sorun algılanmadı."
+msgstr "Перевірку з’єднання завершено. З’єднання працює. Проблем не виявлено."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:310
+msgid "Bağlantı denetimi tamamlandı. Sonuç kesin olarak doğrulanamadı. Ayrıntıları görüntüleyerek denetim adımlarını inceleyebilirsiniz."
+msgstr "Перевірку з’єднання завершено. Не вдалося остаточно підтвердити результат. Перегляньте докладні відомості про етапи перевірки."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:316
+msgid "Ayrıntıları &gizle"
+msgstr "При&ховати докладні відомості"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:331
+msgid "Engelsiz Mail - E-posta sayısı"
+msgstr "Доступна пошта — кількість листів"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:335
+#, python-brace-format
+msgid "Listelenecek e-posta sayısı ({0} ile {1} arasında):"
+msgstr "Кількість листів у списку (від {0} до {1}):"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:341
+msgid "Listelenecek e-posta sayısı"
+msgstr "Кількість листів у списку"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:368
+#, python-brace-format
+msgid "Listelenecek e-posta sayısı {0} olarak kaydedildi."
+msgstr "Збережено кількість листів у списку: {0}."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:371
+msgid "E-posta sayısı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти кількість листів. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:376
+msgid "Engelsiz Mail - Bildirimler"
+msgstr "Доступна пошта — сповіщення"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:382
+msgid "&Yeni e-posta geldiğinde bildir"
+msgstr "&Сповіщати про нові листи"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:387
+msgid "&Sesle bildir"
+msgstr "Сповіщати &звуком"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:392
+msgid "&Mesajla bildir"
+msgstr "Сповіщати &повідомленням"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:397
+msgid "Bildirim sesi"
+msgstr "Звук сповіщення"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:399
+msgid "&Varsayılan sistem sesini kullan"
+msgstr "Використовувати &початковий системний звук"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:400
+msgid "&Kullanıcı tanımlı WAV dosyası kullan"
+msgstr "Використовувати &власний файл WAV"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:411
+msgid "Bildirim sesi dosyası"
+msgstr "Файл звуку сповіщення"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:413
+msgid "G&öz at..."
+msgstr "Ви&брати файл..."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:416
+msgid "&Dinle"
+msgstr "&Прослухати"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:422
+msgid "Gönderen e-posta &adresini bildir"
+msgstr "Повідомляти &адресу відправника"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:425
+msgid "&Konuyu bildir"
+msgstr "Повідомляти &тему"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:478
+msgid "Bildirim sesi olarak kullanılacak WAV dosyasını seçin"
+msgstr "Виберіть файл WAV для звуку сповіщення"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:480
+msgid "WAV dosyaları (*.wav)|*.wav"
+msgstr "Файли WAV (*.wav)|*.wav"
+
+#: globalPlugins/mail/ui/settings_dialogs.py:500
+msgid "Varsayılan sistem sesi çalınıyor."
+msgstr "Відтворюється початковий системний звук."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:503
+msgid "Varsayılan sistem sesi çalınamadı."
+msgstr "Не вдалося відтворити початковий системний звук."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:507
+msgid "Dinlenecek WAV dosyası seçilmedi."
+msgstr "Не вибрано файл WAV для прослуховування."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:511
+msgid "Yalnızca WAV uzantılı bildirim sesi dinlenebilir."
+msgstr "Можна прослухати лише звук сповіщення у форматі WAV."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:515
+msgid "Seçilen bildirim sesi dosyası bulunamadı."
+msgstr "Вибраний файл звуку сповіщення не знайдено."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:519
+msgid "Bu sistemde ses dinleme desteği kullanılamıyor."
+msgstr "У цій системі прослуховування звуку недоступне."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:523
+msgid "Bildirim sesi çalınıyor."
+msgstr "Відтворюється звук сповіщення."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:526
+msgid "Bildirim sesi çalınamadı."
+msgstr "Не вдалося відтворити звук сповіщення."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:536
+msgid "Bildirimler için sesle bildir veya mesajla bildir seçeneklerinden en az biri açılmalıdır."
+msgstr "Для сповіщень потрібно увімкнути принаймні один спосіб: звуком або повідомленням."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:541
+msgid "Kullanıcı tanımlı ses için geçerli bir WAV dosyası seçilmelidir."
+msgstr "Для власного звуку потрібно вибрати дійсний файл WAV."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:552
+msgid "Bildirim ayarları kaydedildi."
+msgstr "Налаштування сповіщень збережено."
+
+#: globalPlugins/mail/ui/settings_dialogs.py:555
+msgid "Bildirim ayarları kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "Не вдалося зберегти налаштування сповіщень. Перевірте дозволи на доступ до файлів."
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:38
+msgid "Engelsiz Mail - İçe/dışa aktar"
+msgstr "Доступна пошта — імпорт/експорт"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:43
+msgid "Engelsiz Mail ayarlarını ve hesap bilgilerini ZIP dosyası olarak yedekleyebilir veya daha önce oluşturulmuş bir yedeği geri yükleyebilirsiniz."
+msgstr "Можна створити резервну копію налаштувань Доступної пошти й даних облікового запису у файлі ZIP або відновити раніше створену копію."
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:51
+msgid "&İçe aktar"
+msgstr "&Імпортувати"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:55
+msgid "&Dışa aktar"
+msgstr "&Експортувати"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:70
+msgid ""
+"Bu yedek e-posta adresinizi ve Google uygulama şifrenizi içerir. ZIP dosyası şifrelenmez. Yedeği güvenli bir yerde saklayın.\n"
+"\n"
+"Devam etmek istiyor musunuz?"
+msgstr ""
+"Ця резервна копія містить вашу адресу електронної пошти й пароль додатка Google. Файл ZIP не шифрується. Зберігайте резервну копію в безпечному місці.\n"
+"\n"
+"Продовжити?"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:76
+msgid "Ayarları dışa aktar"
+msgstr "Експортувати налаштування"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:82
+#, python-brace-format
+msgid "Engelsiz-Mail-Ayarlari-{0}.zip"
+msgstr "Налаштування-Доступної-пошти-{0}.zip"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:85
+msgid "Engelsiz Mail ayar yedeğini kaydedin"
+msgstr "Збережіть резервну копію налаштувань Доступної пошти"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:88
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:118
+msgid "ZIP dosyaları (*.zip)|*.zip"
+msgstr "Файли ZIP (*.zip)|*.zip"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:100
+#, python-brace-format
+msgid ""
+"Ayar yedeği oluşturuldu.\n"
+"\n"
+"{0}"
+msgstr ""
+"Резервну копію налаштувань створено.\n"
+"\n"
+"{0}"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:101
+msgid "Ayarlar dışa aktarıldı"
+msgstr "Налаштування експортовано"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:111
+msgid "Ayarlar dışa aktarılamadı."
+msgstr "Не вдалося експортувати налаштування."
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:116
+msgid "Engelsiz Mail ayar yedeğini seçin"
+msgstr "Виберіть резервну копію налаштувань Доступної пошти"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:129
+msgid "Mevcut Engelsiz Mail ayarları ve hesap bilgileri seçilen yedekle değiştirilecektir. Devam etmek istiyor musunuz?"
+msgstr "Поточні налаштування Доступної пошти й дані облікового запису буде замінено даними з вибраної резервної копії. Продовжити?"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:130
+msgid "Ayarları içe aktar"
+msgstr "Імпортувати налаштування"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:139
+msgid "Ayarlar içe aktarıldı. Değişikliklerin tamamının uygulanması için NVDA'yı yeniden başlatın."
+msgstr "Налаштування імпортовано. Перезапустіть NVDA, щоб застосувати всі зміни."
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:140
+msgid "Ayarlar içe aktarıldı"
+msgstr "Налаштування імпортовано"
+
+#: globalPlugins/mail/ui/settings_transfer_dialog.py:150
+msgid "Ayarlar içe aktarılamadı."
+msgstr "Не вдалося імпортувати налаштування."
+
+#: globalPlugins/mail/ui/signature_dialog.py:29
+msgid "&İmza metni:"
+msgstr "&Текст підпису:"
+
+#: globalPlugins/mail/ui/signature_dialog.py:39
+msgid "İmza metni"
+msgstr "Текст підпису"
+
+#: globalPlugins/mail/ui/table_dialog.py:44
+msgid "Tablo Ekle"
+msgstr "Додати таблицю"
+
+#: globalPlugins/mail/ui/table_dialog.py:50
+msgid "&Satır sayısı:"
+msgstr "Кількість &рядків:"
+
+#: globalPlugins/mail/ui/table_dialog.py:52
+msgid "Satır sayısı"
+msgstr "Кількість рядків"
+
+#: globalPlugins/mail/ui/table_dialog.py:56
+msgid "&Sütun sayısı:"
+msgstr "Кількість &стовпців:"
+
+#: globalPlugins/mail/ui/table_dialog.py:58
+msgid "Sütun sayısı"
+msgstr "Кількість стовпців"
+
+#: globalPlugins/mail/ui/table_dialog.py:62
+msgid "&İlk satır tablo başlığı olsun"
+msgstr "Використовувати &перший рядок як заголовок таблиці"
+
+#, python-brace-format
+#~ msgid "E-posta başlığı boş döndü: UID {0}."
+#~ msgstr "Заголовок електронного листа повернувся порожнім: UID {0}."
