@@ -13,6 +13,7 @@ except (ImportError, AttributeError):
 import email
 import email.utils
 import re
+import time
 from email import policy as email_policy
 
 from .errors import MailHatasi
@@ -180,9 +181,25 @@ def klasor_basliklarini_senkronize_et(
     imap_klasoru,
     sunucu_uidleri=None,
     iptal_edildi_mi=None,
+    kilit_bekleme_suresi=0.0,
 ):
     """Aynı anda yalnızca bir klasör eşitlemesine izin verir."""
-    if not POSTA_DURUM_KILIDI.acquire(blocking=False):
+    bekleme = max(0.0, float(kilit_bekleme_suresi or 0.0))
+    if bekleme <= 0.0:
+        alindi = POSTA_DURUM_KILIDI.acquire(blocking=False)
+    else:
+        alindi = False
+        bitis = time.monotonic() + bekleme
+        while True:
+            if callable(iptal_edildi_mi) and iptal_edildi_mi():
+                return {"atlandi": False, "iptal_edildi": True, "kaydedilen": 0}
+            kalan = bitis - time.monotonic()
+            if kalan <= 0.0:
+                break
+            if POSTA_DURUM_KILIDI.acquire(timeout=min(0.2, kalan)):
+                alindi = True
+                break
+    if not alindi:
         return {"atlandi": True, "iptal_edildi": False, "kaydedilen": 0}
     try:
         return _klasor_basliklarini_senkronize_et(
