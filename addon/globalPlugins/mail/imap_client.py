@@ -66,33 +66,50 @@ class ImapBaglantisi:
                 raise MailHatasi(_("Gmail hesabına giriş yapılamadı. E-posta adresi veya uygulama şifresi hatalı olabilir."))
             return imap
         except imaplib.IMAP4.error as e:
-            self._basarisiz_baglantiyi_kapat()
+            self._basarisiz_baglantiyi_kapat(
+                temiz_cikis=not isinstance(e, imaplib.IMAP4.abort)
+            )
             raise MailHatasi(_("Gmail hesabına giriş yapılamadı. E-posta adresi veya uygulama şifresi hatalı olabilir.")) from e
-        except socket.timeout as e:
-            self._basarisiz_baglantiyi_kapat()
+        except TimeoutError as e:
+            self._basarisiz_baglantiyi_kapat(temiz_cikis=False)
             raise MailHatasi(_("IMAP sunucusu zamanında yanıt vermedi. İnternet bağlantınızı veya kurum ağı kısıtlamalarını denetleyin.")) from e
         except ssl.SSLError as e:
-            self._basarisiz_baglantiyi_kapat()
+            self._basarisiz_baglantiyi_kapat(temiz_cikis=False)
             raise MailHatasi(_("IMAP sunucusuyla güvenli bağlantı kurulamadı. Kurum ağı, güvenlik yazılımı veya sertifika denetimi bağlantıyı kesiyor olabilir.")) from e
         except OSError as e:
-            self._basarisiz_baglantiyi_kapat()
+            self._basarisiz_baglantiyi_kapat(temiz_cikis=False)
             raise MailHatasi(_("IMAP sunucusuna bağlantı kurulamadı. İnternet bağlantınızı, güvenlik duvarınızı veya kurum ağı ayarlarınızı denetleyin.")) from e
-        except Exception:
-            self._basarisiz_baglantiyi_kapat()
+        except Exception as e:
+            self._basarisiz_baglantiyi_kapat(
+                temiz_cikis=not isinstance(e, (OSError, EOFError, imaplib.IMAP4.abort))
+            )
             raise
 
-    def _basarisiz_baglantiyi_kapat(self):
+    @staticmethod
+    def _soketi_guvenle_kapat(imap):
+        """Bozulmuş veya zaman aşımına uğramış soketi logout denemeden kapatır."""
+        try:
+            imap.shutdown()
+        except (OSError, EOFError, ValueError, imaplib.IMAP4.abort):
+            return
+
+    def _basarisiz_baglantiyi_kapat(self, temiz_cikis=True):
         imap = self._imap_nesnesini_cikar()
         if not imap:
             return
+        if not temiz_cikis:
+            # Zaman aşımı veya ağ kopması sonrası Python soketinden tekrar okuma
+            # yapmak (logout) "cannot read from timed out object" hatası üretir.
+            self._soketi_guvenle_kapat(imap)
+            return
         try:
             imap.logout()
+        except (OSError, EOFError, ValueError, imaplib.IMAP4.abort) as e:
+            uyari_kaydet("Başarısız IMAP girişi sonrası bağlantı zaten kapalıydı.", e)
+            self._soketi_guvenle_kapat(imap)
         except Exception as e:
             hata_kaydet("Başarısız IMAP girişi sonrası oturum kapatılamadı.", e)
-            try:
-                imap.shutdown()
-            except Exception:
-                pass
+            self._soketi_guvenle_kapat(imap)
 
     def shutdown(self):
         """Etkin ağ oturumunu beklemeden keser ve sonraki çıkışı etkisiz kılar."""
@@ -109,6 +126,12 @@ class ImapBaglantisi:
         imap = self._imap_nesnesini_cikar()
         if not imap:
             return
+        if exc_type is not None and issubclass(
+            exc_type, (OSError, EOFError, imaplib.IMAP4.abort)
+        ):
+            # Blok zaten ağ veya zaman aşımı hatasıyla çıktıysa logout() denenmez.
+            self._soketi_guvenle_kapat(imap)
+            return
         try:
             imap.logout()
         except Exception as e:
@@ -117,10 +140,7 @@ class ImapBaglantisi:
                 uyari_kaydet("IMAP oturumu kapatılırken bağlantı zaten kapalıydı.", e)
             else:
                 hata_kaydet("IMAP oturumu kapatılırken hata oluştu.", e)
-            try:
-                imap.shutdown()
-            except Exception:
-                pass
+            self._soketi_guvenle_kapat(imap)
 
 
 def imap_ok_mu(tip, hata_mesaji):
