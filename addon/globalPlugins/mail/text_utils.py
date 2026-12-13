@@ -330,7 +330,7 @@ def html_baglantilarini_koru(html_metni):
 
 
 IZINLI_BAGLANTI_SEMALARI = ("http", "https", "mailto")
-_BAGLANTI_KONTROL_KARAKTERLERI = re.compile(r"[\x00-\x20\x7f-\x9f​-‏  ﻿]")
+_BAGLANTI_KONTROL_KARAKTERLERI = re.compile(r"[\x00-\x20\x7f-\x9f\u200b-\u200f\u2028\u2029\ufeff]")
 
 
 def guvenli_baglanti_mi(adres):

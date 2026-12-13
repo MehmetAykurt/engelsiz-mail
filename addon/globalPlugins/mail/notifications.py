@@ -14,9 +14,11 @@ import email.utils
 from email import policy as email_policy
 import os
 import threading
+from typing import Any
 
 import wx
 
+winsound: Any
 try:
     import winsound
 except Exception:

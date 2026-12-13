@@ -37,9 +37,6 @@ from ..ui_helpers import (
 from ..validators import alici_basligini_cozumle
 from ..clipboard_helpers import ResimCokBuyukHatasi, panodan_resim_al, panodan_tablo_al
 from ..html_composer import (
-    metni_etiketle,
-    zengin_metinden_htmle_donustur,
-    zengin_metinden_duz_metne_donustur,
     RE_BAGLANTI_ETIKETI,
     aralik_sozlugunu_kaydir,
     metin_degisimini_bul,
@@ -1293,10 +1290,9 @@ class YeniPostaPenceresi(wx.Dialog):
             self._sunucu_taslak_klasoru = str(sonuc.get("klasor", "") or "")
             self._sunucu_otokayit_son_durum = self.taslak_durumu_al()
             self._sunucu_otokayit_yeni_taslak_var = True
-        callback_sonucu = False
         if self.taslak_kaydet_callback:
             try:
-                callback_sonucu = bool(self.taslak_kaydet_callback())
+                self.taslak_kaydet_callback()
             except Exception as e:
                 hata_kaydet("Taslak kaydetme sonrası işlem başlatılamadı.", e)
         ui.message(_("Taslak Gmail'in Taslaklar klasörüne kaydedildi."))

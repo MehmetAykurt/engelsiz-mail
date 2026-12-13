@@ -97,7 +97,6 @@ from ..config import (
     eposta_gorunumu_kaydet,
 )
 from ..errors import MailHatasi
-from .compose_window import YeniPostaPenceresi
 from ..folder_counts import (
     klasor_sayisi_onbellegi_temizle,
 )

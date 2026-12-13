@@ -15,7 +15,7 @@ from .sqlite_compat import sqlite3
 
 SQLITE_BUSY_TIMEOUT_MS = 5000
 _SEMA_KILIDI = threading.RLock()
-_HAZIR_VERITABANLARI = {}
+_HAZIR_VERITABANLARI: dict[str, tuple[int, int, int, int] | None] = {}
 
 
 def _veritabani_dosya_kimligi(yol):

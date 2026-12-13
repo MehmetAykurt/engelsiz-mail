@@ -3,7 +3,6 @@
 
 import html
 import re
-from urllib.parse import urlsplit
 
 # Desteklenen temel biçimlendirme etiketleri
 GECERLI_ETIKETLER = {"b", "strong", "i", "em", "u"}

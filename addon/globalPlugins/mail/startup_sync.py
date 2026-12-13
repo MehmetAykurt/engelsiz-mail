@@ -74,7 +74,7 @@ def onbellek_uidlerini_sinirla(uidler, mesaj_sayisi):
 # Aynı klasör için tamamlama en sık bu aralıkla denenir; liste her yenilendiğinde
 # (ör. her silmeden sonra) sunucuya gereksiz yere yeniden bağlanılmaz.
 TAMAMLAMA_EN_AZ_ARALIK_SANIYE = 300
-_SON_TAMAMLAMA = {}
+_SON_TAMAMLAMA: dict[tuple[str, str], float] = {}
 _TAMAMLAMA_KILIDI = threading.Lock()
 
 

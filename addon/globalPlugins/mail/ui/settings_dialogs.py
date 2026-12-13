@@ -12,11 +12,13 @@ except (ImportError, AttributeError):
 
 import os
 import webbrowser
+from typing import Any
 
 import wx
 import gui
 import ui
 
+winsound: Any
 try:
     import winsound
 except Exception:

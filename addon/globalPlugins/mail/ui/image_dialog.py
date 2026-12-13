@@ -7,7 +7,6 @@ try:
 except (ImportError, AttributeError):
     _ = lambda metin: metin
 
-import ui
 import wx
 
 from ..ui_helpers import gorunum_denetimlerine_uygula

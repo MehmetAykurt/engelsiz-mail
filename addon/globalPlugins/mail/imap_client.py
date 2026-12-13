@@ -11,7 +11,6 @@ except (ImportError, AttributeError):
     _ = lambda metin: metin
 
 import re
-import socket
 import ssl
 import threading
 import time
