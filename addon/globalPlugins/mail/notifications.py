@@ -45,7 +45,7 @@ from .imap_client import (
     imap_uidvalidity_al,
     uidleri_ayristir,
 )
-from .logger import hata_kaydet
+from .logger import hata_kaydet, uyari_kaydet
 from .header_sync import klasor_basliklarini_senkronize_et
 from .body_sync import yeni_ileti_govdesini_ek_indirmeden_kaydet
 from .message_center import mesaj_soyle_ve_sonra_calistir
@@ -56,6 +56,11 @@ from .ui_helpers import arka_planda_calistir
 BILDIRIM_SOYLE_TIMER = None
 IDLE_ILK_YENIDEN_BAGLANMA_MS = 60000
 IDLE_AZAMI_YENIDEN_BAGLANMA_MS = 5 * 60 * 1000
+# Gmail'in yaklaşık 29 dakikalık IDLE sınırına ve NAT zaman aşımlarına
+# takılmamak için IDLE oturumunu 14 dakikada bir temizce yenile.
+IDLE_YENILEME_SURESI_SN = 14 * 60
+# F5 veya gönderim sonrası eşitleme kilidi kısa süre tutarken hemen pes etme.
+BILDIRIM_KILIT_BEKLEME_SN = 5.0
 
 
 def _idle_icin_hesap_hazir_mi():
@@ -173,7 +178,7 @@ def bildirim_eposta_basligi_al(imap, uid):
         hata_kaydet("Bildirim e-posta başlığı alınamadı.", e)
     return sonuc
 
-def bildirim_gelen_kutusu_kontrol_et():
+def bildirim_gelen_kutusu_kontrol_et(iptal_edildi_mi=None):
     """Yeni ileti verisini eşitler; bildirim açıksa bildirilecek sonucu döndürür."""
     bildirim_ayar = bildirim_ayarlari_yukle()
     hesap_ayar = ayarlari_yukle()
@@ -277,6 +282,8 @@ def bildirim_gelen_kutusu_kontrol_et():
                         "Gelen Kutusu",
                         "INBOX",
                         sunucu_uidleri=uidleri_ayristir(tum_uid_sonucu),
+                        iptal_edildi_mi=iptal_edildi_mi,
+                        kilit_bekleme_suresi=BILDIRIM_KILIT_BEKLEME_SN,
                     )
                     if (baslik_sonucu or {}).get("atlandi") or (baslik_sonucu or {}).get("iptal_edildi"):
                         esitleme_basarili = False
@@ -442,38 +449,57 @@ class BildirimYoneticisi:
         """Ayrı IMAP bağlantısında yalnızca Gelen Kutusu IDLE döngüsünü çalıştırır."""
         basarili = False
         try:
+            iptal_kontrolu = lambda: not self._dinleme_aktif_mi(dinleme_kimligi)
             # İlk tur, eski iletileri yeni saymadan bildirim tabanını kurar.
-            sonuc = bildirim_gelen_kutusu_kontrol_et()
+            sonuc = bildirim_gelen_kutusu_kontrol_et(iptal_edildi_mi=iptal_kontrolu)
             if sonuc and sonuc.get("yeniden_dene"):
-                raise RuntimeError("Yeni e-posta eşitlemesi tamamlanamadı.")
+                uyari_kaydet(
+                    "Yeni e-posta başlangıç eşitlemesi başka bir eşitleme nedeniyle ertelendi; yeniden denenecek."
+                )
+                return
             if sonuc:
                 wx.CallAfter(self._yeni_ileti_alindi, dinleme_kimligi, sonuc)
 
             while self._dinleme_aktif_mi(dinleme_kimligi):
                 hesap_ayar = ayarlari_yukle()
-                with ImapBaglantisi(hesap_ayar) as imap:
+                baglanti = ImapBaglantisi(hesap_ayar)
+                with baglanti as imap:
                     tip, _veri = imap.select("INBOX", readonly=True)
                     if tip != "OK":
                         raise RuntimeError("Gelen Kutusu IDLE için açılamadı.")
 
                     if not self._idle_baglantisini_ayarla(dinleme_kimligi, imap):
                         break
+                    olay = None
+                    idler = None
                     try:
-                        with imap.idle() as idler:
+                        with imap.idle(duration=IDLE_YENILEME_SURESI_SN) as idler:
                             olay = idler.wait()
                     finally:
                         self._idle_baglantisini_temizle(dinleme_kimligi, imap)
+                        if olay is None or getattr(idler, "baglanti_koptu", False):
+                            # Bağlantı zaten sunucu veya ağ tarafından kapatıldıysa
+                            # __exit__ aşamasında gereksiz logout() uyarısı üretme.
+                            baglanti.shutdown()
 
                 if not self._dinleme_aktif_mi(dinleme_kimligi):
                     break
                 if olay is None:
-                    raise ConnectionError("IDLE bağlantısı sunucu tarafından kapatıldı.")
+                    uyari_kaydet(
+                        "Gelen Kutusu IDLE bağlantısı sunucu tarafından kapatıldı; yeniden bağlanılacak."
+                    )
+                    return
                 with self._durum_kilidi:
                     self._ardisik_idle_hatasi = 0
                 if olay in ("EXISTS", "OTHER"):
-                    sonuc = bildirim_gelen_kutusu_kontrol_et()
+                    sonuc = bildirim_gelen_kutusu_kontrol_et(
+                        iptal_edildi_mi=iptal_kontrolu
+                    )
                     if sonuc and sonuc.get("yeniden_dene"):
-                        raise RuntimeError("Yeni e-posta eşitlemesi tamamlanamadı.")
+                        uyari_kaydet(
+                            "Yeni e-posta eşitlemesi başka bir eşitleme nedeniyle ertelendi; yeniden denenecek."
+                        )
+                        return
                     if sonuc:
                         wx.CallAfter(self._yeni_ileti_alindi, dinleme_kimligi, sonuc)
                 # RENEW, sunucunun yaklaşık 29 dakikalık IDLE sınırıdır; bağlantı
