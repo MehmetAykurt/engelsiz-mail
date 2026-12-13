@@ -1315,6 +1315,7 @@ class Idler:
         self.duration = min(max(1, int(duration or 29 * 60)), 29 * 60)
         self.tag = None
         self.active = False
+        self.baglanti_koptu = False
 
     def __enter__(self):
         try:
@@ -1352,7 +1353,7 @@ class Idler:
             self.imap.send(b'DONE' + CRLF)
             self.imap._command_complete('IDLE', self.tag)
         except (OSError, EOFError, self.imap.abort):
-            pass
+            self.baglanti_koptu = True
         return False
 
 
