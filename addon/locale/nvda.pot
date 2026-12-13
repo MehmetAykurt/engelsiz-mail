@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Engelsiz Mail 2026.11.19\n"
+"Project-Id-Version: Engelsiz Mail 2026.12.10\n"
 "Report-Msgid-Bugs-To: m.aykurt38@gmail.com\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -472,8 +472,8 @@ msgid "Kişi sayısı sınırına ({0}) ulaşıldı. Yeni kişi eklemek için ö
 msgstr ""
 
 #: globalPlugins/mail/conversation.py:48 globalPlugins/mail/gmail_actions.py:129
-#: globalPlugins/mail/mailbox_loader.py:72 globalPlugins/mail/mailbox_loader.py:73
-#: globalPlugins/mail/mailbox_loader.py:216 globalPlugins/mail/mailbox_loader.py:217
+#: globalPlugins/mail/mailbox_loader.py:73 globalPlugins/mail/mailbox_loader.py:74
+#: globalPlugins/mail/mailbox_loader.py:229 globalPlugins/mail/mailbox_loader.py:230
 msgid "[Okunmadı] "
 msgstr ""
 
@@ -801,8 +801,8 @@ msgstr ""
 msgid "{0} boyutu doğrulanamadı. İşlem güvenlik nedeniyle durduruldu."
 msgstr ""
 
-#: globalPlugins/mail/mailbox_loader.py:63 globalPlugins/mail/mailbox_loader.py:206
-#: globalPlugins/mail/mailbox_loader.py:207 globalPlugins/mail/message_parser.py:64
+#: globalPlugins/mail/mailbox_loader.py:64 globalPlugins/mail/mailbox_loader.py:219
+#: globalPlugins/mail/mailbox_loader.py:220 globalPlugins/mail/message_parser.py:64
 #: globalPlugins/mail/message_parser.py:139 globalPlugins/mail/ui/main_window.py:210
 #: globalPlugins/mail/ui/message_actions.py:233 globalPlugins/mail/ui/message_actions.py:429
 #: globalPlugins/mail/ui/message_actions.py:436 globalPlugins/mail/ui/message_actions.py:509
@@ -813,24 +813,24 @@ msgstr ""
 msgid "Bilinmiyor"
 msgstr ""
 
-#: globalPlugins/mail/mailbox_loader.py:66 globalPlugins/mail/mailbox_loader.py:210
+#: globalPlugins/mail/mailbox_loader.py:67 globalPlugins/mail/mailbox_loader.py:223
 msgid "Alıcı yok"
 msgstr ""
 
-#: globalPlugins/mail/mailbox_loader.py:80 globalPlugins/mail/mailbox_loader.py:245
+#: globalPlugins/mail/mailbox_loader.py:81 globalPlugins/mail/mailbox_loader.py:258
 #: globalPlugins/mail/ui/message_actions.py:187 globalPlugins/mail/ui/message_actions.py:244
 #: globalPlugins/mail/ui/message_actions.py:443 globalPlugins/mail/ui/message_actions.py:522
 #: globalPlugins/mail/ui/message_actions.py:673 globalPlugins/mail/ui/message_actions.py:849
 msgid "Konusuz"
 msgstr ""
 
-#: globalPlugins/mail/mailbox_loader.py:128 globalPlugins/mail/ui/message_actions.py:279
+#: globalPlugins/mail/mailbox_loader.py:129 globalPlugins/mail/ui/message_actions.py:279
 #: globalPlugins/mail/ui/message_actions.py:489 globalPlugins/mail/ui/message_actions.py:728
 #: globalPlugins/mail/ui/message_actions.py:876
 msgid "Seçili klasör açılamadı."
 msgstr ""
 
-#: globalPlugins/mail/mailbox_loader.py:131
+#: globalPlugins/mail/mailbox_loader.py:132
 msgid "E-posta listesi alınamadı."
 msgstr ""
 
