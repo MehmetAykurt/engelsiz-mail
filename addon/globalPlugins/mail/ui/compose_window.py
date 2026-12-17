@@ -185,6 +185,10 @@ class YeniPostaPenceresi(wx.Dialog):
         self.taslak_kaydet_btn.Bind(wx.EVT_BUTTON, self.taslak_kaydet_tiklandi)
         btn_duzen.Add(self.taslak_kaydet_btn, 0, wx.ALL, 5)
 
+        self.sablon_kaydet_btn = wx.Button(self, label=_("Şablon olarak ka&ydet"))
+        self.sablon_kaydet_btn.Bind(wx.EVT_BUTTON, self.sablon_olarak_kaydet_tiklandi)
+        btn_duzen.Add(self.sablon_kaydet_btn, 0, wx.ALL, 5)
+
         if self.taslak_sil_callback:
             self.taslak_sil_btn = wx.Button(self, label=_("Taslağı &sil"))
             self.taslak_sil_btn.Bind(wx.EVT_BUTTON, self.taslagi_sil)
@@ -393,6 +397,7 @@ class YeniPostaPenceresi(wx.Dialog):
             self.txt_icerik,
             self.gonder_btn,
             self.taslak_kaydet_btn,
+            self.sablon_kaydet_btn,
             self.ek_ekle_btn,
             self.ek_kaldir_btn,
             self.liste_ekler,
@@ -1212,6 +1217,61 @@ class YeniPostaPenceresi(wx.Dialog):
         else:
             self.txt_icerik.SetFocus()
 
+    def sablon_olarak_kaydet_tiklandi(self, event=None):
+        konu = self.txt_konu.GetValue().strip()
+        icerik = self.txt_icerik.GetValue()
+        if not konu and not icerik.strip():
+            ui.message(_("Şablon olarak kaydedilecek konu veya içerik bulunamadı."))
+            self.txt_icerik.SetFocus()
+            return
+        dlg = wx.TextEntryDialog(
+            self,
+            _("Şablon adını yazın:"),
+            _("Şablon olarak kaydet"),
+            value=konu,
+        )
+        ad = ""
+        try:
+            if dlg.ShowModal() != wx.ID_OK:
+                self.txt_icerik.SetFocus()
+                return
+            ad = dlg.GetValue().strip()
+        finally:
+            try:
+                dlg.Destroy()
+            except Exception as e:
+                hata_kaydet("Şablon adı penceresi kapatılamadı.", e)
+        if not ad:
+            ui.message(_("Lütfen bir şablon adı yazın."))
+            self.txt_icerik.SetFocus()
+            return
+        try:
+            from ..templates import sablon_ekle_veya_guncelle
+
+            ok = sablon_ekle_veya_guncelle(
+                {
+                    "ad": ad,
+                    "kime": self.txt_kime.GetValue().strip(),
+                    "bilgi": self.txt_bilgi.GetValue().strip(),
+                    "gizli": self.txt_gizli.GetValue().strip(),
+                    "konu": konu,
+                    "icerik": icerik,
+                }
+            )
+            if not ok:
+                ui.message(_("Şablon kaydedilemedi. Lütfen dosya izinlerini denetleyin."))
+                self.txt_icerik.SetFocus()
+                return
+            self.txt_icerik.SetFocus()
+            wx.CallLater(150, ui.message, _("Şablon kaydedildi."))
+        except MailHatasi as e:
+            ui.message(str(e))
+            self.txt_icerik.SetFocus()
+        except Exception as e:
+            hata_kaydet("Şablon kaydedilemedi.", e)
+            ui.message(_("Şablon kaydedilemedi."))
+            self.txt_icerik.SetFocus()
+
     def taslak_kaydet_tiklandi(self, event=None):
         if self._gonderiliyor:
             ui.message(_("E-posta gönderiliyor. Lütfen işlemin tamamlanmasını bekleyin."))
@@ -1289,17 +1349,30 @@ class YeniPostaPenceresi(wx.Dialog):
             self._sunucu_taslak_kimligi = dict(sonuc["kimlik"])
             self._sunucu_taslak_klasoru = str(sonuc.get("klasor", "") or "")
             self._sunucu_otokayit_son_durum = self.taslak_durumu_al()
-            self._sunucu_otokayit_yeni_taslak_var = True
-        if self.taslak_kaydet_callback:
-            try:
-                self.taslak_kaydet_callback()
-            except Exception as e:
-                hata_kaydet("Taslak kaydetme sonrası işlem başlatılamadı.", e)
-        ui.message(_("Taslak Gmail'in Taslaklar klasörüne kaydedildi."))
-        if isinstance(sonuc, dict) and not sonuc.get("eski_taslak_silindi", True):
-            ui.message(_("Önceki taslak da kaldı. Taslaklar klasörünü denetleyin."))
         self._sunucu_otokayit_yeni_taslak_var = False
-        self.EndModal(wx.ID_OK)
+
+        def taslak_kaydetme_sonrasini_tamamla():
+            if not pencere_kullanilabilir_mi(self):
+                return
+            if self.taslak_kaydet_callback:
+                try:
+                    self.taslak_kaydet_callback()
+                except Exception as e:
+                    hata_kaydet("Taslak kaydetme sonrası işlem başlatılamadı.", e)
+            if pencere_kullanilabilir_mi(self):
+                self.EndModal(wx.ID_OK)
+
+        mesaj = _("Taslak Gmail'in Taslaklar klasörüne kaydedildi.")
+        if isinstance(sonuc, dict) and not sonuc.get("eski_taslak_silindi", True):
+            mesaj = "{0} {1}".format(
+                mesaj,
+                _("Önceki taslak da kaldı. Taslaklar klasörünü denetleyin."),
+            )
+        mesaj_soyle_ve_sonra_calistir(
+            mesaj,
+            taslak_kaydetme_sonrasini_tamamla,
+            ad="Taslak kaydetme sonucu",
+        )
 
     def taslak_kaydetme_hatali(self, mesaj, belirsiz_kayit=False):
         if not pencere_kullanilabilir_mi(self):

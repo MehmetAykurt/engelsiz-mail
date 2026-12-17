@@ -16,6 +16,7 @@ import wx
 
 from .folder_view import LISTE_MODU_EPOSTA
 from ..logger import hata_kaydet
+from ..text_utils import liste_tarihi_bicimlendir
 
 EK_VAR_ETIKETI = _("Eki var. ")
 
@@ -64,9 +65,45 @@ def birinci_sutun_basligini_guncelle(self):
         item = wx.ListItem()
         item.SetText(self.birinci_sutun_basligi())
         self.liste.SetColumn(0, item)
-        self.liste.SetColumnWidth(0, 260)
+        self.liste.SetColumnWidth(0, 240)
     except Exception as e:
         hata_kaydet("Liste birinci sütun başlığı güncellenemedi.", e)
+
+
+def eposta_sutunlarini_ayarla(self, onizleme_etkin=False):
+    """E-posta görünümü için Kimden/Kime, Konu, Tarih ve isteğe bağlı Ön izleme sütunlarını ayarlar."""
+    self.birinci_sutun_basligini_guncelle()
+    try:
+        konu_item = wx.ListItem()
+        konu_item.SetText(_("Konu"))
+        self.liste.SetColumn(1, konu_item)
+        self.liste.SetColumnWidth(1, 320 if onizleme_etkin else 430)
+    except Exception as e:
+        hata_kaydet("Liste ikinci sütun başlığı güncellenemedi.", e)
+    try:
+        tarih_item = wx.ListItem()
+        tarih_item.SetText(_("Tarih"))
+        self.liste.SetColumn(2, tarih_item)
+        self.liste.SetColumnWidth(2, 160)
+    except Exception:
+        pass
+    try:
+        onizleme_item = wx.ListItem()
+        onizleme_item.SetText(_("Ön izleme") if onizleme_etkin else " ")
+        self.liste.SetColumn(3, onizleme_item)
+        self.liste.SetColumnWidth(3, 260 if onizleme_etkin else 0)
+    except Exception:
+        pass
+
+
+def mesaj_liste_tarihi(self, mesaj):
+    """E-posta listesinin üçüncü sütununda gösterilecek kısa tarih-saat metnini döndürür."""
+    if not isinstance(mesaj, dict):
+        return ""
+    metin = liste_tarihi_bicimlendir(mesaj.get("date_header", ""))
+    if not metin:
+        metin = liste_tarihi_bicimlendir(mesaj.get("internal_date", 0))
+    return metin
 
 
 def mesaj_liste_gosterimi(self, mesaj):
@@ -104,8 +141,14 @@ def mesaji_listede_okundu_yap(self, mail_id):
         break
 
 
-def eposta_modunu_hazirla(self):
+def eposta_modunu_hazirla(self, onizleme_etkin=None):
     """Ana listeyi e-posta görünümü için hazırlar."""
     self.liste_modu = LISTE_MODU_EPOSTA
     self.liste.SetName(_("E-posta listesi"))
-    self.birinci_sutun_basligini_guncelle()
+    if onizleme_etkin is None:
+        try:
+            from ..config import onizleme_ayari_yukle
+            onizleme_etkin = bool(onizleme_ayari_yukle())
+        except Exception:
+            onizleme_etkin = False
+    eposta_sutunlarini_ayarla(self, onizleme_etkin=bool(onizleme_etkin))

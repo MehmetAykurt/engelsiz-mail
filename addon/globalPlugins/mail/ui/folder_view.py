@@ -49,6 +49,16 @@ def klasor_sutunlarini_ayarla(self):
         self.liste.SetColumnWidth(0, 360)
         self.liste.SetColumn(1, _sutun_ogesi(" "))
         self.liste.SetColumnWidth(1, 430)
+        try:
+            self.liste.SetColumn(2, _sutun_ogesi(" "))
+            self.liste.SetColumnWidth(2, 0)
+        except Exception:
+            pass
+        try:
+            self.liste.SetColumn(3, _sutun_ogesi(" "))
+            self.liste.SetColumnWidth(3, 0)
+        except Exception:
+            pass
     except Exception as e:
         hata_kaydet("Klasör listesi sütunları ayarlanamadı.", e)
 

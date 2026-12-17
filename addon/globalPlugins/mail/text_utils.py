@@ -14,6 +14,7 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from email.header import decode_header
+from datetime import datetime
 from email.utils import parsedate_to_datetime
 
 HTML_TEMIZLE_KARAKTER_SINIRI = 120000
@@ -684,6 +685,85 @@ def turkce_tarih_yap(tarih_metni):
         return f"{tarih.day} {aylar[tarih.month]} {tarih.year} {tarih.hour:02d}:{tarih.minute:02d}"
     except Exception:
         return str(tarih_metni)
+
+
+def _tarih_nesnesine_cevir(tarih_degeri):
+    """Tarih başlığı, Unix zaman damgası veya datetime değerini yerel datetime nesnesine çevirir."""
+    if tarih_degeri is None or tarih_degeri == "":
+        return None
+    if isinstance(tarih_degeri, datetime):
+        return tarih_degeri.astimezone() if tarih_degeri.tzinfo is not None else tarih_degeri
+    if isinstance(tarih_degeri, (int, float)):
+        if tarih_degeri <= 0:
+            return None
+        try:
+            return datetime.fromtimestamp(tarih_degeri).astimezone()
+        except Exception:
+            return None
+    metin = str(tarih_degeri).strip()
+    if not metin:
+        return None
+    if metin.isdigit():
+        damga = int(metin)
+        if damga <= 0:
+            return None
+        try:
+            return datetime.fromtimestamp(damga).astimezone()
+        except Exception:
+            return None
+    try:
+        tarih = parsedate_to_datetime(metin)
+        if tarih.tzinfo is not None:
+            tarih = tarih.astimezone()
+        return tarih
+    except Exception:
+        return None
+
+
+def liste_tarihi_bicimlendir(tarih_degeri, simdi=None):
+    """E-posta listesi için kısa ve ekran okuyucu dostu tarih-saat metni üretir."""
+    tarih = _tarih_nesnesine_cevir(tarih_degeri)
+    if tarih is None:
+        return ""
+    if simdi is None:
+        simdi = datetime.now().astimezone()
+    elif simdi.tzinfo is not None:
+        simdi = simdi.astimezone()
+
+    aylar = {
+        1: _("Ocak"),
+        2: _("Şubat"),
+        3: _("Mart"),
+        4: _("Nisan"),
+        5: _("Mayıs"),
+        6: _("Haziran"),
+        7: _("Temmuz"),
+        8: _("Ağustos"),
+        9: _("Eylül"),
+        10: _("Ekim"),
+        11: _("Kasım"),
+        12: _("Aralık"),
+    }
+    gunler = {
+        0: _("Pazartesi"),
+        1: _("Salı"),
+        2: _("Çarşamba"),
+        3: _("Perşembe"),
+        4: _("Cuma"),
+        5: _("Cumartesi"),
+        6: _("Pazar"),
+    }
+    saat = f"{tarih.hour:02d}:{tarih.minute:02d}"
+    fark_gun = (simdi.date() - tarih.date()).days
+    if fark_gun == 0:
+        return _("Bugün {0}").format(saat)
+    if fark_gun == 1:
+        return _("Dün {0}").format(saat)
+    if 2 <= fark_gun <= 6:
+        return f"{gunler[tarih.weekday()]} {saat}"
+    if tarih.year == simdi.year:
+        return f"{tarih.day} {aylar[tarih.month]} {saat}"
+    return f"{tarih.day} {aylar[tarih.month]} {tarih.year} {saat}"
 
 
 _WINDOWS_AYRILMIS_ADLAR = frozenset(

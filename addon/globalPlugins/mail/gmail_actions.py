@@ -100,6 +100,30 @@ def kaynak_etiketi_kaldirilabilir_mi(kaynak_klasor, klasor_haritasi, ozel_klasor
     return False
 
 
+def gmail_spamdan_cikar_ve_gelen_kutusuna_al(
+    imap,
+    uidler,
+    hedef_hata=None,
+    kaynak_hata=None,
+):
+    """Spam klasöründeki iletilere Gelen Kutusu etiketi ekler ve Spam etiketini güvenli biçimde kaldırır."""
+    imap_gmail_etiket_store(
+        imap,
+        uidler,
+        "+",
+        "\\Inbox",
+        hedef_hata or _("E-postalar Gelen Kutusuna eklenemedi."),
+    )
+    imap_gmail_etiket_store(
+        imap,
+        uidler,
+        "-",
+        "\\Spam",
+        kaynak_hata or _("E-postalar Spam klasöründen kaldırılamadı."),
+    )
+    return True
+
+
 def gmail_etiket_ekle_ve_kaynak_kaldir(
     imap,
     uidler,
@@ -114,6 +138,10 @@ def gmail_etiket_ekle_ve_kaynak_kaldir(
     """Hedef Gmail etiketini ekler; güvenliyse seçili kaynak klasörden çıkarır."""
     imap_gmail_etiket_store(imap, uidler, "+", hedef_etiket, hedef_hata)
     kaynak_kategori = kategori_adini_klasorden_bul(kaynak_klasor, klasor_haritasi, secili_kategori)
+    if spam_klasoru_mu(kaynak_klasor, klasor_haritasi, secili_kategori):
+        if hedef_etiket != "\\Spam":
+            imap_gmail_etiket_store(imap, uidler, "-", "\\Spam", kaynak_hata)
+        return True
     if kaynak_etiketi_kaldirilabilir_mi(kaynak_klasor, klasor_haritasi, ozel_klasorler, kaynak_kategori, secili_kategori):
         kaynak_etiket = gmail_etiket_ifadesi(kaynak_kategori, kaynak_klasor, klasor_haritasi, secili_kategori)
         if kaynak_etiket and kaynak_etiket != hedef_etiket:

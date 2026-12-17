@@ -76,6 +76,7 @@ def yerel_eposta_listesi_hazirla(ayarlar, kategori_adi, kaynak_klasor, mesaj_say
             {
                 "id": str(satir.get("uid")),
                 "kimden": kimden,
+                "kimden_ham": str(satir.get("sender", "") or ""),
                 "kime": kime,
                 "liste_gosterim": liste_gosterim,
                 "konu": guvenli_coz(satir.get("subject", "") or _("Konusuz")) or _("Konusuz"),
@@ -85,6 +86,7 @@ def yerel_eposta_listesi_hazirla(ayarlar, kategori_adi, kaynak_klasor, mesaj_say
                 "gmail_message_id": str(satir.get("gmail_message_id") or ""),
                 "is_seen": bool(satir.get("is_seen")),
                 "internal_date": int(satir.get("internal_date") or 0),
+                "date_header": str(satir.get("date_header") or ""),
                 "toplam_ileti_sayisi": int(
                     satir.get("toplam_ileti_sayisi") or 1
                 ),
@@ -253,6 +255,7 @@ def eposta_listesi_hazirla(
                 {
                     "id": uid_str,
                     "kimden": kimden_goster,
+                    "kimden_ham": str(kimden or ""),
                     "kime": kime_goster,
                     "liste_gosterim": liste_gosterim,
                     "konu": guvenli_coz(mesaj.get("Subject", _("Konusuz"))) or _("Konusuz"),
@@ -260,6 +263,7 @@ def eposta_listesi_hazirla(
                     "ek_var": ek_var,
                     "thread_id": thread_id,
                     "is_seen": seen_bayragi_var_mi(baslik_verisi),
+                    "date_header": str(mesaj.get("Date", "") or ""),
                 }
             )
         if konusmalari_grupla_ayari_yukle() and hedef_kategori != "Taslaklar":

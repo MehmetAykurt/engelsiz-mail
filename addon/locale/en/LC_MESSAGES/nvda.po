@@ -6,7 +6,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Engelsiz Mail 2026.12.13\n"
+"Project-Id-Version: Engelsiz Mail 2026.12.17\n"
 "Report-Msgid-Bugs-To: m.aykurt38@gmail.com\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-08-07 05:00+0000\n"
@@ -5115,3 +5115,195 @@ msgstr "Images and external content in emails will be hidden."
 #: globalPlugins/mail/ui/message_view.py:400
 msgid "HTML görünümü bu sistemde kullanılamıyor."
 msgstr "The HTML view is not available on this system."
+
+msgid "Bugün {0}"
+msgstr "Today {0}"
+
+msgid "Dün {0}"
+msgstr "Yesterday {0}"
+
+msgid "Pazartesi"
+msgstr "Monday"
+
+msgid "Salı"
+msgstr "Tuesday"
+
+msgid "Çarşamba"
+msgstr "Wednesday"
+
+msgid "Perşembe"
+msgstr "Thursday"
+
+msgid "Cuma"
+msgstr "Friday"
+
+msgid "Cumartesi"
+msgstr "Saturday"
+
+msgid "Pazar"
+msgstr "Sunday"
+
+msgid "Göndereni &kişilere ekle"
+msgstr "Add sender to &contacts"
+
+msgid "Bu e-postada geçerli bir gönderen adresi bulunamadı."
+msgstr "No valid sender address was found in this email."
+
+msgid "Bu e-posta adresi zaten kişilerinizde kayıtlı."
+msgstr "This email address is already saved in your contacts."
+
+msgid "E-postalar Gelen Kutusuna eklenemedi."
+msgstr "Emails could not be added to the Inbox."
+
+msgid "E-postalar Spam klasöründen kaldırılamadı."
+msgstr "Emails could not be removed from the Spam folder."
+
+msgid "Spam &değil (Gelen Kutusuna taşı)"
+msgstr "&Not spam (Move to Inbox)"
+
+msgid "{0} e-posta Spam değil olarak işaretlenip Gelen Kutusuna taşınacaktır. Devam etmek istiyor musunuz?"
+msgstr "{0} email will be marked as not spam and moved to the Inbox. Do you want to continue?"
+
+msgid "Seçili {0} e-posta Spam değil olarak işaretlenip Gelen Kutusuna taşınacaktır. Devam etmek istiyor musunuz?"
+msgstr "Selected {0} emails will be marked as not spam and moved to the Inbox. Do you want to continue?"
+
+msgid "Spam değil onayı"
+msgstr "Not spam confirmation"
+
+msgid "Lütfen işlem yapmak için e-posta seçin."
+msgstr "Please select an email to perform this action."
+
+msgid "E-postalar Spam değil olarak işaretleniyor."
+msgstr "Marking emails as not spam."
+
+msgid "E-posta Spam değil olarak işaretleniyor."
+msgstr "Marking email as not spam."
+
+msgid "E-posta Spam değil olarak işaretlendi ve Gelen Kutusuna taşındı."
+msgstr "Email marked as not spam and moved to the Inbox."
+
+msgid "E-postalar Spam değil olarak işaretlendi ve Gelen Kutusuna taşındı."
+msgstr "Emails marked as not spam and moved to the Inbox."
+
+msgid "Spam değil işlemi sırasında bir hata oluştu."
+msgstr "An error occurred while marking as not spam."
+
+msgid "Lütfen bir şablon adı yazın."
+msgstr "Please enter a template name."
+
+msgid "Lütfen konu veya içerik alanlarından en az birini doldurun."
+msgstr "Please fill in at least one of the subject or body fields."
+
+msgid "En fazla {0} şablon kaydedilebilir."
+msgstr "At most {0} templates can be saved."
+
+msgid "Şablon Oluştur"
+msgstr "Create Template"
+
+msgid "&Şablon adı:"
+msgstr "&Template name:"
+
+msgid "Şablon adı"
+msgstr "Template name"
+
+msgid "&Kime (isteğe bağlı):"
+msgstr "&To (optional):"
+
+msgid "Kime (isteğe bağlı)"
+msgstr "To (optional)"
+
+msgid "&Bilgi (isteğe bağlı):"
+msgstr "&Cc (optional):"
+
+msgid "Bilgi (isteğe bağlı)"
+msgstr "Cc (optional)"
+
+msgid "&Gizli (isteğe bağlı):"
+msgstr "&Bcc (optional):"
+
+msgid "Gizli (isteğe bağlı)"
+msgstr "Bcc (optional)"
+
+msgid "&İçerik:"
+msgstr "&Content:"
+
+msgid "Şablon içeriği"
+msgstr "Template content"
+
+msgid "Engelsiz Mail - Şablonlar"
+msgstr "Engelsiz Mail - Templates"
+
+msgid "&Şablonlar:"
+msgstr "&Templates:"
+
+msgid "Şablonlar listesi"
+msgstr "Templates list"
+
+msgid "&Kullan"
+msgstr "&Use"
+
+msgid "&Yeni"
+msgstr "&New"
+
+msgid "Kayıtlı şablon yok."
+msgstr "No saved templates."
+
+msgid "Lütfen kullanmak için bir şablon seçin."
+msgstr "Please select a template to use."
+
+msgid "Şablon kaydedilemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "The template could not be saved. Please check file permissions."
+
+msgid "Şablon kaydedildi."
+msgstr "Template saved."
+
+msgid "Şablon kaydedilemedi."
+msgstr "The template could not be saved."
+
+msgid "Lütfen düzenlemek için bir şablon seçin."
+msgstr "Please select a template to edit."
+
+msgid "Şablonu Düzenle"
+msgstr "Edit Template"
+
+msgid "Şablon güncellenemedi. Lütfen dosya izinlerini denetleyin."
+msgstr "The template could not be updated. Please check file permissions."
+
+msgid "Şablon güncellendi."
+msgstr "Template updated."
+
+msgid "Şablon güncellenemedi."
+msgstr "The template could not be updated."
+
+msgid "Lütfen silmek için bir şablon seçin."
+msgstr "Please select a template to delete."
+
+msgid "'{0}' şablonunu silmek istiyor musunuz?"
+msgstr "Do you want to delete the template '{0}'?"
+
+msgid "Şablonu sil"
+msgstr "Delete template"
+
+msgid "Şablon silinemedi."
+msgstr "The template could not be deleted."
+
+msgid "Şablon silindi."
+msgstr "Template deleted."
+
+msgid "Şablon olarak ka&ydet"
+msgstr "Save as &template"
+
+msgid "Şablon olarak kaydedilecek konu veya içerik bulunamadı."
+msgstr "No subject or content was found to save as a template."
+
+msgid "Şablon adını yazın:"
+msgstr "Enter a template name:"
+
+msgid "Şablon olarak kaydet"
+msgstr "Save as template"
+
+msgid "Şa&blonlar...\tAlt+T"
+msgstr "&Templates...\tAlt+T"
+
+msgid "Ön izleme"
+msgstr "Preview"

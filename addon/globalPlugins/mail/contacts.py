@@ -16,6 +16,7 @@ import globalVars
 
 from .errors import MailHatasi
 from .storage import guvenli_json_oku, guvenli_json_yaz, json_islemi
+from .text_utils import guvenli_coz
 from .validators import eposta_adresi_gecerli_mi
 
 AZAMI_KISI_SAYISI = 1000
@@ -32,6 +33,44 @@ def adres_anahtari(adres):
 def kisi_anahtari(kisi):
     """Kişi kaydını karşılaştırmak için e-posta adresini küçük harfe çevirir."""
     return str((kisi or {}).get("eposta", "")).strip().lower()
+
+
+def kisi_kayitli_mi(eposta, kisiler=None):
+    """Verilen e-posta adresinin Kişiler listesinde kayıtlı olup olmadığını döndürür."""
+    anahtar = str(eposta or "").strip().lower()
+    if not anahtar:
+        return False
+    liste = kisiler if kisiler is not None else kisileri_yukle()
+    return any(kisi_anahtari(kisi) == anahtar for kisi in liste)
+
+
+def gonderenden_kisi_ayristir(ham_gonderen):
+    """Ham From başlığından ad, soyad ve e-posta sözlüğü üretir; geçersizse None döndürür."""
+    cozulmus = guvenli_coz(ham_gonderen or "").strip()
+    if not cozulmus:
+        return None
+    gorunen_ad, eposta = email.utils.parseaddr(cozulmus)
+    eposta = str(eposta or "").strip()
+    if not eposta_adresi_gecerli_mi(eposta):
+        return None
+    gorunen_ad = str(gorunen_ad or "").strip().strip('"').strip("'").strip()
+    if gorunen_ad.lower() == eposta.lower():
+        gorunen_ad = ""
+    parcalar = gorunen_ad.split()
+    if len(parcalar) >= 2:
+        ad = " ".join(parcalar[:-1])
+        soyad = parcalar[-1]
+    elif len(parcalar) == 1:
+        ad = parcalar[0]
+        soyad = ""
+    else:
+        ad = ""
+        soyad = ""
+    return {
+        "ad": ad,
+        "soyad": soyad,
+        "eposta": eposta,
+    }
 
 
 def kisi_gorunen_ad(kisi):
