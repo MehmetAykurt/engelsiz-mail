@@ -14,6 +14,7 @@ import ui
 import wx
 
 from .folder_view import LISTE_MODU_EPOSTA, LISTE_MODU_KLASOR
+from .virtual_list import sanal_liste_mi
 from ..config import escape_kapat_ayari_yukle
 
 
@@ -91,15 +92,25 @@ def tusa_basildi(pencere, event):
     mail_id = pencere.mailler[indeks]["id"]
     if mail_id in pencere.isaretliler:
         pencere.isaretliler.remove(mail_id)
+        yeni_metin = pencere.mesaj_liste_gosterimi(pencere.mailler[indeks])
         try:
-            pencere.liste.SetItem(indeks, 0, pencere.mesaj_liste_gosterimi(pencere.mailler[indeks]))
+            if sanal_liste_mi(pencere.liste):
+                pencere.liste.satir_guncelle(indeks, 0, yeni_metin)
+            else:
+                pencere.liste.SetItem(indeks, 0, yeni_metin)
         except Exception:
             pass
         ui.message(_("İşaret kaldırıldı."))
+        if not pencere.isaretliler and callable(getattr(pencere, "bekleyen_sessiz_yenilemeyi_uygula", None)):
+            pencere.bekleyen_sessiz_yenilemeyi_uygula()
     else:
         pencere.isaretliler.add(mail_id)
+        yeni_metin = _("[İşaretli] ") + pencere.mesaj_liste_gosterimi(pencere.mailler[indeks])
         try:
-            pencere.liste.SetItem(indeks, 0, _("[İşaretli] ") + pencere.mesaj_liste_gosterimi(pencere.mailler[indeks]))
+            if sanal_liste_mi(pencere.liste):
+                pencere.liste.satir_guncelle(indeks, 0, yeni_metin)
+            else:
+                pencere.liste.SetItem(indeks, 0, yeni_metin)
         except Exception:
             pass
         ui.message(_("E-posta işaretlendi."))

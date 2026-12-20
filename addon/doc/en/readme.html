@@ -24,7 +24,7 @@ code { background-color: #f2f4f7; padding: 2px 6px; border-radius: 4px; font-siz
 <body>
 <header>
 <h1>Engelsiz Mail NVDA Add-on - User Guide</h1>
-<p>Add-on version: 2026.12.17<br>NVDA Version: 2026.3</p>
+<p>Add-on version: 2026.12.20<br>NVDA Version: 2026.3</p>
 <p><strong>Developer</strong><br>
 <a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a><br>
 Official NVDA Add-on Store Reviewer and Turkey Representative</p>
@@ -164,6 +164,7 @@ For feature requests, suggestions, or bug reports, please write to <a href="mail
 <ul>
     <li><strong>Message count...:</strong> Sets how many emails are loaded per folder (between 1 and 100; default: 25).</li>
     <li><strong>Draft auto-save interval...:</strong> Configures how frequently composer changes are silently synced to Gmail Drafts (1-60 seconds; default: 60 seconds).</li>
+    <li><strong>Translation...:</strong> Configures source language, target language, translation provider (Google Translate or AI Translation), and your Gemini API key.</li>
     <li><strong>Notifications...:</strong> Configures new-email alerts, audio chimes, speech announcements, and custom sound effects.</li>
     <li><strong>Preview:</strong> Toggles short message snippet announcements in the email list.</li>
     <li><strong>Group conversations:</strong> Groups related email threads onto a single list item.</li>
@@ -439,6 +440,32 @@ For feature requests, suggestions, or bug reports, please write to <a href="mail
     </li>
     <li><strong>Context Menu:</strong> Use the <em>"List"</em> submenu from the context menu to directly pick Bulleted List, Numbered List, or Remove List.</li>
     <li><strong>Screen Reader and HTML Compatibility:</strong> While drafting, literal <code>• </code> or <code>1. </code> prefixes allow NVDA to speak bullets and numbers naturally while reading line by line. In the dispatched email, bulleted lines are rendered as <code>&lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;</code> and numbered lines as <code>&lt;ol&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ol&gt;</code>. In NVDA browse mode, recipients can jump straight to lists with <kbd>L</kbd> and navigate list items with <kbd>I</kbd>. For plain text clients, bullets and numbering remain cleanly formatted.</li>
+</ul>
+
+
+<h3>8.8. Email Translation and Proofread My Email (Spelling &amp; Punctuation)</h3>
+
+<p>Engelsiz Mail includes built-in email translation and AI-assisted proofreading so you can both understand incoming foreign emails and write clear outgoing messages.</p>
+
+<p><strong>Translation Settings (Settings &gt; Translation...):</strong></p>
+<ul>
+    <li><strong>Source language:</strong> Defaults to <strong>Auto</strong>, or you can pick a specific language.</li>
+    <li><strong>Target language:</strong> Automatically defaults to NVDA's active interface language and can be changed at any time.</li>
+    <li><strong>Translation provider:</strong> Choose <strong>Google Translate</strong> (ready to use with no setup) or <strong>AI Translation (Gemini)</strong> for more natural, context-aware translations that also fix spelling and punctuation mistakes in the source text.</li>
+    <li><strong>Gemini API key &amp; Test Connection:</strong> Shown only when <strong>AI Translation (Gemini)</strong> is selected. Enter your own Gemini API key and use <strong>Test Connection</strong> to verify it. Your key is stored encrypted on your computer using Windows DPAPI.</li>
+</ul>
+
+<p><strong>Translating Incoming and Opened Emails:</strong></p>
+<ul>
+    <li>On any email in the message list, press <kbd>Alt+C</kbd> or choose <strong>Translate Email</strong> from the context menu to translate the full message without opening it.</li>
+    <li>In the reading window (both Text and HTML views), press <kbd>Alt+C</kbd> to translate selected text, or <kbd>Alt+Shift+C</kbd> to translate the entire email (also available in the context menu).</li>
+    <li>When translation finishes in the background, focus moves directly to a read-only result box; press <kbd>Tab</kbd> for <strong>Copy</strong> and <strong>Close</strong>, or <kbd>Esc</kbd> to close.</li>
+</ul>
+
+<p><strong>Translating Outgoing Emails and Proofread My Email:</strong></p>
+<ul>
+    <li>In the compose window, use the <strong>Translate</strong> submenu in the text context menu or press <kbd>Alt+C</kbd> (selected text) / <kbd>Alt+Shift+C</kbd> (full text), pick the target language, and click <strong>Apply to Text</strong> in the result window if you want to insert the translation.</li>
+    <li><strong>Proofread My Email (Spelling &amp; Punctuation):</strong> Available via the compose context menu or <kbd>Alt+Shift+D</kbd>. Using your Gemini API key, it fixes only spelling and punctuation mistakes without changing the language or content of your email, letting you review and click <strong>Apply to Text</strong>.</li>
 </ul>
 
 <h2 id="taslaklar">9. Draft Management and Automatic Saving</h2>

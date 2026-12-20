@@ -36,6 +36,7 @@ from ..ui_helpers import (
 )
 from .archive_dialogs import KaliciSilmeOnayiPenceresi
 from .folder_view import LISTE_MODU_EPOSTA
+from .virtual_list import sanal_liste_mi
 from ..conversation import secimleri_uidlere_genislet
 
 
@@ -102,33 +103,55 @@ def _eposta_silme_istegini_kaydet(pencere, ids, klasor, kalici=False, ayarlar=No
     return ayarlar, eposta
 
 
-def _eposta_silme_istegini_baslat(pencere, ids, klasor, kalici=False):
-    """İsteği diske yazdıktan sonra listeyi günceller ve sessiz sunucu denemesi başlatır."""
-    try:
-        ayarlar, eposta = _eposta_silme_istegini_kaydet(
-            pencere, ids, klasor, kalici=kalici
-        )
-    except Exception as e:
-        hata_kaydet("Silme isteği yerel kuyruğa kaydedilemedi.", e)
-        silme_hatasi_penceresi_goster(
-            pencere,
-            _("Silme işlemi yerel olarak kaydedilemedi."),
-            _("E-posta Silinemedi"),
-        )
-        return False
-    listeden_mesajlari_kaldir(pencere, ids)
-    arka_planda_calistir(
-        _silme_kuyrugunu_isle_ve_yenile,
+def _silme_kayit_hatasini_bildir(pencere, kaynak_kategori):
+    silme_hatasi_penceresi_goster(
         pencere,
+        _("Silme işlemi yerel olarak kaydedilemedi."),
+        _("E-posta Silinemedi"),
+    )
+    if callable(getattr(pencere, "yenilemeyi_gecikmeli_tetikle", None)):
+        pencere.yenilemeyi_gecikmeli_tetikle(
+            None, kaynak_kategori, None, None, True, 100
+        )
+
+
+def _eposta_silme_istegini_baslat(pencere, ids, klasor, kalici=False):
+    """İletileri listeden anında kaldırır; disk kuyruğunu ve sunucu silmesini arka planda yürütür."""
+    kaynak_kategori = str(getattr(pencere, "secili_kategori", "") or "")
+    ayarlar = dict(ayarlari_yukle())
+    uidler = tuple(str(uid) for uid in (ids or []))
+    listeden_mesajlari_kaldir(pencere, uidler)
+    arka_planda_calistir(
+        _silme_istegini_kaydet_ve_isle,
+        pencere,
+        uidler,
+        klasor,
+        kalici,
         ayarlar,
-        eposta,
-        str(getattr(pencere, "secili_kategori", "") or ""),
+        kaynak_kategori,
     )
     return True
 
 
+def _silme_istegini_kaydet_ve_isle(pencere, ids, klasor, kalici, ayarlar, kaynak_kategori):
+    try:
+        ayarlar, eposta = _eposta_silme_istegini_kaydet(
+            pencere, ids, klasor, kalici=kalici, ayarlar=ayarlar
+        )
+    except Exception as e:
+        hata_kaydet("Silme isteği yerel kuyruğa kaydedilemedi.", e)
+        guvenli_call_after(
+            pencere,
+            _silme_kayit_hatasini_bildir,
+            pencere,
+            kaynak_kategori,
+        )
+        return None
+    return _silme_kuyrugunu_isle_ve_yenile(pencere, ayarlar, eposta, kaynak_kategori)
+
+
 def _silme_sonrasi_arayuzu_yenile(pencere, kaynak_kategori):
-    """Kaynak klasörü geri açmadan sayaçları ve görünür listeyi sessizce doğrular."""
+    """Kaynak klasörü geri açmadan sayaçları sessizce doğrular; listeyi gereksiz yere yıkmaz."""
     hedef_kategoriler = list(
         dict.fromkeys(
             kategori
@@ -145,7 +168,8 @@ def _silme_sonrasi_arayuzu_yenile(pencere, kaynak_kategori):
     except Exception as e:
         hata_kaydet("Silme sonrası klasör sayıları yenilenemedi.", e)
     if (
-        getattr(pencere, "liste_modu", LISTE_MODU_EPOSTA) == LISTE_MODU_EPOSTA
+        not sanal_liste_mi(getattr(pencere, "liste", None))
+        and getattr(pencere, "liste_modu", LISTE_MODU_EPOSTA) == LISTE_MODU_EPOSTA
         and str(getattr(pencere, "secili_kategori", "") or "")
         == str(kaynak_kategori or "")
     ):
@@ -470,11 +494,15 @@ def listeden_mesajlari_kaldir(pencere, ids):
     ]
     hedef_indeks = min(silinecek_indeksler) if silinecek_indeksler else pencere.liste.GetFocusedItem()
     for indeks in reversed(silinecek_indeksler):
-        try:
-            pencere.liste.DeleteItem(indeks)
-        except Exception:
-            pass
         del pencere.mailler[indeks]
+    if sanal_liste_mi(pencere.liste):
+        pencere.liste.satirlari_kaldir(silinecek_indeksler)
+    else:
+        for indeks in reversed(silinecek_indeksler):
+            try:
+                pencere.liste.DeleteItem(indeks)
+            except Exception:
+                pass
     pencere.isaretliler.difference_update(id_kumesi)
     if not pencere.mailler:
         pencere.liste_bilgi_satiri_goster(_("Bu klasörde gösterilecek e-posta yok."))
@@ -495,6 +523,8 @@ def listeden_mesajlari_kaldir(pencere, ids):
             wx.CallAfter(pencere.liste.SetFocus)
         else:
             pencere.liste_secim_ver(hedef_indeks)
+    if not pencere.isaretliler and callable(getattr(pencere, "bekleyen_sessiz_yenilemeyi_uygula", None)):
+        pencere.bekleyen_sessiz_yenilemeyi_uygula()
 
 
 def sunucudan_sil(pencere, ids, klasor, ayarlar=None, jeton=None):

@@ -98,6 +98,24 @@ class YeniPostaPenceresi(wx.Dialog):
         self.Bind(wx.EVT_WINDOW_DESTROY, self._pencere_yok_ediliyor)
         self.Bind(wx.EVT_ACTIVATE, self._pencere_aktiflesme)
         self.Bind(wx.EVT_CHAR_HOOK, self.tus_yakalandi)
+        try:
+            self._id_secili_cevir = wx.NewId()
+            self._id_tumunu_cevir = wx.NewId()
+            self._id_mailimi_duzenle = wx.NewId()
+            self.Bind(wx.EVT_MENU, self.secili_metni_cevir, id=self._id_secili_cevir)
+            self.Bind(wx.EVT_MENU, self.tum_metni_cevir, id=self._id_tumunu_cevir)
+            self.Bind(wx.EVT_MENU, self.mailimi_duzenle, id=self._id_mailimi_duzenle)
+            self.SetAcceleratorTable(
+                wx.AcceleratorTable(
+                    [
+                        (wx.ACCEL_ALT, ord("C"), self._id_secili_cevir),
+                        (wx.ACCEL_ALT | wx.ACCEL_SHIFT, ord("C"), self._id_tumunu_cevir),
+                        (wx.ACCEL_ALT | wx.ACCEL_SHIFT, ord("D"), self._id_mailimi_duzenle),
+                    ]
+                )
+            )
+        except Exception:
+            pass
 
         self.ana_duzen = wx.BoxSizer(wx.VERTICAL)
 
@@ -1013,6 +1031,18 @@ class YeniPostaPenceresi(wx.Dialog):
 
             menu.AppendSeparator()
 
+            ceviri_menusu = wx.Menu()
+            secili_cevir_ogesi = ceviri_menusu.Append(wx.ID_ANY, _("Seçili Metni Çevir\tAlt+C"))
+            self.Bind(wx.EVT_MENU, self.secili_metni_cevir, secili_cevir_ogesi)
+            tumu_cevir_ogesi = ceviri_menusu.Append(wx.ID_ANY, _("Tüm Metni Çevir\tAlt+Shift+C"))
+            self.Bind(wx.EVT_MENU, self.tum_metni_cevir, tumu_cevir_ogesi)
+            menu.AppendSubMenu(ceviri_menusu, _("Çevir"))
+
+            duzenle_ogesi = menu.Append(wx.ID_ANY, _("Mailimi Düzenle (Yazım ve Noktalama)\tAlt+Shift+D"))
+            self.Bind(wx.EVT_MENU, self.mailimi_duzenle, duzenle_ogesi)
+
+            menu.AppendSeparator()
+
             kes_ogesi = menu.Append(wx.ID_CUT, _("Kes\tCtrl+X"))
             self.Bind(wx.EVT_MENU, lambda e: self.txt_icerik.Cut(), kes_ogesi)
 
@@ -1026,6 +1056,100 @@ class YeniPostaPenceresi(wx.Dialog):
             menu.Destroy()
         except Exception as e:
             hata_kaydet("Metin bağlam menüsü açılamadı.", e)
+
+    def _giden_hedef_dil_sec(self):
+        from ..config import ceviri_ayarlari_yukle
+        from .translation_dialogs import HedefDilSecimDiyalogu
+        varsayilan = getattr(self, "_son_giden_hedef_dil", None)
+        if not varsayilan:
+            try:
+                kayitli_hedef = ceviri_ayarlari_yukle().get("hedef_dil", "tr")
+            except Exception:
+                kayitli_hedef = "tr"
+            varsayilan = "en" if kayitli_hedef == "tr" else "tr"
+        diyalog = HedefDilSecimDiyalogu(self, varsayilan_kod=varsayilan)
+        try:
+            if diyalog.ShowModal() != wx.ID_OK:
+                return None
+            secilen = diyalog.secili_dil_kodu()
+            self._son_giden_hedef_dil = secilen
+            return secilen
+        finally:
+            diyalog.Destroy()
+
+    def secili_metni_cevir(self, event=None):
+        from .translation_dialogs import arka_planda_ceviri_baslat
+        baslangic, bitis = self.txt_icerik.GetSelection()
+        secili = str(self.txt_icerik.GetStringSelection() or "").strip()
+        if not secili:
+            ui.message(_("Çevrilecek seçili metin bulunamadı."))
+            return
+        hedef_dil = self._giden_hedef_dil_sec()
+        if not hedef_dil:
+            self.txt_icerik.SetFocus()
+            return
+
+        def _uygula(yeni_metin):
+            self.txt_icerik.Replace(baslangic, bitis, yeni_metin)
+            ui.message(_("Çeviri seçili alana uygulandı."))
+
+        arka_planda_ceviri_baslat(
+            self,
+            secili,
+            hedef_dil=hedef_dil,
+            odak_denetimi=self.txt_icerik,
+            uygula_geri_cagrisi=_uygula,
+        )
+
+    def tum_metni_cevir(self, event=None):
+        from .translation_dialogs import arka_planda_ceviri_baslat
+        tum_metin = str(self.txt_icerik.GetValue() or "").strip()
+        if not tum_metin:
+            ui.message(_("Çevrilecek metin bulunamadı."))
+            return
+        hedef_dil = self._giden_hedef_dil_sec()
+        if not hedef_dil:
+            self.txt_icerik.SetFocus()
+            return
+
+        def _uygula(yeni_metin):
+            self.txt_icerik.SetValue(yeni_metin)
+            self.txt_icerik.SetInsertionPoint(0)
+            ui.message(_("Çeviri e-posta metnine uygulandı."))
+
+        arka_planda_ceviri_baslat(
+            self,
+            tum_metin,
+            hedef_dil=hedef_dil,
+            odak_denetimi=self.txt_icerik,
+            uygula_geri_cagrisi=_uygula,
+        )
+
+    def mailimi_duzenle(self, event=None):
+        from .translation_dialogs import arka_planda_duzenleme_baslat
+        baslangic, bitis = self.txt_icerik.GetSelection()
+        secili = str(self.txt_icerik.GetStringSelection() or "").strip()
+        if secili:
+            hedef_metin = secili
+            def _uygula(yeni_metin):
+                self.txt_icerik.Replace(baslangic, bitis, yeni_metin)
+                ui.message(_("Düzenlenen metin seçili alana uygulandı."))
+        else:
+            hedef_metin = str(self.txt_icerik.GetValue() or "").strip()
+            if not hedef_metin:
+                ui.message(_("Düzenlenecek metin bulunamadı."))
+                return
+            def _uygula(yeni_metin):
+                self.txt_icerik.SetValue(yeni_metin)
+                self.txt_icerik.SetInsertionPoint(0)
+                ui.message(_("Düzenlenen metin e-postaya uygulandı."))
+
+        arka_planda_duzenleme_baslat(
+            self,
+            hedef_metin,
+            odak_denetimi=self.txt_icerik,
+            uygula_geri_cagrisi=_uygula,
+        )
 
     def _baglam_yapistir(self):
         if self.panodan_resim_yapistir():

@@ -24,7 +24,7 @@ code { background-color: #f2f4f7; padding: 2px 6px; border-radius: 4px; font-siz
 <body>
 <header>
 <h1>Engelsiz Mail NVDA Eklentisi Kullanım Kılavuzu</h1>
-<p>Eklenti sürümü: 2026.12.17<br>NVDA Sürümü: 2026.3</p>
+<p>Eklenti sürümü: 2026.12.20<br>NVDA Sürümü: 2026.3</p>
 <p><strong>Geliştirici</strong><br>
 <a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a><br>
 NVDA Eklenti Mağazası Resmi Denetçisi ve Türkiye Temsilcisi</p>
@@ -165,6 +165,7 @@ Eklenmesini istediğiniz özellikler, önerileriniz veya hata bildirimleriniz i�
     <li><strong>E-posta sayısı...:</strong> Bir klasörde kaç e-postanın listeleneceğini belirler (1-100 arası; varsayılan: 25).</li>
     <li><strong>Taslak otomatik kayıt aralığı...:</strong> Yazma penceresindeki değişikliklerin Gmail Taslaklar klasörüne hangi aralıkla otomatik kaydedileceğini belirler (1-60 saniye arası; varsayılan: 60 saniye).</li>
     <li><strong>Bildirimler...:</strong> Yeni e-posta bildirimi, sesli bildirim, mesajlı bildirim, gönderen/konu okuma ve bildirim sesi ayarlarını düzenler.</li>
+    <li><strong>Çeviri...:</strong> Kaynak dil, hedef dil, çeviri türü (Google Translate veya AI Çeviri) ve Gemini API anahtarı ayarlarını düzenler.</li>
     <li><strong>Ön izleme:</strong> E-posta listesinde kısa içerik bilgisinin okunup okunmayacağını belirler.</li>
     <li><strong>Konuşmaları grupla:</strong> Aynı konuşmaya ait e-postaları listede tek satırda birleştirir.</li>
     <li><strong>E-posta içeriğini olduğu gibi göster:</strong> Kapalıyken (varsayılan) e-postalardaki resimler ve harici içerik gizlenir; böylece e-postayı açmak göndericiye izleme isteği göndermez. Açıkken resimler ve biçim internetten yüklenir. Betikler ve çerçeveler her iki durumda da engellenir.</li>
@@ -439,6 +440,32 @@ Eklenmesini istediğiniz özellikler, önerileriniz veya hata bildirimleriniz i�
     </li>
     <li><strong>Bağlam Menüsü:</strong> Sağ tık veya Uygulama Tuşu ile açılan menüden <em>"Liste"</em> alt menüsü kullanılarak Madde İşaretli Liste, Numaralı Liste veya Listeyi Kaldır doğrudan seçilebilir.</li>
     <li><strong>Ekran Okuyucu ve HTML Uyumu:</strong> Yazarken satır başındaki <code>• </code> veya <code>1. </code> sayesinde NVDA satırları okurken doğal olarak madde imini ve sayıyı duyurur. E-posta gönderildiğinde madde işaretli satırlar <code>&lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;</code>, numaralı satırlar ise <code>&lt;ol&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ol&gt;</code> olarak alıcıya ulaşır. Alıcı e-postayı okurken NVDA sanal imlecinde <kbd>L</kbd> tuşuyla doğrudan listeye atlayabilir, <kbd>I</kbd> tuşuyla maddeler arasında gezinebilir. Düz metin okuyucularda ise maddeler temiz bir metin düzeninde korunur.</li>
+</ul>
+
+
+<h3>8.8. E-posta Çevirisi ve Mailimi Düzenle (Yazım ve Noktalama)</h3>
+
+<p>Engelsiz Mail, hem gelen e-postaları anlamanız hem de yabancı dilde e-posta yazabilmeniz için dahili çeviri ve yapay zekâ destekli yazım düzeltme araçları sunar.</p>
+
+<p><strong>Çeviri Ayarları (Ayarlar &gt; Çeviri...):</strong></p>
+<ul>
+    <li><strong>Kaynak dil:</strong> Varsayılan olarak <strong>Otomatik</strong> seçilidir; dilerseniz belirli bir kaynak dil belirleyebilirsiniz.</li>
+    <li><strong>Hedef dil:</strong> Varsayılan olarak NVDA'nın aktif arayüz diline göre otomatik belirlenir; dilediğiniz başka bir dili seçebilirsiniz.</li>
+    <li><strong>Çeviri türü:</strong> Ek kurulum gerektirmeyen <strong>Google Translate</strong> veya daha doğal, bağlama uygun ve kaynak metindeki yazım yanlışlarını düzelterek çeviri yapan <strong>AI Çeviri (Gemini)</strong> seçeneklerinden birini belirleyebilirsiniz.</li>
+    <li><strong>Gemini API anahtarı ve Bağlantıyı Test Et:</strong> Yalnızca <strong>AI Çeviri (Gemini)</strong> seçiliyken görünür. Kendi Gemini API anahtarınızı girip <strong>Bağlantıyı Test Et</strong> düğmesiyle çalıştığını doğrulayabilirsiniz. Anahtarınız bilgisayarınızda şifreli (Windows DPAPI) olarak saklanır.</li>
+</ul>
+
+<p><strong>Gelen ve Okunan E-postalarda Çeviri:</strong></p>
+<ul>
+    <li>İleti listesinde bir e-postanın üzerindeyken <kbd>Alt+C</kbd> kısayoluyla veya bağlam menüsündeki <strong>E-postayı Çevir</strong> seçeneğiyle iletiyi açmadan tamamını çevirebilirsiniz.</li>
+    <li>E-posta okuma penceresinde (hem Metin hem HTML görünümünde) seçili alanı çevirmek için <kbd>Alt+C</kbd>, e-postanın tamamını çevirmek için <kbd>Alt+Shift+C</kbd> kısayolunu veya bağlam menüsünü kullanabilirsiniz.</li>
+    <li>Çeviri arka planda tamamlandığında odak doğrudan salt okunur sonuç alanına geçer; <kbd>Tab</kbd> ile <strong>Kopyala</strong> ve <strong>Kapat</strong> düğmelerine ulaşabilir veya <kbd>Esc</kbd> ile pencereyi kapatabilirsiniz.</li>
+</ul>
+
+<p><strong>E-posta Yazarken Çeviri ve Mailimi Düzenle:</strong></p>
+<ul>
+    <li>Yeni e-posta yazma penceresinde metin alanının bağlam menüsündeki <strong>Çevir</strong> alt menüsünden veya <kbd>Alt+C</kbd> (seçili metin) / <kbd>Alt+Shift+C</kbd> (tüm metin) kısayollarıyla hedef dili seçip yazınızı çevirebilirsiniz. Sonuç penceresindeki <strong>Metne Uygula</strong> düğmesiyle çeviriyi doğrudan yazınıza aktarabilirsiniz.</li>
+    <li><strong>Mailimi Düzenle (Yazım ve Noktalama):</strong> Bağlam menüsünden veya <kbd>Alt+Shift+D</kbd> kısayoluyla çalıştırılır. Kayıtlı Gemini API anahtarınızı kullanarak yazınızın diline ve içeriğine müdahale etmeden yalnızca yanlış kelimeleri ve noktalama işaretlerini düzeltir; sonucu önizleyip <strong>Metne Uygula</strong> ile e-postanıza uygulayabilirsiniz.</li>
 </ul>
 
 <h2 id="taslaklar">9. Taslak Yönetimi ve Otomatik Kayıt</h2>

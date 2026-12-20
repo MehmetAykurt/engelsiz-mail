@@ -760,3 +760,109 @@ def eposta_gorunumu_kaydet(deger):
 
     return _ayarlari_guncelle(guncelle)
 
+CEVIRI_KAYNAK_DIL_ALANI = "ceviri_kaynak_dil"
+CEVIRI_HEDEF_DIL_ALANI = "ceviri_hedef_dil"
+CEVIRI_TURU_ALANI = "ceviri_turu"
+CEVIRI_GEMINI_API_DPAPI_ALANI = "ceviri_gemini_api_anahtari_dpapi"
+CEVIRI_GEMINI_API_DUZ_ALANI = "ceviri_gemini_api_anahtari"
+
+
+def ceviri_ayarlari_yukle():
+    """Kayıtlı çeviri ayarlarını ve çözülmüş Gemini API anahtarını döndürür."""
+    from .translation import (
+        KAYNAK_DIL_OTOMATIK,
+        VARSAYILAN_CEVIRI_TURU,
+        ceviri_turunu_duzenle,
+        dil_kodunu_duzenle,
+        varsayilan_hedef_dil_kodu,
+    )
+
+    varsayilan_hedef = varsayilan_hedef_dil_kodu()
+    ayarlar = guvenli_json_oku(AYARLAR_DOSYASI, {})
+    if not isinstance(ayarlar, dict):
+        return {
+            "kaynak_dil": KAYNAK_DIL_OTOMATIK,
+            "hedef_dil": varsayilan_hedef,
+            "ceviri_turu": VARSAYILAN_CEVIRI_TURU,
+            "gemini_api_anahtari": "",
+        }
+
+    kaynak_dil = dil_kodunu_duzenle(
+        ayarlar.get(CEVIRI_KAYNAK_DIL_ALANI, KAYNAK_DIL_OTOMATIK),
+        otomatik_izin=True,
+        varsayilan=KAYNAK_DIL_OTOMATIK,
+    )
+    kayitli_hedef = str(ayarlar.get(CEVIRI_HEDEF_DIL_ALANI, "") or "").strip()
+    hedef_dil = (
+        dil_kodunu_duzenle(kayitli_hedef, otomatik_izin=False, varsayilan=varsayilan_hedef)
+        if kayitli_hedef
+        else varsayilan_hedef
+    )
+    ceviri_turu = ceviri_turunu_duzenle(
+        ayarlar.get(CEVIRI_TURU_ALANI, VARSAYILAN_CEVIRI_TURU),
+        varsayilan=VARSAYILAN_CEVIRI_TURU,
+    )
+
+    api_anahtari = ""
+    sifreli_anahtar = str(ayarlar.get(CEVIRI_GEMINI_API_DPAPI_ALANI, "") or "").strip()
+    duz_anahtar = str(ayarlar.get(CEVIRI_GEMINI_API_DUZ_ALANI, "") or "").strip()
+    if sifreli_anahtar:
+        try:
+            api_anahtari = uygulama_sifresini_coz(sifreli_anahtar)
+        except Exception as e:
+            hata_kaydet("Kayıtlı Gemini API anahtarı çözülemedi.", e)
+            api_anahtari = ""
+    elif duz_anahtar:
+        api_anahtari = duz_anahtar
+
+    return {
+        "kaynak_dil": kaynak_dil,
+        "hedef_dil": hedef_dil,
+        "ceviri_turu": ceviri_turu,
+        "gemini_api_anahtari": api_anahtari,
+    }
+
+
+def ceviri_ayarlari_kaydet(kaynak_dil, hedef_dil, ceviri_turu, gemini_api_anahtari=None):
+    """Çeviri ayarlarını hesap bilgilerine dokunmadan kaydeder."""
+    from .translation import (
+        KAYNAK_DIL_OTOMATIK,
+        VARSAYILAN_CEVIRI_TURU,
+        ceviri_turunu_duzenle,
+        dil_kodunu_duzenle,
+        varsayilan_hedef_dil_kodu,
+    )
+
+    gecerli_kaynak = dil_kodunu_duzenle(
+        kaynak_dil, otomatik_izin=True, varsayilan=KAYNAK_DIL_OTOMATIK
+    )
+    gecerli_hedef = dil_kodunu_duzenle(
+        hedef_dil, otomatik_izin=False, varsayilan=varsayilan_hedef_dil_kodu()
+    )
+    gecerli_tur = ceviri_turunu_duzenle(ceviri_turu, varsayilan=VARSAYILAN_CEVIRI_TURU)
+
+    sifreli_api = None
+    api_temizle = False
+    if gemini_api_anahtari is not None:
+        temiz_api = str(gemini_api_anahtari or "").strip()
+        if temiz_api:
+            try:
+                sifreli_api = uygulama_sifresini_sifrele(temiz_api)
+            except Exception as e:
+                hata_kaydet("Gemini API anahtarı şifrelenemedi.", e)
+                return False
+        else:
+            api_temizle = True
+
+    def guncelle(yeni_ayarlar, mevcut_ayarlar):
+        yeni_ayarlar[CEVIRI_KAYNAK_DIL_ALANI] = gecerli_kaynak
+        yeni_ayarlar[CEVIRI_HEDEF_DIL_ALANI] = gecerli_hedef
+        yeni_ayarlar[CEVIRI_TURU_ALANI] = gecerli_tur
+        if sifreli_api is not None:
+            yeni_ayarlar[CEVIRI_GEMINI_API_DPAPI_ALANI] = sifreli_api
+            yeni_ayarlar.pop(CEVIRI_GEMINI_API_DUZ_ALANI, None)
+        elif api_temizle:
+            yeni_ayarlar.pop(CEVIRI_GEMINI_API_DPAPI_ALANI, None)
+            yeni_ayarlar.pop(CEVIRI_GEMINI_API_DUZ_ALANI, None)
+
+    return _ayarlari_guncelle(guncelle)

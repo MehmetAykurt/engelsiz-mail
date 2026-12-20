@@ -16,6 +16,7 @@ from ..folder_counts import klasor_secimi_sayisi_mesaji
 from ..folders import klasor_gorunen_adi
 from ..logger import hata_kaydet
 from ..ui_helpers import pencere_kullanilabilir_mi
+from .virtual_list import sanal_liste_mi
 
 LISTE_MODU_KLASOR = "klasor"
 LISTE_MODU_EPOSTA = "eposta"
@@ -86,7 +87,6 @@ def klasor_gorunumunu_goster(self, secili_kategori=None, odak_ver=True):
     if hedef not in kategoriler and self.tum_kategoriler():
         hedef = self.tum_kategoriler()[0]
     self.secili_kategori = hedef
-    self.liste.DeleteAllItems()
     secili_indeks = 0
     ham_cache = getattr(self, "_klasor_sayisi_cache", {}) or {}
     try:
@@ -94,8 +94,8 @@ def klasor_gorunumunu_goster(self, secili_kategori=None, odak_ver=True):
     except Exception as e:
         hata_kaydet("Bekleyen silmeler klasör sayılarına uygulanamadı.", e)
         cache = ham_cache
+    satirlar = []
     for i, kategori in enumerate(kategoriler):
-        self.liste.InsertItem(i, klasor_gorunen_adi(kategori))
         bilgi = cache.get(kategori)
         ek = ""
         try:
@@ -104,13 +104,20 @@ def klasor_gorunumunu_goster(self, secili_kategori=None, odak_ver=True):
                 ek = mesaj.strip(" ,.-")
         except Exception:
             ek = ""
-        if ek:
-            try:
-                self.liste.SetItem(i, 1, ek)
-            except Exception:
-                pass
+        satirlar.append((klasor_gorunen_adi(kategori), ek, "", ""))
         if kategori == hedef:
             secili_indeks = i
+    if sanal_liste_mi(self.liste):
+        self.liste.satirlari_ayarla(satirlar)
+    else:
+        self.liste.DeleteAllItems()
+        for i, (ad, ek, _t, _o) in enumerate(satirlar):
+            self.liste.InsertItem(i, ad)
+            if ek:
+                try:
+                    self.liste.SetItem(i, 1, ek)
+                except Exception:
+                    pass
     if kategoriler:
         self.liste_secim_ver(secili_indeks, odak_ver=odak_ver)
     elif odak_ver:
@@ -173,7 +180,10 @@ def klasor_sayilarini_gorunumde_guncelle(self, kategoriler):
             mevcut = None
         if mevcut != ek:
             try:
-                self.liste.SetItem(indeks, 1, ek)
+                if sanal_liste_mi(self.liste):
+                    self.liste.satir_guncelle(indeks, 1, ek)
+                else:
+                    self.liste.SetItem(indeks, 1, ek)
             except Exception:
                 pass
 

@@ -14,6 +14,7 @@ import email
 import email.utils
 from email import policy as email_policy
 import html
+import time
 import os
 
 import gui
@@ -593,6 +594,36 @@ def mesaj_oku(self, event):
     arka_planda_calistir(self.sunucudan_icerik_indir, mail_id, kaynak_klasor)
 
 
+def _sunucuda_okundu_isaretle(ayarlar, klasor, uidler, hata_baglami, deneme_sayisi=2):
+    r"""IMAP sunucusunda \Seen bayrağını geçici hatalara karşı yeniden deneyerek uygular."""
+    temiz_uidler = list(dict.fromkeys(str(u).strip() for u in (uidler or []) if str(u).strip()))
+    if not temiz_uidler:
+        return True
+    uid_dizgesi = ",".join(temiz_uidler)
+    son_hata = None
+    for deneme in range(max(1, int(deneme_sayisi or 1))):
+        try:
+            with ImapBaglantisi(ayarlar) as imap:
+                tip, _secim = imap.select(klasor, readonly=False)
+                if tip == "OK":
+                    store_tip, _store_veri = imap.uid("STORE", uid_dizgesi, "+FLAGS.SILENT", "(\\Seen)")
+                    if store_tip == "OK":
+                        return True
+                    son_hata = RuntimeError(f"IMAP STORE yanıtı: {store_tip}")
+                else:
+                    son_hata = RuntimeError(f"IMAP SELECT yanıtı: {tip}")
+        except Exception as e:
+            son_hata = e
+        if deneme + 1 < deneme_sayisi:
+            try:
+                time.sleep(0.5)
+            except Exception:
+                pass
+    if son_hata is not None:
+        hata_kaydet(hata_baglami, son_hata)
+    return False
+
+
 def sunucudan_konusma_icerigi_indir(self, thread_id, uidler, kaynak_klasor):
     """Bir Gmail konuşmasını en yeni ileti başta olacak biçimde tek okuma verisine dönüştürür."""
     ayarlar = ayarlari_yukle()
@@ -684,17 +715,28 @@ def sunucudan_konusma_icerigi_indir(self, thread_id, uidler, kaynak_klasor):
             "ekleri_indirici": getattr(self, "ekleri_indirmeyi_baslat", None),
             "taslak_mi": False,
         }
-        for uid in veri["ids"]:
-            mesaji_yerelde_okundu_yap(eposta, kaynak_klasor, uid)
+        okundu_uidler = list(
+            dict.fromkeys(
+                [str(u) for u in (veri.get("ids") or []) if str(u)]
+                + [str(u) for u in (uidler or []) if str(u)]
+            )
+        )
+        okunan_adet = 0
+        for uid in okundu_uidler:
+            if mesaji_yerelde_okundu_yap(eposta, kaynak_klasor, uid):
+                okunan_adet += 1
         guvenli_call_after(self, self.mesaji_listede_okundu_yap, veri["id"])
-        try:
-            with ImapBaglantisi(ayarlar) as imap:
-                tip, _secim = imap.select(kaynak_klasor, readonly=False)
-                if tip == "OK":
-                    imap.uid("STORE", ",".join(veri["ids"]), "+FLAGS.SILENT", "(\\Seen)")
-        except Exception as e:
-            hata_kaydet("Konuşma sunucuda okundu yapılamadı.", e)
+        if okunan_adet > 0 and callable(getattr(self, "okunmamis_sayacini_yerelde_dusur", None)):
+            kategori = (
+                self.kategori_adini_klasorden_bul(kaynak_klasor)
+                if callable(getattr(self, "kategori_adini_klasorden_bul", None))
+                else getattr(self, "secili_kategori", "")
+            )
+            guvenli_call_after(self, self.okunmamis_sayacini_yerelde_dusur, kategori, okunan_adet)
         guvenli_call_after(self, self.okuma_penceresini_ac, veri)
+        _sunucuda_okundu_isaretle(
+            ayarlar, kaynak_klasor, okundu_uidler, "Konuşma sunucuda okundu yapılamadı."
+        )
     except MailHatasi as e:
         hata_kaydet(str(e))
         guvenli_call_after(self, ui.message, str(e))
@@ -858,17 +900,19 @@ def sunucudan_icerik_indir(self, mail_id, kaynak_klasor, acma_callback=None):
                     "ekler_eksik": False,
                     "taslak_mi": False,
                 }
-                mesaji_yerelde_okundu_yap(ayarlar.get("eposta", ""), klasor, mail_id)
-                if liste_guncellensin:
-                    guvenli_call_after(self, self.mesaji_listede_okundu_yap, mail_id)
+                okunan_mi = mesaji_yerelde_okundu_yap(ayarlar.get("eposta", ""), klasor, mail_id)
+                guvenli_call_after(self, self.mesaji_listede_okundu_yap, mail_id)
+                if okunan_mi and callable(getattr(self, "okunmamis_sayacini_yerelde_dusur", None)):
+                    kategori = (
+                        self.kategori_adini_klasorden_bul(klasor)
+                        if callable(getattr(self, "kategori_adini_klasorden_bul", None))
+                        else getattr(self, "secili_kategori", "")
+                    )
+                    guvenli_call_after(self, self.okunmamis_sayacini_yerelde_dusur, kategori, 1)
                 guvenli_call_after(self, okuma_callback, veri)
-                try:
-                    with ImapBaglantisi(ayarlar) as imap:
-                        tip, _secim = imap.select(klasor, readonly=False)
-                        if tip == "OK":
-                            imap.uid("STORE", str(mail_id), "+FLAGS.SILENT", "(\\Seen)")
-                except Exception as e:
-                    hata_kaydet("Önbellekten açılan e-posta sunucuda okundu yapılamadı.", e)
+                _sunucuda_okundu_isaretle(
+                    ayarlar, klasor, [mail_id], "Önbellekten açılan e-posta sunucuda okundu yapılamadı."
+                )
                 return
         with ImapBaglantisi(ayarlar) as imap:
             tip, _veri = imap.select(klasor, readonly=False)

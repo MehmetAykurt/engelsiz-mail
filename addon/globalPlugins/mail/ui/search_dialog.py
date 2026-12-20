@@ -27,6 +27,7 @@ from ..ui_helpers import (
     guvenli_modal_goster,
 )
 from .message_view import MesajOkumaPenceresi
+from .virtual_list import SanalListe, sanal_liste_mi
 
 
 ARAMA_SECENEKLERI = (
@@ -70,7 +71,7 @@ class EpostalardaAraPenceresi(wx.Dialog):
         self.durum = wx.StaticText(self, label=_("Arama ölçütlerini seçip aranacak metni yazın."))
         duzen.Add(self.durum, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM | wx.EXPAND, 5)
 
-        self.liste = wx.ListCtrl(self, style=wx.LC_REPORT | wx.LC_SINGLE_SEL)
+        self.liste = SanalListe(self)
         self.liste.SetName(_("Arama sonuçları"))
         self.liste.InsertColumn(0, _("Kimden"), width=235)
         self.liste.InsertColumn(1, _("Konu"), width=300)
@@ -142,7 +143,10 @@ class EpostalardaAraPenceresi(wx.Dialog):
         self._arama_no += 1
         arama_no = self._arama_no
         self.btn_ara.Disable()
-        self.liste.DeleteAllItems()
+        if sanal_liste_mi(self.liste):
+            self.liste.temizle()
+        else:
+            self.liste.DeleteAllItems()
         self.sonuclar = []
         mesaj_soyle_ve_sonra_calistir(
             _("Aranıyor."),
@@ -182,18 +186,24 @@ class EpostalardaAraPenceresi(wx.Dialog):
         tum_sonuclar = list(sonuclar or [])
         daha_fazla_sonuc_var = len(tum_sonuclar) > 500
         self.sonuclar = tum_sonuclar[:500]
-        self.liste.DeleteAllItems()
-        for indeks, sonuc in enumerate(self.sonuclar):
+        yeni_satirlar = []
+        for sonuc in self.sonuclar:
             kimden = gonderen_gosterimini_al(sonuc.get("sender", ""), "Bilinmiyor")
             konu = konu_gosterimini_duzenle(
                 guvenli_coz(sonuc.get("subject", "") or "Konusuz") or "Konusuz"
             )
             klasor = klasor_gorunen_adi(str(sonuc.get("display_name") or sonuc.get("imap_name") or _("Bilinmiyor")))
             tarih = turkce_tarih_yap(sonuc.get("date_header", ""))
-            satir = self.liste.InsertItem(indeks, kimden)
-            self.liste.SetItem(satir, 1, konu)
-            self.liste.SetItem(satir, 2, klasor)
-            self.liste.SetItem(satir, 3, tarih)
+            yeni_satirlar.append((kimden, konu, klasor, tarih))
+        if sanal_liste_mi(self.liste):
+            self.liste.satirlari_ayarla(yeni_satirlar)
+        else:
+            self.liste.DeleteAllItems()
+            for indeks, (kimden, konu, klasor, tarih) in enumerate(yeni_satirlar):
+                satir = self.liste.InsertItem(indeks, kimden)
+                self.liste.SetItem(satir, 1, konu)
+                self.liste.SetItem(satir, 2, klasor)
+                self.liste.SetItem(satir, 3, tarih)
         adet = len(self.sonuclar)
         self.durum.SetLabel(
             _("Sonuç bulunamadı.")

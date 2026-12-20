@@ -15,6 +15,7 @@ import re
 import wx
 
 from .folder_view import LISTE_MODU_EPOSTA
+from .virtual_list import sanal_liste_mi
 from ..logger import hata_kaydet
 from ..text_utils import liste_tarihi_bicimlendir
 
@@ -28,8 +29,12 @@ def liste_bilgi_satiri_goster(self, mesaj):
             liste_zaten_odakta = wx.Window.FindFocus() is self.liste
         except Exception:
             liste_zaten_odakta = False
-        self.liste.DeleteAllItems()
-        self.liste.InsertItem(0, str(mesaj or _("Bilgi yok.")))
+        bilgi_metni = str(mesaj or _("Bilgi yok."))
+        if sanal_liste_mi(self.liste):
+            self.liste.satirlari_ayarla([(bilgi_metni, "", "", "")])
+        else:
+            self.liste.DeleteAllItems()
+            self.liste.InsertItem(0, bilgi_metni)
         try:
             if liste_zaten_odakta:
                 self.liste.Focus(0)
@@ -114,28 +119,66 @@ def mesaj_liste_gosterimi(self, mesaj):
     return metin
 
 
+def okunmamis_sayacini_yerelde_dusur(self, kategori_adi, adet=1):
+    """E-posta veya konuşma okunduğunda klasörün bellek içi okunmamış sayacını anında düşürür."""
+    try:
+        adet = max(0, int(adet or 0))
+    except (TypeError, ValueError):
+        adet = 0
+    if adet <= 0:
+        return False
+    cache = getattr(self, "_klasor_sayisi_cache", None)
+    if not isinstance(cache, dict):
+        return False
+    degisen_kategoriler = []
+    hedefler = []
+    if kategori_adi:
+        hedefler.append(str(kategori_adi).strip())
+    if "Tüm Postalar" in cache and "Tüm Postalar" not in hedefler:
+        hedefler.append("Tüm Postalar")
+    for hedef in hedefler:
+        bilgi = cache.get(hedef)
+        if not isinstance(bilgi, dict):
+            continue
+        mevcut_unseen = bilgi.get("unseen")
+        if not isinstance(mevcut_unseen, int) or mevcut_unseen <= 0:
+            continue
+        yeni_bilgi = dict(bilgi)
+        yeni_bilgi["unseen"] = max(0, mevcut_unseen - adet)
+        cache[hedef] = yeni_bilgi
+        degisen_kategoriler.append(hedef)
+    if degisen_kategoriler and callable(getattr(self, "klasor_sayilarini_gorunumde_guncelle", None)):
+        try:
+            self.klasor_sayilarini_gorunumde_guncelle(degisen_kategoriler)
+        except Exception as e:
+            hata_kaydet("Okundu sonrası klasör görünümü sayacı güncellenemedi.", e)
+    return bool(degisen_kategoriler)
+
+
 def mesaji_listede_okundu_yap(self, mail_id):
-    """Okundu işaretlenen e-postanın listedeki gösterimini günceller."""
+    """Okundu işaretlenen e-postanın listedeki gösterimini ve bellek durumunu günceller."""
     hedef = str(mail_id)
+    okunmamis_deseni = r"(?:^|(?<=\s))\d+\s+" + re.escape(_("okunmamış")) + r",\s*"
     for indeks, mesaj in enumerate(self.mailler):
         uidler = {str(uid) for uid in (mesaj.get("ids") or [])}
         if str(mesaj.get("id")) != hedef and hedef not in uidler:
             continue
-        mesaj["kimden"] = self.okunmadi_etiketini_kaldir(mesaj.get("kimden", ""))
-        if "liste_gosterim" in mesaj:
-            mesaj["liste_gosterim"] = self.okunmadi_etiketini_kaldir(mesaj.get("liste_gosterim", ""))
-        if mesaj.get("konusma_mi"):
-            mesaj["okunmamis_sayisi"] = 0
-            for alan in ("kimden", "liste_gosterim"):
-                okunmamis_deseni = r"^\d+\s+" + re.escape(_("okunmamış")) + r",\s*"
-                mesaj[alan] = re.sub(
-                    okunmamis_deseni, "", str(mesaj.get(alan, "")), count=1
-                )
+        mesaj["is_seen"] = True
+        mesaj["okunmamis_sayisi"] = 0
+        for alan in ("kimden", "liste_gosterim"):
+            if alan not in mesaj and alan != "kimden":
+                continue
+            metin = self.okunmadi_etiketini_kaldir(mesaj.get(alan, ""))
+            metin = re.sub(okunmamis_deseni, "", str(metin or ""), count=1)
+            mesaj[alan] = metin
         gosterim = self.mesaj_liste_gosterimi(mesaj)
         if str(mesaj.get("id")) in self.isaretliler:
             gosterim = _("[İşaretli] ") + gosterim
         try:
-            self.liste.SetItem(indeks, 0, gosterim)
+            if sanal_liste_mi(self.liste):
+                self.liste.satir_guncelle(indeks, 0, gosterim)
+            else:
+                self.liste.SetItem(indeks, 0, gosterim)
         except Exception:
             pass
         break

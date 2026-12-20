@@ -21,6 +21,7 @@ try:
 except Exception:
     versionInfo = None
 
+from .virtual_list import SanalListe, sanal_liste_mi
 from .folder_view import (
     LISTE_MODU_EPOSTA,
     LISTE_MODU_KLASOR,
@@ -38,6 +39,7 @@ from .message_list import (
     eposta_modunu_hazirla as message_eposta_modunu_hazirla,
     liste_bilgi_satiri_goster as message_liste_bilgi_satiri_goster,
     mesaji_listede_okundu_yap as message_mesaji_listede_okundu_yap,
+    okunmamis_sayacini_yerelde_dusur as message_okunmamis_sayacini_yerelde_dusur,
     mesaj_liste_gosterimi as message_mesaj_liste_gosterimi,
     mesaj_liste_tarihi as message_mesaj_liste_tarihi,
 )
@@ -126,6 +128,7 @@ from ..imap_client import (
 )
 from ..logger import hata_kaydet
 from ..mail_store import (
+    mesaj_govdesini_al,
     klasor_uidlerini_pasif_yap,
     onizlemesi_eksik_uidleri_al,
 )
@@ -173,6 +176,10 @@ from .feedback_dialog import OneriGorusPenceresi
 from .other_addons import diger_eklentilere_goz_at
 from .search_dialog import EpostalardaAraPenceresi
 from .signature_dialog import IMZA_SIL_ID, ImzaPenceresi
+from .translation_dialogs import (
+    CeviriAyarlariDiyalogu,
+    arka_planda_ceviri_baslat,
+)
 from .settings_dialogs import (
     AyarlarPenceresi,
     BaglantiDenetimSonucPenceresi,
@@ -246,6 +253,7 @@ class GelenKutusuPenceresi(wx.Frame):
     mesaj_liste_gosterimi = message_mesaj_liste_gosterimi
     mesaj_liste_tarihi = message_mesaj_liste_tarihi
     mesaji_listede_okundu_yap = message_mesaji_listede_okundu_yap
+    okunmamis_sayacini_yerelde_dusur = message_okunmamis_sayacini_yerelde_dusur
     eposta_modunu_hazirla = message_eposta_modunu_hazirla
 
     tum_kategoriler = folder_discovery.tum_kategoriler
@@ -292,6 +300,7 @@ class GelenKutusuPenceresi(wx.Frame):
         self._yenileme_hedef_mail_id = None
         self._yenileme_hedef_indeks = None
         self._yenileme_sessiz = False
+        self._bekleyen_sessiz_yenileme = None
         self._kapatildi = False
         self._baglanti_denetleniyor = False
         self._hesap_bilgisi_eksik_uyarisi_gosterildi = False
@@ -348,6 +357,9 @@ class GelenKutusuPenceresi(wx.Frame):
         self.id_adres_otomatik_kaydet = self._yeni_wx_id()
         self.id_escape_kapat = self._yeni_wx_id()
         self.id_bildirimler = self._yeni_wx_id()
+        self.id_ceviri_ayarlari = self._yeni_wx_id()
+        self.id_eposta_cevir = self._yeni_wx_id()
+        self.id_eposta_tumunu_cevir = self._yeni_wx_id()
         self.id_ayarlari_aktar = self._yeni_wx_id()
         self.id_veritabani_sifirla = self._yeni_wx_id()
         self.id_cop_kutusunu_bosalt = self._yeni_wx_id()
@@ -410,6 +422,9 @@ class GelenKutusuPenceresi(wx.Frame):
         self.Bind(wx.EVT_MENU, self.adres_otomatik_kaydet_ayari_degistir, id=self.id_adres_otomatik_kaydet)
         self.Bind(wx.EVT_MENU, self.escape_kapat_ayari_degistir, id=self.id_escape_kapat)
         self.Bind(wx.EVT_MENU, self.bildirim_ayarlari_ac, id=self.id_bildirimler)
+        self.Bind(wx.EVT_MENU, self.ceviri_ayarlarini_ac, id=self.id_ceviri_ayarlari)
+        self.Bind(wx.EVT_MENU, self.secili_epostayi_cevir, id=self.id_eposta_cevir)
+        self.Bind(wx.EVT_MENU, self.secili_epostayi_cevir, id=self.id_eposta_tumunu_cevir)
         self.Bind(wx.EVT_MENU, self.ayarlari_aktarma_penceresi_ac, id=self.id_ayarlari_aktar)
         self.Bind(wx.EVT_MENU, self.yerel_veritabanini_sifirla_menu, id=self.id_veritabani_sifirla)
         self.Bind(wx.EVT_MENU, self.cop_kutusunu_bosalt, id=self.id_cop_kutusunu_bosalt)
@@ -441,6 +456,8 @@ class GelenKutusuPenceresi(wx.Frame):
                     (wx.ACCEL_ALT, ord("K"), self.id_kisiler),
                     (wx.ACCEL_ALT, ord("I"), self.id_imza),
                     (wx.ACCEL_ALT, ord("T"), self.id_sablonlar),
+            (wx.ACCEL_ALT, ord("C"), self.id_eposta_cevir),
+            (wx.ACCEL_ALT | wx.ACCEL_SHIFT, ord("C"), self.id_eposta_tumunu_cevir),
                     (wx.ACCEL_CTRL, ord("R"), self.id_yanitla),
                     (wx.ACCEL_CTRL | wx.ACCEL_SHIFT, ord("F"), self.id_ilet),
                     (wx.ACCEL_ALT, ord("S"), self.id_sil),
@@ -455,7 +472,7 @@ class GelenKutusuPenceresi(wx.Frame):
         # Hesap varsa açılışta Gelen Kutusu doğrudan e-posta görünümüne yüklenir.
         self.ana_panel = wx.Panel(self)
         self.ana_duzen = wx.BoxSizer(wx.VERTICAL)
-        self.liste = wx.ListCtrl(self.ana_panel, style=wx.LC_REPORT | wx.LC_SINGLE_SEL)
+        self.liste = SanalListe(self.ana_panel)
         self.liste.SetName(_("E-posta klasörleri"))
         self.liste.InsertColumn(0, _("Klasörler"), width=360)
         self.liste.InsertColumn(1, " ", width=430)
@@ -616,6 +633,7 @@ class GelenKutusuPenceresi(wx.Frame):
         ayarlar_menu.Append(self.id_eposta_sayisi, _("&E-posta sayısı..."))
         ayarlar_menu.Append(self.id_taslak_otokayit, _("Taslak otomatik kayıt &aralığı..."))
         ayarlar_menu.Append(self.id_bildirimler, _("&Bildirimler..."))
+        ayarlar_menu.Append(self.id_ceviri_ayarlari, _("Çe&viri..."))
         onizleme_item = ayarlar_menu.AppendCheckItem(self.id_onizleme, _("Ön i&zleme"))
         try:
             onizleme_item.Check(onizleme_ayari_yukle())
@@ -1156,7 +1174,10 @@ class GelenKutusuPenceresi(wx.Frame):
         self.mailler = []
         self.isaretliler.clear()
         try:
-            self.liste.DeleteAllItems()
+            if sanal_liste_mi(self.liste):
+                self.liste.temizle()
+            else:
+                self.liste.DeleteAllItems()
         except Exception as e:
             hata_kaydet("Hesap bilgisi eksik durumunda liste temizlenemedi.", e)
         wx.CallAfter(self.liste.SetFocus)
@@ -1750,6 +1771,21 @@ class GelenKutusuPenceresi(wx.Frame):
             # İşlem tamamlanana kadar kullanıcı klasör listesine veya başka bir
             # klasöre geçtiyse eski yenileme isteği görünümü geri çevirmesin.
             return
+        if (
+            sessiz
+            and getattr(self, "isaretliler", None)
+            and getattr(self, "liste_modu", LISTE_MODU_KLASOR) == LISTE_MODU_EPOSTA
+        ):
+            # Kullanıcı aktif olarak e-posta işaretlerken arka plan yenilemesi
+            # odağı ve işaretleri bozmasın; işaretleme bitince uygulanmak üzere beklet.
+            self._bekleyen_sessiz_yenileme = (
+                liste_mesaji,
+                kategori_adi,
+                korunan_mail_id,
+                korunan_indeks,
+            )
+            return
+
         if self.yukleniyor:
             if not sessiz:
                 ui.message(_("Devam eden işlem tamamlanınca e-posta listesi otomatik yenilenecek."))
@@ -1758,8 +1794,11 @@ class GelenKutusuPenceresi(wx.Frame):
 
         hedef_kategori = kategori_adi or self.secili_kategori
 
+        # Sessiz arka plan yenilemesinde eski odak t=0 anında dondurulmaz;
+        # arayuzu_yenile tamamlandığı andaki güncel odağı (ör. 10 -> 11) korur.
         if (
-            korunan_mail_id is None
+            not sessiz
+            and korunan_mail_id is None
             and korunan_indeks is None
             and hedef_kategori == self.secili_kategori
             and getattr(self, "liste_modu", LISTE_MODU_KLASOR) == LISTE_MODU_EPOSTA
@@ -1803,30 +1842,68 @@ class GelenKutusuPenceresi(wx.Frame):
         yukleme_islem_no = self._yukleme_islem_no
         arka_planda_calistir(self.verileri_yukle, hedef_kategori, kaynak_klasor, yukleme_islem_no)
 
+    def bekleyen_sessiz_yenilemeyi_uygula(self):
+        """Aktif işaretleme sırasında ertelenen sessiz yenilemeyi güvenle tetikler."""
+        bekleyen = getattr(self, "_bekleyen_sessiz_yenileme", None)
+        if not bekleyen or getattr(self, "isaretliler", None):
+            return False
+        if not pencere_kullanilabilir_mi(self):
+            self._bekleyen_sessiz_yenileme = None
+            return False
+        self._bekleyen_sessiz_yenileme = None
+        liste_mesaji, kategori_adi, korunan_mail_id, korunan_indeks = bekleyen
+        if getattr(self, "liste_modu", LISTE_MODU_KLASOR) != LISTE_MODU_EPOSTA:
+            return False
+        self.yenilemeyi_gecikmeli_tetikle(
+            liste_mesaji,
+            kategori_adi,
+            korunan_mail_id,
+            korunan_indeks,
+            True,
+            250,
+        )
+        return True
+
+    def _mesaj_birinci_sutun_metni(self, mesaj):
+        """E-postanın birinci sütun metnini aktif işaretleme durumunu koruyarak oluşturur."""
+        gosterim = self.mesaj_liste_gosterimi(mesaj)
+        if str(mesaj.get("id", "")) in getattr(self, "isaretliler", set()):
+            if not gosterim.startswith(_("[İşaretli] ")):
+                gosterim = _("[İşaretli] ") + gosterim
+        return gosterim
+
     def yerel_eposta_listesini_goster(self, mailler, hedef_kategori):
         """Senkronizasyon sürerken yerel başlıkları odağı bozmadan listeler."""
         if not pencere_kullanilabilir_mi(self) or mailler is None:
             return
+        mevcut_odak_mail_id, mevcut_odak_indeks = self.liste_odak_bilgisi_al()
         mailler = self.bekleyen_silmeleri_listeden_suz(mailler, hedef_kategori)
-        hedef_mail_id = self._yenileme_hedef_mail_id
-        hedef_indeks = self._yenileme_hedef_indeks or 0
+        hedef_mail_id = self._yenileme_hedef_mail_id or mevcut_odak_mail_id
+        hedef_indeks = (
+            self._yenileme_hedef_indeks
+            if self._yenileme_hedef_indeks is not None
+            else (mevcut_odak_indeks if mevcut_odak_indeks != -1 else 0)
+        )
         self.mailler = mailler
         self.yuklu_kategori = hedef_kategori
         self.eposta_modunu_hazirla()
-        self.liste.DeleteAllItems()
         if not mailler:
             if hedef_kategori == "Taslaklar":
+                if sanal_liste_mi(self.liste):
+                    self.liste.temizle()
+                else:
+                    self.liste.DeleteAllItems()
                 return
             self.liste_bilgi_satiri_goster(_("Bu klasörde gösterilecek e-posta yok."))
             return
         onizleme_etkin = onizleme_ayari_yukle()
+        yeni_satirlar = []
         for i, mesaj in enumerate(mailler):
-            self.liste.InsertItem(i, self.mesaj_liste_gosterimi(mesaj))
+            birinci = self._mesaj_birinci_sutun_metni(mesaj)
             konu = konu_gosterimini_duzenle(mesaj.get("konu", ""))
+            tarih = self.mesaj_liste_tarihi(mesaj)
             onizleme = str(mesaj.get("onizleme", "") or "").strip() if onizleme_etkin else ""
-            self.liste.SetItem(i, 1, konu)
-            self.liste.SetItem(i, 2, self.mesaj_liste_tarihi(mesaj))
-            self.liste.SetItem(i, 3, onizleme)
+            yeni_satirlar.append((birinci, konu, tarih, onizleme))
             if hedef_mail_id and (
                 str(mesaj.get("id")) == str(hedef_mail_id)
                 or str(hedef_mail_id) in {
@@ -1834,7 +1911,19 @@ class GelenKutusuPenceresi(wx.Frame):
                 }
             ):
                 hedef_indeks = i
-        self.liste_secim_ver(min(hedef_indeks, len(mailler) - 1), odak_ver=True)
+        hedef_indeks = max(0, min(hedef_indeks, len(mailler) - 1))
+        if sanal_liste_mi(self.liste):
+            degisti = self.liste.satirlari_ayarla(yeni_satirlar)
+            if degisti or mevcut_odak_indeks != hedef_indeks:
+                self.liste_secim_ver(hedef_indeks, odak_ver=True)
+        else:
+            self.liste.DeleteAllItems()
+            for i, (birinci, konu, tarih, onizleme) in enumerate(yeni_satirlar):
+                self.liste.InsertItem(i, birinci)
+                self.liste.SetItem(i, 1, konu)
+                self.liste.SetItem(i, 2, tarih)
+                self.liste.SetItem(i, 3, onizleme)
+            self.liste_secim_ver(hedef_indeks, odak_ver=True)
 
     def bekleyen_silmeleri_listeden_suz(self, mailler, hedef_kategori=None):
         """Silmeden önce başlamış eski yüklemelerin iletileri geri getirmesini önler."""
@@ -2775,6 +2864,7 @@ class GelenKutusuPenceresi(wx.Frame):
             menu.AppendSeparator()
         menu.Append(self.id_yanitla, _("&Yanıtla\tCtrl+R"))
         menu.Append(self.id_ilet, _("İ&let\tCtrl+Shift+F"))
+        menu.Append(self.id_eposta_cevir, _("E-postayı Çe&vir\tAlt+C"))
         if self.secili_kategori not in ("Gönderilen E-postalar", "Taslaklar"):
             menu.Append(self.id_gondereni_kisilere_ekle, _("Göndereni &kişilere ekle"))
         menu.AppendSeparator()
@@ -2802,6 +2892,50 @@ class GelenKutusuPenceresi(wx.Frame):
         self.liste.PopupMenu(menu)
         menu.Destroy()
 
+    def ceviri_ayarlarini_ac(self, event=None):
+        diyalog = CeviriAyarlariDiyalogu(self)
+        guvenli_modal_goster(diyalog, odak_denetcimi=self.liste, ebeveyn=self)
+
+    def secili_epostayi_cevir(self, event=None):
+        if getattr(self, "liste_modu", LISTE_MODU_EPOSTA) != LISTE_MODU_EPOSTA:
+            ui.message(_("Çevirmek için önce bir klasöre girin ve e-posta seçin."))
+            return
+        secili_indeks = self.liste.GetFocusedItem()
+        if secili_indeks == -1:
+            secili_indeks = self.liste.GetFirstSelected()
+        if secili_indeks == -1 or secili_indeks >= len(self.mailler):
+            ui.message(_("Çevrilecek bir e-posta seçin."))
+            return
+        mesaj = self.mailler[secili_indeks]
+        mail_id = mesaj.get("id")
+        kaynak_klasor = self.aktif_klasor()
+        ayarlar = ayarlari_yukle()
+        onbellek = mesaj_govdesini_al(ayarlar.get("eposta", ""), kaynak_klasor, mail_id)
+        if onbellek and str(onbellek.get("plain_text", "") or "").strip():
+            konu = str(onbellek.get("subject", "") or mesaj.get("konu", "") or "").strip()
+            icerik = str(onbellek.get("plain_text", "") or "").strip()
+            metin = f"{konu}\n\n{icerik}" if konu else icerik
+            arka_planda_ceviri_baslat(self, metin, odak_denetimi=self.liste)
+            return
+
+        def _indirilen_epostayi_cevir(veri):
+            if not isinstance(veri, dict):
+                ui.message(_("E-posta içeriği çeviri için yüklenemedi."))
+                return
+            konu = str(veri.get("konu", "") or "").strip()
+            icerik = str(veri.get("icerik", "") or "").strip()
+            metin = f"{konu}\n\n{icerik}" if konu else icerik
+            arka_planda_ceviri_baslat(self, metin, odak_denetimi=self.liste)
+
+        ui.message(_("E-posta içeriği yükleniyor, lütfen bekleyiniz."))
+        arka_planda_calistir(
+            message_actions.sunucudan_icerik_indir,
+            self,
+            mail_id,
+            kaynak_klasor,
+            _indirilen_epostayi_cevir,
+        )
+
     def arsive_gonder_menu(self, event=None):
         return archive_actions.arsive_gonder_menu(self, event)
 
@@ -2812,14 +2946,18 @@ class GelenKutusuPenceresi(wx.Frame):
         if not self.mailler:
             ui.message(_("İşaretlenecek e-posta yok."))
             return
+        yeni_birinci_sutun = []
         for i, mesaj in enumerate(self.mailler):
-            if mesaj["id"] not in self.isaretliler:
-                self.isaretliler.add(mesaj["id"])
-                if i < self.liste.GetItemCount():
-                    try:
-                        self.liste.SetItem(i, 0, _("[İşaretli] ") + self.mesaj_liste_gosterimi(mesaj))
-                    except Exception:
-                        pass
+            self.isaretliler.add(mesaj["id"])
+            etiketli = _("[İşaretli] ") + self.mesaj_liste_gosterimi(mesaj)
+            yeni_birinci_sutun.append(etiketli)
+            if not sanal_liste_mi(self.liste) and i < self.liste.GetItemCount():
+                try:
+                    self.liste.SetItem(i, 0, etiketli)
+                except Exception:
+                    pass
+        if sanal_liste_mi(self.liste):
+            self.liste.sutunu_toplu_guncelle(0, yeni_birinci_sutun)
         ui.message(_('{0} e-posta işaretlendi.').format(len(self.isaretliler)))
 
     def isaretleri_kaldir(self, event=None):
@@ -2830,13 +2968,19 @@ class GelenKutusuPenceresi(wx.Frame):
             ui.message(_("Kaldırılacak işaret yok."))
             return
         self.isaretliler.clear()
+        yeni_birinci_sutun = []
         for i, mesaj in enumerate(self.mailler):
-            if i < self.liste.GetItemCount():
+            temiz = self.mesaj_liste_gosterimi(mesaj)
+            yeni_birinci_sutun.append(temiz)
+            if not sanal_liste_mi(self.liste) and i < self.liste.GetItemCount():
                 try:
-                    self.liste.SetItem(i, 0, self.mesaj_liste_gosterimi(mesaj))
+                    self.liste.SetItem(i, 0, temiz)
                 except Exception:
                     pass
+        if sanal_liste_mi(self.liste):
+            self.liste.sutunu_toplu_guncelle(0, yeni_birinci_sutun)
         ui.message(_("İşaretler kaldırıldı."))
+        self.bekleyen_sessiz_yenilemeyi_uygula()
 
     def tusa_basildi(self, event):
         return keyboard_handlers.tusa_basildi(self, event)
@@ -2954,12 +3098,20 @@ class GelenKutusuPenceresi(wx.Frame):
         self.yukleniyor = False
         if isinstance(klasor_bilgisi, dict) and self.secili_kategori:
             self._klasor_sayisi_cache_guncelle(self.secili_kategori, klasor_bilgisi)
+        onceki_yuklu_kategori = getattr(self, "yuklu_kategori", None)
+        sessiz_yenileme = bool(getattr(self, "_yenileme_sessiz", False))
         self.mailler = yeni_mailler
-        self.isaretliler.clear()
 
         tum_kategoriler = self.tum_kategoriler()
         if self.secili_kategori not in tum_kategoriler:
             self.secili_kategori = self.kategori_isimleri[0]
+
+        ayni_kategori = onceki_yuklu_kategori == self.secili_kategori
+        if sessiz_yenileme and ayni_kategori and self.isaretliler:
+            gecerli_idler = {str(m.get("id", "")) for m in self.mailler}
+            self.isaretliler.intersection_update(gecerli_idler)
+        else:
+            self.isaretliler.clear()
 
         self.yuklu_kategori = self.secili_kategori
         try:
@@ -2991,46 +3143,46 @@ class GelenKutusuPenceresi(wx.Frame):
                 onizleme = str(mesaj.get("onizleme", "") or "").strip() if onizleme_etkin else ""
                 yeni_satirlar.append(
                     (
-                        self.mesaj_liste_gosterimi(mesaj),
+                        self._mesaj_birinci_sutun_metni(mesaj),
                         konu_goster,
                         self.mesaj_liste_tarihi(mesaj),
                         onizleme,
                     )
                 )
 
-        mevcut_satirlar = []
-        try:
-            mevcut_satirlar = [
-                (
-                    self.liste.GetItemText(i, 0),
-                    self.liste.GetItemText(i, 1),
-                    self.liste.GetItemText(i, 2),
-                    self.liste.GetItemText(i, 3),
-                )
-                for i in range(self.liste.GetItemCount())
-            ]
-        except Exception:
-            mevcut_satirlar = []
-        liste_degisti = mevcut_satirlar != yeni_satirlar
-
-        if liste_degisti:
-            self.liste.DeleteAllItems()
+        if sanal_liste_mi(self.liste):
             if not self.mailler:
-                self.liste_bilgi_satiri_goster(_("Bu klasörde gösterilecek e-posta yok."))
+                liste_degisti = self.liste.satirlari_ayarla(yeni_satirlar)
+                if liste_degisti:
+                    self.liste_bilgi_satiri_goster(_("Bu klasörde gösterilecek e-posta yok."))
             else:
-                for i, (birinci_sutun, ikinci_sutun, ucuncu_sutun, dorduncu_sutun) in enumerate(yeni_satirlar):
-                    self.liste.InsertItem(i, birinci_sutun)
-                    self.liste.SetItem(i, 1, ikinci_sutun)
-                    self.liste.SetItem(i, 2, ucuncu_sutun)
-                    self.liste.SetItem(i, 3, dorduncu_sutun)
-                    mesaj_uidleri = {
-                        str(uid) for uid in (self.mailler[i].get("ids") or [])
-                    }
-                    if hedef_mail_id and (
-                        str(self.mailler[i].get("id")) == str(hedef_mail_id)
-                        or str(hedef_mail_id) in mesaj_uidleri
-                    ):
-                        hedef_indeks = i
+                liste_degisti = self.liste.satirlari_ayarla(yeni_satirlar)
+        else:
+            mevcut_satirlar = []
+            try:
+                mevcut_satirlar = [
+                    (
+                        self.liste.GetItemText(i, 0),
+                        self.liste.GetItemText(i, 1),
+                        self.liste.GetItemText(i, 2),
+                        self.liste.GetItemText(i, 3),
+                    )
+                    for i in range(self.liste.GetItemCount())
+                ]
+            except Exception:
+                mevcut_satirlar = []
+            liste_degisti = mevcut_satirlar != yeni_satirlar
+
+            if liste_degisti:
+                self.liste.DeleteAllItems()
+                if not self.mailler:
+                    self.liste_bilgi_satiri_goster(_("Bu klasörde gösterilecek e-posta yok."))
+                else:
+                    for i, (birinci_sutun, ikinci_sutun, ucuncu_sutun, dorduncu_sutun) in enumerate(yeni_satirlar):
+                        self.liste.InsertItem(i, birinci_sutun)
+                        self.liste.SetItem(i, 1, ikinci_sutun)
+                        self.liste.SetItem(i, 2, ucuncu_sutun)
+                        self.liste.SetItem(i, 3, dorduncu_sutun)
 
         if self.mailler:
             if hedef_mail_id:
@@ -3055,9 +3207,27 @@ class GelenKutusuPenceresi(wx.Frame):
             elif not hedef_mail_id and hedef_indeks_yedek is not None:
                 hedef_indeks = hedef_indeks_yedek
 
-            # Satırlar aynıysa listeyi ve odağı hiç oynatma; NVDA aynı iletiyi
-            # ikinci kez okumaz. Gerçek değişiklikte seçimi koruyarak yenile.
-            if liste_degisti or hedef_acikca_istendi:
+            hedef_indeks = max(0, min(hedef_indeks, len(self.mailler) - 1))
+
+            # Sanal listede satırlar yıkılmadığı için odak indeksi değişmediyse
+            # odağı hiç oynatma; NVDA aynı iletiyi tekrar okumaz ve odak sıçramaz.
+            if sanal_liste_mi(self.liste):
+                odak_kaydi_gerekli = (
+                    hedef_acikca_istendi
+                    or mevcut_odak_indeks != hedef_indeks
+                    or mevcut_odak_indeks < 0
+                    or mevcut_odak_indeks >= len(self.mailler)
+                )
+                if odak_kaydi_gerekli:
+                    try:
+                        liste_zaten_odakta = wx.Window.FindFocus() is self.liste
+                    except Exception:
+                        liste_zaten_odakta = False
+                    self.liste_secim_ver(
+                        hedef_indeks,
+                        odak_ver=not (sessiz_yenileme and liste_zaten_odakta),
+                    )
+            elif liste_degisti or hedef_acikca_istendi:
                 self.liste_secim_ver(hedef_indeks, odak_ver=True)
 
         if self.ilk_yukleme:

@@ -30,6 +30,8 @@ AZAMI_ZIP_BOYUTU = 2 * 1024 * 1024
 AZAMI_AYAR_BOYUTU = 1024 * 1024
 SIFRE_DPAPI_ALANI = "sifre_dpapi"
 SIFRE_DUZ_METIN_ALANI = "sifre"
+CEVIRI_GEMINI_API_DPAPI_ALANI = "ceviri_gemini_api_anahtari_dpapi"
+CEVIRI_GEMINI_API_DUZ_ALANI = "ceviri_gemini_api_anahtari"
 AYAR_SEMA_SURUMU_ALANI = "sema_surumu"
 GUNCEL_AYAR_SEMA_SURUMU = 1
 
@@ -56,6 +58,24 @@ def _hassas_ayar_kopyasi(ham_ayarlar):
     else:
         sifre = eski_sifre
     ayarlar[SIFRE_DUZ_METIN_ALANI] = sifre
+    sifreli_api = str(ayarlar.pop(CEVIRI_GEMINI_API_DPAPI_ALANI, "") or "").strip()
+    duz_api = str(ayarlar.pop(CEVIRI_GEMINI_API_DUZ_ALANI, "") or "").strip()
+    if sifreli_api:
+        try:
+            ayarlar[CEVIRI_GEMINI_API_DUZ_ALANI] = uygulama_sifresini_coz(sifreli_api)
+        except Exception as e:
+            raise MailHatasi(_("Kayıtlı Gemini API anahtarı yedekleme için çözülemedi.")) from e
+    elif duz_api:
+        ayarlar[CEVIRI_GEMINI_API_DUZ_ALANI] = duz_api
+    api_anahtari = str(ayarlar.pop(CEVIRI_GEMINI_API_DUZ_ALANI, "") or "").strip()
+    ayarlar.pop(CEVIRI_GEMINI_API_DPAPI_ALANI, None)
+    if api_anahtari:
+        if len(api_anahtari) > 512 or any(ch in api_anahtari for ch in "\r\n\x00"):
+            raise MailHatasi(_("Yedekteki Gemini API anahtarı geçerli değil."))
+        try:
+            ayarlar[CEVIRI_GEMINI_API_DPAPI_ALANI] = uygulama_sifresini_sifrele(api_anahtari)
+        except Exception as e:
+            raise MailHatasi(_("Gemini API anahtarı bu bilgisayar için şifrelenemedi.")) from e
     for alan in GECICI_DURUM_ALANLARI:
         ayarlar.pop(alan, None)
     ayarlar[AYAR_SEMA_SURUMU_ALANI] = GUNCEL_AYAR_SEMA_SURUMU

@@ -14,6 +14,8 @@ Eliminates the complex, cluttered, and hard-to-navigate Gmail web interface to p
 - HTML Browse Mode and Plain Text View
 - Draft Management and Background Auto-Save
 - Local Email Templates Support
+- Built-in Email Translation (Google Translate & AI Translation with Gemini API)
+- AI Proofreading ("Proofread My Email" for Spelling & Punctuation while Composing)
 - Live Email Monitoring and Instant Notifications
 - Offline Cache and Fast Search
 - Conversation Grouping, Folders, Archive, and Label Management

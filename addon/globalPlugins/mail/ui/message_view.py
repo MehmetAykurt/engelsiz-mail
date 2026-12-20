@@ -68,6 +68,21 @@ class MesajOkumaPenceresi(wx.Dialog):
         self.Bind(wx.EVT_WINDOW_DESTROY, self._pencere_yok_ediliyor)
         self.Bind(wx.EVT_ACTIVATE, self._pencere_aktiflesme)
         self.Bind(wx.EVT_CHAR_HOOK, self.tus_yakalandi)
+        try:
+            self._id_secili_cevir = wx.NewId()
+            self._id_tumunu_cevir = wx.NewId()
+            self.Bind(wx.EVT_MENU, self.secili_metni_cevir, id=self._id_secili_cevir)
+            self.Bind(wx.EVT_MENU, self.epostanin_tamamini_cevir, id=self._id_tumunu_cevir)
+            self.SetAcceleratorTable(
+                wx.AcceleratorTable(
+                    [
+                        (wx.ACCEL_ALT, ord("C"), self._id_secili_cevir),
+                        (wx.ACCEL_ALT | wx.ACCEL_SHIFT, ord("C"), self._id_tumunu_cevir),
+                    ]
+                )
+            )
+        except Exception:
+            pass
 
         # Gelen HTML güvenilmezdir: WebView'a verilmeden önce izin listesiyle temizlenir.
         # "Olduğu gibi göster" seçeneği açıksa resimler ve biçim korunur; betikler yine atılır.
@@ -119,7 +134,10 @@ class MesajOkumaPenceresi(wx.Dialog):
         )
         if self.konusma_ileti_konumlari:
             self.icerik_baslangic_indeksi = self.konusma_ileti_konumlari[0]
+        self._ham_icerik_metni = mesaj_icerigi
+        self._ham_konu_metni = str(konu_gosterimini_duzenle(mesaj_verisi.get("konu", "")) or "").strip()
         self.txt_icerik.SetName(_("E-posta içeriği"))
+        self.txt_icerik.Bind(wx.EVT_CONTEXT_MENU, self.metin_baglam_menusu_goster)
         duzen.Add(self.txt_icerik, 1, wx.ALL | wx.EXPAND, 10)
         gorunum_denetime_uygula(self.txt_icerik)
 
@@ -449,6 +467,66 @@ a {{
             self.konusmada_gezin(ileri=(tus in (ord("N"), ord("n"))))
             return
         event.Skip()
+
+    def _aktif_icerik_denetimi(self):
+        if self.web_gorunum is not None and self.web_gorunum.IsShown():
+            return self.web_gorunum
+        return self.txt_icerik
+
+    def _secili_metni_al(self):
+        if self.web_gorunum is not None and self.web_gorunum.IsShown():
+            try:
+                if hasattr(self.web_gorunum, "GetSelectedText"):
+                    secili = str(self.web_gorunum.GetSelectedText() or "").strip()
+                    if secili:
+                        return secili
+            except Exception:
+                pass
+            try:
+                if hasattr(self.web_gorunum, "RunScript"):
+                    ok, sonuc = self.web_gorunum.RunScript("window.getSelection().toString();")
+                    if ok and str(sonuc or "").strip():
+                        return str(sonuc).strip()
+            except Exception:
+                pass
+        try:
+            return str(self.txt_icerik.GetStringSelection() or "").strip()
+        except Exception:
+            return ""
+
+    def secili_metni_cevir(self, event=None):
+        from .translation_dialogs import arka_planda_ceviri_baslat
+        secili = self._secili_metni_al()
+        if not secili:
+            ui.message(_("Çevrilecek seçili metin bulunamadı."))
+            return
+        arka_planda_ceviri_baslat(self, secili, odak_denetimi=self._aktif_icerik_denetimi())
+
+    def epostanin_tamamini_cevir(self, event=None):
+        from .translation_dialogs import arka_planda_ceviri_baslat
+        govde = str(getattr(self, "_ham_icerik_metni", "") or "").strip()
+        konu = str(getattr(self, "_ham_konu_metni", "") or "").strip()
+        if not govde:
+            govde = str(self.txt_icerik.GetValue() or "").strip()
+        metin = f"{konu}\n\n{govde}" if (konu and govde) else (govde or konu)
+        arka_planda_ceviri_baslat(self, metin, odak_denetimi=self._aktif_icerik_denetimi())
+
+    def metin_baglam_menusu_goster(self, event=None):
+        try:
+            menu = wx.Menu()
+            secili_ogesi = menu.Append(wx.ID_ANY, _("Seçili Metni Çevir\tAlt+C"))
+            self.Bind(wx.EVT_MENU, self.secili_metni_cevir, secili_ogesi)
+            tumu_ogesi = menu.Append(wx.ID_ANY, _("E-postanın Tamamını Çevir\tAlt+Shift+C"))
+            self.Bind(wx.EVT_MENU, self.epostanin_tamamini_cevir, tumu_ogesi)
+            menu.AppendSeparator()
+            kopyala_ogesi = menu.Append(wx.ID_COPY, _("Kopyala\tCtrl+C"))
+            self.Bind(wx.EVT_MENU, lambda e: self.txt_icerik.Copy(), kopyala_ogesi)
+            tumunu_sec_ogesi = menu.Append(wx.ID_SELECTALL, _("Tümünü Seç\tCtrl+A"))
+            self.Bind(wx.EVT_MENU, lambda e: self.txt_icerik.SelectAll(), tumunu_sec_ogesi)
+            self.PopupMenu(menu)
+            menu.Destroy()
+        except Exception as e:
+            hata_kaydet("Okuma penceresi bağlam menüsü açılamadı.", e)
 
     def _uzerindeki_baglanti_indeksi(self):
         if not self.baglanti_konumlari:
