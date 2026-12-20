@@ -1,6 +1,6 @@
 {
-  "surum": "2026.12.20",
-  "link": "https://github.com/MehmetAykurt/engelsiz-mail/releases/download/v2026.12.20/engelsiz-mail-2026.12.20.nvda-addon",
-  "sha256": "fff6ea57fa1d490221125313aab3094cf26cc499a3e151b1f99c371686570f1d",
-  "aciklama": "Google Translate ve Gemini API ile AI Çeviri desteği, e-posta yazarken Mailimi Düzenle (yazım ve noktalama düzeltme), Yardım menüsüne manuel güncelleme denetimi, okundu bilgisi tutarlılığı, kararlılık ve hız optimizasyonları eklendi."
+  "surum": "2026.12.21",
+  "link": "https://github.com/MehmetAykurt/engelsiz-mail/releases/download/v2026.12.21/engelsiz-mail-2026.12.21.nvda-addon",
+  "sha256": "c95fe3a651bb00f2aedf037fbcc1146ef5e6acc54725fb391de4437fd133d831",
+  "aciklama": "Google Translate ve Gemini API ile AI Çeviri desteği, e-posta yazarken Mailimi Düzenle (yazım ve noktalama düzeltme), Yardım menüsüne Eklenti kısayolları belgesi (3 dilde) ve manuel güncelleme denetimi, okundu bilgisi tutarlılığı, kararlılık ve hız optimizasyonları eklendi."
 }
