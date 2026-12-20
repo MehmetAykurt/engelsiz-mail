@@ -180,6 +180,7 @@ from .translation_dialogs import (
     CeviriAyarlariDiyalogu,
     arka_planda_ceviri_baslat,
 )
+from .update_dialog import arka_planda_guncelleme_denetle
 from .settings_dialogs import (
     AyarlarPenceresi,
     BaglantiDenetimSonucPenceresi,
@@ -377,6 +378,7 @@ class GelenKutusuPenceresi(wx.Frame):
         self.id_eposta_gorunumu_html = self._yeni_wx_id()
         self.id_yardim_kilavuzu = self._yeni_wx_id()
         self.id_ne_yeni = self._yeni_wx_id()
+        self.id_guncelleme_denetle = self._yeni_wx_id()
         self.id_hakkinda = self._yeni_wx_id()
         self.id_oneri_gorus = self._yeni_wx_id()
         self.id_diger_eklentiler = self._yeni_wx_id()
@@ -433,6 +435,7 @@ class GelenKutusuPenceresi(wx.Frame):
         self.Bind(wx.EVT_MENU, self.gonderilenleri_cope_tasi, id=self.id_gonderilenleri_cope_tasi)
         self.Bind(wx.EVT_MENU, self.yardim_kilavuzunu_ac, id=self.id_yardim_kilavuzu)
         self.Bind(wx.EVT_MENU, self.ne_yeni_ac, id=self.id_ne_yeni)
+        self.Bind(wx.EVT_MENU, self.guncellemeleri_denetle, id=self.id_guncelleme_denetle)
         self.Bind(wx.EVT_MENU, self.hakkinda_ac, id=self.id_hakkinda)
         self.Bind(wx.EVT_MENU, self.oneri_gorus_ac, id=self.id_oneri_gorus)
         self.Bind(wx.EVT_MENU, self.diger_eklentilere_goz_at, id=self.id_diger_eklentiler)
@@ -684,6 +687,7 @@ class GelenKutusuPenceresi(wx.Frame):
         yardim_menu = wx.Menu()
         yardim_menu.Append(self.id_yardim_kilavuzu, _("&Yardım kılavuzu\tF1"))
         yardim_menu.Append(self.id_ne_yeni, _("Ye&nilikler"))
+        yardim_menu.Append(self.id_guncelleme_denetle, _("Güncellemeleri &denetle..."))
         yardim_menu.Append(self.id_diger_eklentiler, _("Geliştiricinin diğer &eklentilerine göz at..."))
         yardim_menu.AppendSeparator()
         yardim_menu.Append(self.id_hakkinda, _("&Hakkında"))
@@ -1563,6 +1567,9 @@ class GelenKutusuPenceresi(wx.Frame):
 
     def ne_yeni_ac(self, event=None):
         ne_yeni_belgesini_ac()
+
+    def guncellemeleri_denetle(self, event=None):
+        arka_planda_guncelleme_denetle(self, odak_denetimi=self.liste)
 
     def hakkinda_ac(self, event=None):
         hakkinda_penceresini_ac(self)

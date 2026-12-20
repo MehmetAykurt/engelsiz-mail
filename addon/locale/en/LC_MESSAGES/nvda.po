@@ -5416,3 +5416,83 @@ msgstr "An unexpected error occurred during proofreading."
 msgid "Yazım ve noktalama düzenlemesi başlatılıyor, lütfen bekleyiniz."
 msgstr "Starting spelling and punctuation proofreading, please wait."
 
+msgid "Güncellemeleri &denetle..."
+msgstr "&Check for updates..."
+
+msgid "Güncelleme sunucusundan yanıt alınamadı (HTTP {0})."
+msgstr "No response from the update server (HTTP {0})."
+
+msgid "Güncelleme sunucusuna bağlanılamadı. İnternet bağlantınızı denetleyin."
+msgstr "Could not connect to the update server. Check your internet connection."
+
+msgid "Güncelleme denetimi zaman aşımına uğradı. Lütfen yeniden deneyin."
+msgstr "Update check timed out. Please try again."
+
+msgid "Güncelleme bilgisi alınırken bir hata oluştu."
+msgstr "An error occurred while fetching update information."
+
+msgid "Güncelleme bilgisi geçersiz biçimde döndü."
+msgstr "Update information was returned in an invalid format."
+
+msgid "Güncelleme dosyasında geçerli bir sürüm bilgisi bulunamadı."
+msgstr "No valid version information was found in the update file."
+
+msgid "Güncelleme indirme bağlantısı geçerli veya güvenli değil."
+msgstr "The update download link is not valid or secure."
+
+msgid "Engelsiz Mail için yeni bir sürüm mevcut."
+msgstr "A new version of Engelsiz Mail is available."
+
+msgid "Mevcut sürüm: {0}"
+msgstr "Current version: {0}"
+
+msgid "Yeni sürüm: {0}"
+msgstr "New version: {0}"
+
+msgid "Yenilikler:"
+msgstr "What's new:"
+
+msgid "Yeni Sürüm Mevcut"
+msgstr "New Version Available"
+
+msgid "Sürüm bilgileri ve yenilikler:"
+msgstr "Version information and what's new:"
+
+msgid "Sürüm bilgileri ve yenilikler"
+msgstr "Version information and what's new"
+
+msgid "Bağlantıyı &Kopyala"
+msgstr "&Copy Link"
+
+msgid "Geçerli bir indirme bağlantısı bulunamadı."
+msgstr "No valid download link was found."
+
+msgid "İndirme bağlantısı tarayıcıda açılıyor."
+msgstr "Opening the download link in your browser."
+
+msgid "İndirme bağlantısı açılamadı. Bağlantıyı kopyalamayı deneyin."
+msgstr "Could not open the download link. Try copying the link."
+
+msgid "Kopyalanacak indirme bağlantısı bulunamadı."
+msgstr "No download link found to copy."
+
+msgid "İndirme bağlantısı panoya kopyalandı."
+msgstr "Download link copied to clipboard."
+
+msgid "İndirme bağlantısı panoya kopyalanamadı."
+msgstr "Could not copy the download link to clipboard."
+
+msgid "Engelsiz Mail güncel (Sürüm {0})."
+msgstr "Engelsiz Mail is up to date (Version {0})."
+
+msgid "Güncelleme Denetimi"
+msgstr "Update Check"
+
+msgid "Güncelleme Denetimi Hatası"
+msgstr "Update Check Error"
+
+msgid "Güncelleme denetimi sırasında beklenmeyen bir hata oluştu."
+msgstr "An unexpected error occurred during the update check."
+
+msgid "Güncelleme kontrolü yapılıyor, lütfen bekleyiniz."
+msgstr "Checking for updates, please wait."

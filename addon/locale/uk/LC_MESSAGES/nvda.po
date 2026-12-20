@@ -5460,3 +5460,83 @@ msgstr "Під час перевірки орфографії сталася н�
 msgid "Yazım ve noktalama düzenlemesi başlatılıyor, lütfen bekleyiniz."
 msgstr "Запуск перевірки орфографії та пунктуації, зачекайте."
 
+msgid "Güncellemeleri &denetle..."
+msgstr "&Перевірити оновлення..."
+
+msgid "Güncelleme sunucusundan yanıt alınamadı (HTTP {0})."
+msgstr "Не вдалося отримати відповідь від сервера оновлень (HTTP {0})."
+
+msgid "Güncelleme sunucusuna bağlanılamadı. İnternet bağlantınızı denetleyin."
+msgstr "Не вдалося підключитися до сервера оновлень. Перевірте підключення до інтернету."
+
+msgid "Güncelleme denetimi zaman aşımına uğradı. Lütfen yeniden deneyin."
+msgstr "Час очікування перевірки оновлень вичерпано. Спробуйте ще раз."
+
+msgid "Güncelleme bilgisi alınırken bir hata oluştu."
+msgstr "Під час отримання інформації про оновлення сталася помилка."
+
+msgid "Güncelleme bilgisi geçersiz biçimde döndü."
+msgstr "Інформацію про оновлення отримано в неприпустимому форматі."
+
+msgid "Güncelleme dosyasında geçerli bir sürüm bilgisi bulunamadı."
+msgstr "У файлі оновлення не знайдено коректної інформації про версію."
+
+msgid "Güncelleme indirme bağlantısı geçerli veya güvenli değil."
+msgstr "Посилання для завантаження оновлення недійсне або небезпечне."
+
+msgid "Engelsiz Mail için yeni bir sürüm mevcut."
+msgstr "Доступна нова версія Engelsiz Mail."
+
+msgid "Mevcut sürüm: {0}"
+msgstr "Поточна версія: {0}"
+
+msgid "Yeni sürüm: {0}"
+msgstr "Нова версія: {0}"
+
+msgid "Yenilikler:"
+msgstr "Що нового:"
+
+msgid "Yeni Sürüm Mevcut"
+msgstr "Доступна нова версія"
+
+msgid "Sürüm bilgileri ve yenilikler:"
+msgstr "Інформація про версію та новинки:"
+
+msgid "Sürüm bilgileri ve yenilikler"
+msgstr "Інформація про версію та новинки"
+
+msgid "Bağlantıyı &Kopyala"
+msgstr "&Копіювати посилання"
+
+msgid "Geçerli bir indirme bağlantısı bulunamadı."
+msgstr "Не знайдено дійсного посилання для завантаження."
+
+msgid "İndirme bağlantısı tarayıcıda açılıyor."
+msgstr "Відкриття посилання для завантаження у браузері."
+
+msgid "İndirme bağlantısı açılamadı. Bağlantıyı kopyalamayı deneyin."
+msgstr "Не вдалося відкрити посилання для завантаження. Спробуйте скопіювати посилання."
+
+msgid "Kopyalanacak indirme bağlantısı bulunamadı."
+msgstr "Не знайдено посилання для копіювання."
+
+msgid "İndirme bağlantısı panoya kopyalandı."
+msgstr "Посилання для завантаження скопійовано в буфер обміну."
+
+msgid "İndirme bağlantısı panoya kopyalanamadı."
+msgstr "Не вдалося скопіювати посилання для завантаження в буфер обміну."
+
+msgid "Engelsiz Mail güncel (Sürüm {0})."
+msgstr "Engelsiz Mail оновлено до останньої версії (Версія {0})."
+
+msgid "Güncelleme Denetimi"
+msgstr "Перевірка оновлень"
+
+msgid "Güncelleme Denetimi Hatası"
+msgstr "Помилка перевірки оновлень"
+
+msgid "Güncelleme denetimi sırasında beklenmeyen bir hata oluştu."
+msgstr "Під час перевірки оновлень сталася неочікувана помилка."
+
+msgid "Güncelleme kontrolü yapılıyor, lütfen bekleyiniz."
+msgstr "Виконується перевірка оновлень, будь ласка, зачекайте."
