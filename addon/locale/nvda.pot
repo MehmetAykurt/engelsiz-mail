@@ -1775,7 +1775,7 @@ msgstr ""
 #: globalPlugins/mail/ui/archive_dialogs.py:186 globalPlugins/mail/ui/contacts_window.py:102
 #: globalPlugins/mail/ui/message_view.py:274 globalPlugins/mail/ui/other_addons.py:378
 #: globalPlugins/mail/ui/search_dialog.py:86 globalPlugins/mail/ui/settings_dialogs.py:296
-#: globalPlugins/mail/ui/templates_window.py:138 globalPlugins/mail/ui/update_dialog.py:84
+#: globalPlugins/mail/ui/templates_window.py:138 globalPlugins/mail/ui/update_dialog.py:179
 msgid "&Kapat"
 msgstr ""
 
@@ -1814,10 +1814,12 @@ msgid "Bu uyarıyı bir daha gösterme"
 msgstr ""
 
 #: globalPlugins/mail/ui/archive_dialogs.py:273 globalPlugins/mail/ui/delete_actions.py:244
+#: globalPlugins/mail/ui/update_dialog.py:110
 msgid "&Evet"
 msgstr ""
 
 #: globalPlugins/mail/ui/archive_dialogs.py:274 globalPlugins/mail/ui/delete_actions.py:245
+#: globalPlugins/mail/ui/update_dialog.py:111
 msgid "&Hayır"
 msgstr ""
 
@@ -4437,10 +4439,6 @@ msgstr ""
 msgid "Güvenli bir indirme adresi alınamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/other_addons.py:189
-msgid "İndirilenler klasörü bulunamadı."
-msgstr ""
-
 #: globalPlugins/mail/ui/other_addons.py:206
 msgid "Eklenti bilgileri internetten alınamadı."
 msgstr ""
@@ -4457,10 +4455,6 @@ msgstr ""
 msgid "Eklenti bilgi dosyasının biçimi geçersiz."
 msgstr ""
 
-#: globalPlugins/mail/ui/other_addons.py:225
-msgid "İndirilecek dosyanın adı alınamadı."
-msgstr ""
-
 #: globalPlugins/mail/ui/other_addons.py:227
 msgid "Bağlantı bir NVDA eklenti dosyasına ait değil."
 msgstr ""
@@ -4469,24 +4463,12 @@ msgstr ""
 msgid "Eklentinin doğrulama bilgisi geçersiz."
 msgstr ""
 
-#: globalPlugins/mail/ui/other_addons.py:264 globalPlugins/mail/ui/other_addons.py:283
-msgid "Eklenti dosyası beklenenden büyük."
-msgstr ""
-
-#: globalPlugins/mail/ui/other_addons.py:288
-msgid "İndirilen eklenti dosyası boş."
-msgstr ""
-
-#: globalPlugins/mail/ui/other_addons.py:291
-msgid "İndirilen dosyanın güvenlik doğrulaması başarısız oldu."
-msgstr ""
-
 #: globalPlugins/mail/ui/other_addons.py:299 globalPlugins/mail/ui/other_addons.py:333
 #: globalPlugins/mail/ui/other_addons.py:339
 msgid "Eklenti indirilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/other_addons.py:321
+#: globalPlugins/mail/ui/other_addons.py:321 globalPlugins/mail/ui/update_dialog.py:82
 msgid "İndirilenler klasörü açılamadı."
 msgstr ""
 
@@ -4498,7 +4480,7 @@ msgstr ""
 msgid "Açıklama"
 msgstr ""
 
-#: globalPlugins/mail/ui/other_addons.py:377 globalPlugins/mail/ui/update_dialog.py:82
+#: globalPlugins/mail/ui/other_addons.py:377 globalPlugins/mail/ui/update_dialog.py:177
 msgid "&İndir"
 msgstr ""
 
@@ -5292,111 +5274,175 @@ msgstr ""
 msgid "Yazım ve noktalama düzenlemesi başlatılıyor, lütfen bekleyiniz."
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:38
+#: globalPlugins/mail/ui/update_dialog.py:40
 msgid "Engelsiz Mail için yeni bir sürüm mevcut."
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:40
+#: globalPlugins/mail/ui/update_dialog.py:42
 #, python-brace-format
 msgid "Mevcut sürüm: {0}"
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:41
+#: globalPlugins/mail/ui/update_dialog.py:43
 #, python-brace-format
 msgid "Yeni sürüm: {0}"
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:47
+#: globalPlugins/mail/ui/update_dialog.py:49
 msgid "Yenilikler:"
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:60
-msgid "Yeni Sürüm Mevcut"
+#: globalPlugins/mail/ui/update_dialog.py:63
+msgid "Eklenti kurulumu başlatılamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:69
-msgid "Sürüm bilgileri ve yenilikler:"
+#: globalPlugins/mail/ui/update_dialog.py:92
+msgid "İndirme Tamamlandı"
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:78
-msgid "Sürüm bilgileri ve yenilikler"
-msgstr ""
-
-#: globalPlugins/mail/ui/update_dialog.py:83
-msgid "Bağlantıyı &Kopyala"
-msgstr ""
-
-#: globalPlugins/mail/ui/update_dialog.py:108
-msgid "Geçerli bir indirme bağlantısı bulunamadı."
+#: globalPlugins/mail/ui/update_dialog.py:101 globalPlugins/mail/ui/update_dialog.py:102
+msgid "Eklentinin yeni sürümü İndirilenler klasörüne indirildi. Şimdi kurmak ister misiniz?"
 msgstr ""
 
 #: globalPlugins/mail/ui/update_dialog.py:112
-msgid "İndirme bağlantısı tarayıcıda açılıyor."
+msgid "Klasörü &Aç"
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:115
-msgid "İndirme bağlantısı açılamadı. Bağlantıyı kopyalamayı deneyin."
+#: globalPlugins/mail/ui/update_dialog.py:153
+msgid "Yeni Sürüm Mevcut"
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:119
+#: globalPlugins/mail/ui/update_dialog.py:164
+msgid "Sürüm bilgileri ve yenilikler:"
+msgstr ""
+
+#: globalPlugins/mail/ui/update_dialog.py:173
+msgid "Sürüm bilgileri ve yenilikler"
+msgstr ""
+
+#: globalPlugins/mail/ui/update_dialog.py:178
+msgid "Bağlantıyı &Kopyala"
+msgstr ""
+
+#: globalPlugins/mail/ui/update_dialog.py:205
+msgid "Geçerli bir indirme bağlantısı bulunamadı."
+msgstr ""
+
+#: globalPlugins/mail/ui/update_dialog.py:243
+msgid "İndirme Hatası"
+msgstr ""
+
+#: globalPlugins/mail/ui/update_dialog.py:266
+msgid "Eklenti indiriliyor."
+msgstr ""
+
+#: globalPlugins/mail/ui/update_dialog.py:273
 msgid "Kopyalanacak indirme bağlantısı bulunamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:128
+#: globalPlugins/mail/ui/update_dialog.py:282
 msgid "İndirme bağlantısı panoya kopyalandı."
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:132
+#: globalPlugins/mail/ui/update_dialog.py:286
 msgid "İndirme bağlantısı panoya kopyalanamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:144
+#: globalPlugins/mail/ui/update_dialog.py:298
 #, python-brace-format
 msgid "Engelsiz Mail güncel (Sürüm {0})."
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:150
+#: globalPlugins/mail/ui/update_dialog.py:304
 msgid "Güncelleme Denetimi"
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:159
+#: globalPlugins/mail/ui/update_dialog.py:313
 msgid "Güncelleme Denetimi Hatası"
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:175
+#: globalPlugins/mail/ui/update_dialog.py:329
 msgid "Güncelleme denetimi sırasında beklenmeyen bir hata oluştu."
 msgstr ""
 
-#: globalPlugins/mail/ui/update_dialog.py:179
+#: globalPlugins/mail/ui/update_dialog.py:333
 msgid "Güncelleme kontrolü yapılıyor, lütfen bekleyiniz."
 msgstr ""
 
-#: globalPlugins/mail/update_checker.py:91
+#: globalPlugins/mail/ui/other_addons.py:189 globalPlugins/mail/update_checker.py:101
+#: globalPlugins/mail/update_checker.py:218
+msgid "İndirilenler klasörü bulunamadı."
+msgstr ""
+
+#: globalPlugins/mail/ui/other_addons.py:225 globalPlugins/mail/update_checker.py:111
+msgid "İndirilecek dosyanın adı alınamadı."
+msgstr ""
+
+#: globalPlugins/mail/update_checker.py:117
+msgid "Bağlantı geçerli bir NVDA eklenti dosyasına ait değil."
+msgstr ""
+
+#: globalPlugins/mail/update_checker.py:126
+msgid "Güncelleme doğrulama bilgisi geçersiz."
+msgstr ""
+
+#: globalPlugins/mail/update_checker.py:152
 #, python-brace-format
 msgid "Güncelleme sunucusundan yanıt alınamadı (HTTP {0})."
 msgstr ""
 
-#: globalPlugins/mail/update_checker.py:96
+#: globalPlugins/mail/update_checker.py:157
 msgid "Güncelleme sunucusuna bağlanılamadı. İnternet bağlantınızı denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/update_checker.py:101
+#: globalPlugins/mail/update_checker.py:162
 msgid "Güncelleme denetimi zaman aşımına uğradı. Lütfen yeniden deneyin."
 msgstr ""
 
-#: globalPlugins/mail/update_checker.py:106
+#: globalPlugins/mail/update_checker.py:167
 msgid "Güncelleme bilgisi alınırken bir hata oluştu."
 msgstr ""
 
-#: globalPlugins/mail/update_checker.py:114 globalPlugins/mail/update_checker.py:117
+#: globalPlugins/mail/update_checker.py:175 globalPlugins/mail/update_checker.py:178
 msgid "Güncelleme bilgisi geçersiz biçimde döndü."
 msgstr ""
 
-#: globalPlugins/mail/update_checker.py:121
+#: globalPlugins/mail/update_checker.py:182
 msgid "Güncelleme dosyasında geçerli bir sürüm bilgisi bulunamadı."
 msgstr ""
 
-#: globalPlugins/mail/update_checker.py:129
+#: globalPlugins/mail/update_checker.py:190 globalPlugins/mail/update_checker.py:212
+#: globalPlugins/mail/update_checker.py:235
 msgid "Güncelleme indirme bağlantısı geçerli veya güvenli değil."
+msgstr ""
+
+#: globalPlugins/mail/ui/other_addons.py:264 globalPlugins/mail/ui/other_addons.py:283
+#: globalPlugins/mail/update_checker.py:246 globalPlugins/mail/update_checker.py:264
+msgid "Eklenti dosyası beklenenden büyük."
+msgstr ""
+
+#: globalPlugins/mail/ui/other_addons.py:288 globalPlugins/mail/update_checker.py:269
+msgid "İndirilen eklenti dosyası boş."
+msgstr ""
+
+#: globalPlugins/mail/ui/other_addons.py:291 globalPlugins/mail/update_checker.py:272
+msgid "İndirilen dosyanın güvenlik doğrulaması başarısız oldu."
+msgstr ""
+
+#: globalPlugins/mail/update_checker.py:282
+#, python-brace-format
+msgid "Eklenti paketi indirilemedi (HTTP {0})."
+msgstr ""
+
+#: globalPlugins/mail/update_checker.py:287
+msgid "Eklenti paketi indirilemedi. İnternet bağlantınızı denetleyin."
+msgstr ""
+
+#: globalPlugins/mail/update_checker.py:292
+msgid "Eklenti indirilirken zaman aşımı oluştu. Lütfen yeniden deneyin."
+msgstr ""
+
+#: globalPlugins/mail/ui/update_dialog.py:262 globalPlugins/mail/update_checker.py:296
+msgid "Eklenti paketi indirilemedi."
 msgstr ""
 
