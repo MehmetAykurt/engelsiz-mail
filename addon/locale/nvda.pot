@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Engelsiz Mail 2026.12.20\n"
+"Project-Id-Version: Engelsiz Mail 2026.12.21\n"
 "Report-Msgid-Bugs-To: m.aykurt38@gmail.com\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -18,8 +18,8 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #: globalPlugins/mail/__init__.py:45 globalPlugins/mail/ui/main_window.py:193
-#: globalPlugins/mail/ui/main_window.py:288 globalPlugins/mail/ui/main_window.py:1204
-#: globalPlugins/mail/ui/main_window.py:3085
+#: globalPlugins/mail/ui/main_window.py:300 globalPlugins/mail/ui/main_window.py:1219
+#: globalPlugins/mail/ui/main_window.py:3103
 msgid "Engelsiz Mail"
 msgstr ""
 
@@ -249,7 +249,7 @@ msgstr ""
 msgid "İmza en fazla {0} karakter olabilir."
 msgstr ""
 
-#: globalPlugins/mail/config.py:675 globalPlugins/mail/ui/main_window.py:985
+#: globalPlugins/mail/config.py:675 globalPlugins/mail/ui/main_window.py:1000
 msgid "Yazı tipi boyutu yalnızca rakamlardan oluşmalıdır."
 msgstr ""
 
@@ -735,7 +735,7 @@ msgstr ""
 msgid "Geçersiz e-posta kimliği algılandı. İşlem güvenlik nedeniyle durduruldu."
 msgstr ""
 
-#: globalPlugins/mail/imap_client.py:219 globalPlugins/mail/ui/main_window.py:2578
+#: globalPlugins/mail/imap_client.py:219 globalPlugins/mail/ui/main_window.py:2596
 msgid "İşlem yapılacak e-posta bulunamadı."
 msgstr ""
 
@@ -811,7 +811,7 @@ msgstr ""
 
 #: globalPlugins/mail/mailbox_loader.py:64 globalPlugins/mail/mailbox_loader.py:221
 #: globalPlugins/mail/mailbox_loader.py:222 globalPlugins/mail/message_parser.py:64
-#: globalPlugins/mail/message_parser.py:139 globalPlugins/mail/ui/main_window.py:225
+#: globalPlugins/mail/message_parser.py:139 globalPlugins/mail/ui/main_window.py:237
 #: globalPlugins/mail/ui/message_actions.py:234 globalPlugins/mail/ui/message_actions.py:430
 #: globalPlugins/mail/ui/message_actions.py:437 globalPlugins/mail/ui/message_actions.py:510
 #: globalPlugins/mail/ui/message_actions.py:516 globalPlugins/mail/ui/message_actions.py:654
@@ -1647,8 +1647,8 @@ msgstr ""
 msgid "Silme işlemi sırasında bir hata oluştu."
 msgstr ""
 
-#: globalPlugins/mail/ui/archive_actions.py:344 globalPlugins/mail/ui/main_window.py:2475
-#: globalPlugins/mail/ui/main_window.py:2582
+#: globalPlugins/mail/ui/archive_actions.py:344 globalPlugins/mail/ui/main_window.py:2493
+#: globalPlugins/mail/ui/main_window.py:2600
 msgid "Kaynak klasör açılamadı."
 msgstr ""
 
@@ -1660,15 +1660,15 @@ msgstr ""
 msgid "E-postalar hedef arşiv etiketine eklenemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/archive_actions.py:355 globalPlugins/mail/ui/main_window.py:2492
+#: globalPlugins/mail/ui/archive_actions.py:355 globalPlugins/mail/ui/main_window.py:2510
 msgid "E-postalar kaynak etiketinden kaldırılamadı."
 msgstr ""
 
 #: globalPlugins/mail/ui/archive_actions.py:379 globalPlugins/mail/ui/archive_actions.py:383
-#: globalPlugins/mail/ui/archive_actions.py:387 globalPlugins/mail/ui/main_window.py:2508
-#: globalPlugins/mail/ui/main_window.py:2512 globalPlugins/mail/ui/main_window.py:2516
-#: globalPlugins/mail/ui/main_window.py:2599 globalPlugins/mail/ui/main_window.py:2611
-#: globalPlugins/mail/ui/main_window.py:2629
+#: globalPlugins/mail/ui/archive_actions.py:387 globalPlugins/mail/ui/main_window.py:2526
+#: globalPlugins/mail/ui/main_window.py:2530 globalPlugins/mail/ui/main_window.py:2534
+#: globalPlugins/mail/ui/main_window.py:2617 globalPlugins/mail/ui/main_window.py:2629
+#: globalPlugins/mail/ui/main_window.py:2647
 msgid "Liste yenileniyor..."
 msgstr ""
 
@@ -1696,7 +1696,7 @@ msgstr ""
 msgid "Hedef arşiv klasörleri"
 msgstr ""
 
-#: globalPlugins/mail/ui/archive_dialogs.py:38 globalPlugins/mail/ui/main_window.py:2892
+#: globalPlugins/mail/ui/archive_dialogs.py:38 globalPlugins/mail/ui/main_window.py:2910
 msgid "&Taşı"
 msgstr ""
 
@@ -1766,8 +1766,8 @@ msgid "Yeniden &adlandır"
 msgstr ""
 
 #: globalPlugins/mail/ui/archive_dialogs.py:182 globalPlugins/mail/ui/contacts_window.py:101
-#: globalPlugins/mail/ui/main_window.py:597 globalPlugins/mail/ui/main_window.py:671
-#: globalPlugins/mail/ui/main_window.py:2898 globalPlugins/mail/ui/message_view.py:260
+#: globalPlugins/mail/ui/main_window.py:611 globalPlugins/mail/ui/main_window.py:685
+#: globalPlugins/mail/ui/main_window.py:2916 globalPlugins/mail/ui/message_view.py:260
 #: globalPlugins/mail/ui/signature_dialog.py:44 globalPlugins/mail/ui/templates_window.py:137
 msgid "&Sil"
 msgstr ""
@@ -2279,7 +2279,7 @@ msgid "E-posta başarıyla gönderildi."
 msgstr ""
 
 #: globalPlugins/mail/ui/contacts_window.py:30 globalPlugins/mail/ui/contacts_window.py:210
-#: globalPlugins/mail/ui/main_window.py:775
+#: globalPlugins/mail/ui/main_window.py:790
 msgid "Kişi Oluştur"
 msgstr ""
 
@@ -2345,15 +2345,15 @@ msgstr ""
 msgid "Rehberde {0} kişi listelendi."
 msgstr ""
 
-#: globalPlugins/mail/ui/contacts_window.py:228 globalPlugins/mail/ui/main_window.py:797
+#: globalPlugins/mail/ui/contacts_window.py:228 globalPlugins/mail/ui/main_window.py:812
 msgid "Kişi kaydedilemedi. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/contacts_window.py:232 globalPlugins/mail/ui/main_window.py:799
+#: globalPlugins/mail/ui/contacts_window.py:232 globalPlugins/mail/ui/main_window.py:814
 msgid "Kişi kaydedildi."
 msgstr ""
 
-#: globalPlugins/mail/ui/contacts_window.py:237 globalPlugins/mail/ui/main_window.py:804
+#: globalPlugins/mail/ui/contacts_window.py:237 globalPlugins/mail/ui/main_window.py:819
 msgid "Kişi kaydedilemedi."
 msgstr ""
 
@@ -2496,7 +2496,7 @@ msgid "Silme onayı"
 msgstr ""
 
 #: globalPlugins/mail/ui/delete_actions.py:277 globalPlugins/mail/ui/delete_actions.py:335
-#: globalPlugins/mail/ui/main_window.py:2389 globalPlugins/mail/ui/main_window.py:2519
+#: globalPlugins/mail/ui/main_window.py:2407 globalPlugins/mail/ui/main_window.py:2537
 msgid "Seçili"
 msgstr ""
 
@@ -2589,9 +2589,9 @@ msgstr ""
 msgid "Lütfen kalıcı olarak silmek için e-posta seçin."
 msgstr ""
 
-#: globalPlugins/mail/ui/delete_actions.py:508 globalPlugins/mail/ui/main_window.py:1904
-#: globalPlugins/mail/ui/main_window.py:3146 globalPlugins/mail/ui/main_window.py:3164
-#: globalPlugins/mail/ui/main_window.py:3186
+#: globalPlugins/mail/ui/delete_actions.py:508 globalPlugins/mail/ui/main_window.py:1922
+#: globalPlugins/mail/ui/main_window.py:3164 globalPlugins/mail/ui/main_window.py:3182
+#: globalPlugins/mail/ui/main_window.py:3204
 msgid "Bu klasörde gösterilecek e-posta yok."
 msgstr ""
 
@@ -2786,11 +2786,11 @@ msgstr ""
 msgid "Öneri ve görüşünüz gönderildi."
 msgstr ""
 
-#: globalPlugins/mail/ui/folder_view.py:44 globalPlugins/mail/ui/main_window.py:479
+#: globalPlugins/mail/ui/folder_view.py:44 globalPlugins/mail/ui/main_window.py:493
 msgid "E-posta klasörleri"
 msgstr ""
 
-#: globalPlugins/mail/ui/folder_view.py:49 globalPlugins/mail/ui/main_window.py:480
+#: globalPlugins/mail/ui/folder_view.py:49 globalPlugins/mail/ui/main_window.py:494
 msgid "Klasörler"
 msgstr ""
 
@@ -2810,7 +2810,7 @@ msgstr ""
 msgid "Resmi betimleyen kısa bir açıklama yazabilirsiniz. Boş bırakırsanız varsayılan isim kullanılır."
 msgstr ""
 
-#: globalPlugins/mail/ui/keyboard_handlers.py:90 globalPlugins/mail/ui/main_window.py:2954
+#: globalPlugins/mail/ui/keyboard_handlers.py:90 globalPlugins/mail/ui/main_window.py:2972
 msgid "İşaretlenecek e-posta yok."
 msgstr ""
 
@@ -2818,8 +2818,8 @@ msgstr ""
 msgid "İşaret kaldırıldı."
 msgstr ""
 
-#: globalPlugins/mail/ui/keyboard_handlers.py:108 globalPlugins/mail/ui/main_window.py:1878
-#: globalPlugins/mail/ui/main_window.py:1879 globalPlugins/mail/ui/main_window.py:2959
+#: globalPlugins/mail/ui/keyboard_handlers.py:108 globalPlugins/mail/ui/main_window.py:1896
+#: globalPlugins/mail/ui/main_window.py:1897 globalPlugins/mail/ui/main_window.py:2977
 #: globalPlugins/mail/ui/message_list.py:176
 msgid "[İşaretli] "
 msgstr ""
@@ -2864,7 +2864,11 @@ msgstr ""
 msgid "Yenilikler dosyası bulunamadı. Lütfen eklenti klasörünü denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:230
+#: globalPlugins/mail/ui/main_window.py:218
+msgid "Kısayollar dosyası bulunamadı. Lütfen eklenti klasörünü denetleyin."
+msgstr ""
+
+#: globalPlugins/mail/ui/main_window.py:242
 #, python-brace-format
 msgid ""
 "{0}\n"
@@ -2879,946 +2883,950 @@ msgid ""
 "eklentisidir."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:235 globalPlugins/mail/ui/main_window.py:240
+#: globalPlugins/mail/ui/main_window.py:247 globalPlugins/mail/ui/main_window.py:252
 #, python-brace-format
 msgid "{0} Hakkında"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:568
+#: globalPlugins/mail/ui/main_window.py:582
 msgid "&Yeni e-posta yaz\tCtrl+N"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:569
+#: globalPlugins/mail/ui/main_window.py:583
 msgid "&Aç...\tCtrl+O"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:570
+#: globalPlugins/mail/ui/main_window.py:584
 msgid "&Kaydet...\tCtrl+S"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:572
+#: globalPlugins/mail/ui/main_window.py:586
 msgid "&Çıkış\tAlt+F4"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:573
+#: globalPlugins/mail/ui/main_window.py:587
 msgid "&Dosya"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:576
+#: globalPlugins/mail/ui/main_window.py:590
 msgid "&Bağlan...\tAlt+B"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:577
+#: globalPlugins/mail/ui/main_window.py:591
 msgid "Bağlantıyı &denetle...\tF9"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:578
+#: globalPlugins/mail/ui/main_window.py:592
 msgid "Hesap bilgilerini &sil"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:579
+#: globalPlugins/mail/ui/main_window.py:593
 msgid "&Hesap"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:582
+#: globalPlugins/mail/ui/main_window.py:596
 msgid "&Ara...\tCtrl+F"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:584
+#: globalPlugins/mail/ui/main_window.py:598
 msgid "&Tümünü işaretle\tCtrl+A"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:585
+#: globalPlugins/mail/ui/main_window.py:599
 msgid "İşaretleri &kaldır\tCtrl+Shift+A"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:588
+#: globalPlugins/mail/ui/main_window.py:602
 msgid "A&rşive gönder\tAlt+R"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:589
+#: globalPlugins/mail/ui/main_window.py:603
 msgid "Arşiv klasörlerini &yönet...\tAlt+Shift+R"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:590
+#: globalPlugins/mail/ui/main_window.py:604
 msgid "A&rşiv"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:591
+#: globalPlugins/mail/ui/main_window.py:605
 msgid "Kişil&er...\tAlt+K"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:592
+#: globalPlugins/mail/ui/main_window.py:606
 msgid "İm&za...\tAlt+I"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:593
+#: globalPlugins/mail/ui/main_window.py:607
 msgid "Şa&blonlar...\tAlt+T"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:595 globalPlugins/mail/ui/main_window.py:2896
+#: globalPlugins/mail/ui/main_window.py:609 globalPlugins/mail/ui/main_window.py:2914
 msgid "&Sil\tAlt+S"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:596 globalPlugins/mail/ui/main_window.py:2897
+#: globalPlugins/mail/ui/main_window.py:610 globalPlugins/mail/ui/main_window.py:2915
 msgid "&Kalıcı olarak sil\tShift+Delete"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:599
+#: globalPlugins/mail/ui/main_window.py:613
 msgid "&Yenile\tF5"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:600
+#: globalPlugins/mail/ui/main_window.py:614
 msgid "&E-posta"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:603
+#: globalPlugins/mail/ui/main_window.py:617
 msgid "&Yazı tipi..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:604
+#: globalPlugins/mail/ui/main_window.py:618
 msgid "Yazı &boyutu..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:605
+#: globalPlugins/mail/ui/main_window.py:619
 msgid "Yazı &stili..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:607
+#: globalPlugins/mail/ui/main_window.py:621
 msgid "&Metin rengi..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:608
+#: globalPlugins/mail/ui/main_window.py:622
 msgid "&Arka plan rengi..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:609
+#: globalPlugins/mail/ui/main_window.py:623
 msgid "Sistem &renklerini kullan"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:618
+#: globalPlugins/mail/ui/main_window.py:632
 msgid "&Metin Görünümü"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:621
+#: globalPlugins/mail/ui/main_window.py:635
 msgid "&HTML Görünümü"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:630
+#: globalPlugins/mail/ui/main_window.py:644
 msgid "&E-posta görünümü"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:632
+#: globalPlugins/mail/ui/main_window.py:646
 msgid "&Varsayılan görünüme dön"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:633
+#: globalPlugins/mail/ui/main_window.py:647
 msgid "&Görünüm"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:636
+#: globalPlugins/mail/ui/main_window.py:650
 msgid "&E-posta sayısı..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:637
+#: globalPlugins/mail/ui/main_window.py:651
 msgid "Taslak otomatik kayıt &aralığı..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:638
+#: globalPlugins/mail/ui/main_window.py:652
 msgid "&Bildirimler..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:639
+#: globalPlugins/mail/ui/main_window.py:653
 msgid "Çe&viri..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:640
+#: globalPlugins/mail/ui/main_window.py:654
 msgid "Ön i&zleme"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:645
+#: globalPlugins/mail/ui/main_window.py:659
 msgid "&Konuşmaları grupla"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:652
+#: globalPlugins/mail/ui/main_window.py:666
 msgid "E-posta içeriğini &olduğu gibi göster (resimler ve biçim yüklenir)"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:659
+#: globalPlugins/mail/ui/main_window.py:673
 msgid "Silme işleminden önce onay i&ste"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:665
+#: globalPlugins/mail/ui/main_window.py:679
 msgid "&Kalıcı silme işleminden önce onay iste"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:672
+#: globalPlugins/mail/ui/main_window.py:686
 msgid "Gönderilen e-posta adreslerini oto&matik kaydet"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:677
+#: globalPlugins/mail/ui/main_window.py:691
 msgid "Escape tuşuyla eklentiyi kapa&t"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:682
+#: globalPlugins/mail/ui/main_window.py:696
 msgid "İçe/&dışa aktar..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:684
+#: globalPlugins/mail/ui/main_window.py:698
 msgid "&Yerel veritabanını sıfırla..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:685
+#: globalPlugins/mail/ui/main_window.py:699
 msgid "&Ayarlar"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:688
+#: globalPlugins/mail/ui/main_window.py:702
 msgid "&Yardım kılavuzu\tF1"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:689
+#: globalPlugins/mail/ui/main_window.py:703
 msgid "Ye&nilikler"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:690
-msgid "Güncellemeleri &denetle..."
-msgstr ""
-
-#: globalPlugins/mail/ui/main_window.py:691
-msgid "Geliştiricinin diğer &eklentilerine göz at..."
-msgstr ""
-
-#: globalPlugins/mail/ui/main_window.py:693
-msgid "&Hakkında"
-msgstr ""
-
-#: globalPlugins/mail/ui/main_window.py:694
-msgid "Öneri ve &görüş bildir..."
-msgstr ""
-
-#: globalPlugins/mail/ui/main_window.py:695
-msgid "&Yardım"
-msgstr ""
-
 #: globalPlugins/mail/ui/main_window.py:704
-msgid "Taslağın kaç saniyede bir Gmail Taslaklar klasörüne kaydedileceğini seçin."
+msgid "Eklenti &kısayolları"
 msgstr ""
 
 #: globalPlugins/mail/ui/main_window.py:705
-msgid "Saniye (1 ile 60 arasında)"
+msgid "Güncellemeleri &denetle..."
 msgstr ""
 
 #: globalPlugins/mail/ui/main_window.py:706
+msgid "Geliştiricinin diğer &eklentilerine göz at..."
+msgstr ""
+
+#: globalPlugins/mail/ui/main_window.py:708
+msgid "&Hakkında"
+msgstr ""
+
+#: globalPlugins/mail/ui/main_window.py:709
+msgid "Öneri ve &görüş bildir..."
+msgstr ""
+
+#: globalPlugins/mail/ui/main_window.py:710
+msgid "&Yardım"
+msgstr ""
+
+#: globalPlugins/mail/ui/main_window.py:719
+msgid "Taslağın kaç saniyede bir Gmail Taslaklar klasörüne kaydedileceğini seçin."
+msgstr ""
+
+#: globalPlugins/mail/ui/main_window.py:720
+msgid "Saniye (1 ile 60 arasında)"
+msgstr ""
+
+#: globalPlugins/mail/ui/main_window.py:721
 msgid "Taslak otomatik kayıt aralığı"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:714
+#: globalPlugins/mail/ui/main_window.py:729
 msgid "Taslak otomatik kayıt aralığı kaydedilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:716
+#: globalPlugins/mail/ui/main_window.py:731
 #, python-brace-format
 msgid "Taslaklar her {0} saniyede bir Gmail Taslaklar klasörüne kaydedilecek."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:719
+#: globalPlugins/mail/ui/main_window.py:734
 msgid "Taslak otomatik kayıt aralığı değiştirilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:770
+#: globalPlugins/mail/ui/main_window.py:785
 msgid "Bu e-postada geçerli bir gönderen adresi bulunamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:773 globalPlugins/mail/ui/main_window.py:793
+#: globalPlugins/mail/ui/main_window.py:788 globalPlugins/mail/ui/main_window.py:808
 msgid "Bu e-posta adresi zaten kişilerinizde kayıtlı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:846 globalPlugins/mail/ui/message_actions.py:396
+#: globalPlugins/mail/ui/main_window.py:861 globalPlugins/mail/ui/message_actions.py:396
 #: globalPlugins/mail/ui/message_actions.py:403
 msgid "E-posta yazma penceresi açılamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:854
+#: globalPlugins/mail/ui/main_window.py:869
 msgid "İmza"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:859
+#: globalPlugins/mail/ui/main_window.py:874
 msgid "İmza kaydedilemedi. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:861
+#: globalPlugins/mail/ui/main_window.py:876
 msgid "İmza kaydedildi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:864
+#: globalPlugins/mail/ui/main_window.py:879
 msgid "Kayıtlı imzayı silmek istediğinizden emin misiniz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:865
+#: globalPlugins/mail/ui/main_window.py:880
 msgid "İmzayı sil"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:872
+#: globalPlugins/mail/ui/main_window.py:887
 msgid "İmza silinemedi. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:874
+#: globalPlugins/mail/ui/main_window.py:889
 msgid "İmza silindi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:879
+#: globalPlugins/mail/ui/main_window.py:894
 msgid "İmza işlemi sırasında bir hata oluştu."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:886 globalPlugins/mail/ui/search_dialog.py:141
+#: globalPlugins/mail/ui/main_window.py:901 globalPlugins/mail/ui/search_dialog.py:141
 msgid "Arama yapmak için önce Gmail hesabınızı bağlayın."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:894
+#: globalPlugins/mail/ui/main_window.py:909
 msgid "Arama sonucunun bulunduğu klasör açılamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:898
+#: globalPlugins/mail/ui/main_window.py:913
 msgid "E-postanın bulunduğu klasör açılıyor..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:932
+#: globalPlugins/mail/ui/main_window.py:947
 msgid "Yazı tipini seçin:"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:933
+#: globalPlugins/mail/ui/main_window.py:948
 msgid "Yazı tipi"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:944 globalPlugins/mail/ui/main_window.py:956
+#: globalPlugins/mail/ui/main_window.py:959 globalPlugins/mail/ui/main_window.py:971
 msgid "Yazı tipi seçilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:948
+#: globalPlugins/mail/ui/main_window.py:963
 msgid "Yazı tipi ayarı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:951
+#: globalPlugins/mail/ui/main_window.py:966
 #, python-brace-format
 msgid "Yazı tipi {0} olarak ayarlandı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:970
+#: globalPlugins/mail/ui/main_window.py:985
 #, python-brace-format
 msgid "Yazı tipi boyutunu {0} ile {1} arasında yazın:"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:971
+#: globalPlugins/mail/ui/main_window.py:986
 msgid "Yazı boyutu"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:980
+#: globalPlugins/mail/ui/main_window.py:995
 msgid "Yazı tipi boyutu ayarı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:983
+#: globalPlugins/mail/ui/main_window.py:998
 #, python-brace-format
 msgid "Yazı tipi boyutu {0} olarak ayarlandı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:990
+#: globalPlugins/mail/ui/main_window.py:1005
 msgid "Yazı tipi boyutu ayarlanamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1001
+#: globalPlugins/mail/ui/main_window.py:1016
 msgid "Yazı stilini seçin:"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1002
+#: globalPlugins/mail/ui/main_window.py:1017
 msgid "Yazı stili"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1016
+#: globalPlugins/mail/ui/main_window.py:1031
 msgid "Yazı stili ayarı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1019
+#: globalPlugins/mail/ui/main_window.py:1034
 #, python-brace-format
 msgid "Yazı stili {0} olarak ayarlandı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1024
+#: globalPlugins/mail/ui/main_window.py:1039
 msgid "Yazı stili ayarlanamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1035
+#: globalPlugins/mail/ui/main_window.py:1050
 msgid "Metin rengini seçin:"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1036
+#: globalPlugins/mail/ui/main_window.py:1051
 msgid "Metin rengi"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1050
+#: globalPlugins/mail/ui/main_window.py:1065
 msgid "Metin rengi ayarı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1053
+#: globalPlugins/mail/ui/main_window.py:1068
 #, python-brace-format
 msgid "Metin rengi {0} olarak ayarlandı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1058
+#: globalPlugins/mail/ui/main_window.py:1073
 msgid "Metin rengi ayarlanamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1069
+#: globalPlugins/mail/ui/main_window.py:1084
 msgid "Arka plan rengini seçin:"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1070
+#: globalPlugins/mail/ui/main_window.py:1085
 msgid "Arka plan rengi"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1084
+#: globalPlugins/mail/ui/main_window.py:1099
 msgid "Arka plan rengi ayarı kaydedilemedi. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1087
+#: globalPlugins/mail/ui/main_window.py:1102
 #, python-brace-format
 msgid "Arka plan rengi {0} olarak ayarlandı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1092
+#: globalPlugins/mail/ui/main_window.py:1107
 msgid "Arka plan rengi ayarlanamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1102
+#: globalPlugins/mail/ui/main_window.py:1117
 msgid "Sistem renkleri kullanılacak."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1102
+#: globalPlugins/mail/ui/main_window.py:1117
 msgid "Özel renk ayarları kullanılacak."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1104
+#: globalPlugins/mail/ui/main_window.py:1119
 msgid "Sistem renkleri ayarı kaydedilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1107
+#: globalPlugins/mail/ui/main_window.py:1122
 msgid "Sistem renkleri ayarı değiştirilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1116
+#: globalPlugins/mail/ui/main_window.py:1131
 msgid "E-posta görünümü: Metin olarak ayarlandı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1122 globalPlugins/mail/ui/main_window.py:1146
+#: globalPlugins/mail/ui/main_window.py:1137 globalPlugins/mail/ui/main_window.py:1161
 msgid "E-posta görünümü ayarı kaydedilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1129 globalPlugins/mail/ui/main_window.py:1153
+#: globalPlugins/mail/ui/main_window.py:1144 globalPlugins/mail/ui/main_window.py:1168
 msgid "E-posta görünümü ayarı değiştirilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1140
+#: globalPlugins/mail/ui/main_window.py:1155
 msgid "E-posta görünümü: HTML olarak ayarlandı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1166
+#: globalPlugins/mail/ui/main_window.py:1181
 msgid "Yazı tipi, yazı tipi boyutu, yazı stili, metin rengi ve arka plan rengi varsayılana döndürüldü."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1168
+#: globalPlugins/mail/ui/main_window.py:1183
 msgid "Görünüm ayarları sıfırlanamadı. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1202
+#: globalPlugins/mail/ui/main_window.py:1217
 msgid ""
 "Hesap bilgisi bulunamadı.\n"
 "Şimdi bir hesap eklemek ister misiniz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1216
+#: globalPlugins/mail/ui/main_window.py:1231
 msgid "Silinecek kayıtlı hesap bilgisi yok."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1219
+#: globalPlugins/mail/ui/main_window.py:1234
 msgid "Kayıtlı hesap bilgilerini silmek istediğinizden emin misiniz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1220
+#: globalPlugins/mail/ui/main_window.py:1235
 msgid "Hesap bilgilerini sil"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1228
+#: globalPlugins/mail/ui/main_window.py:1243
 msgid "Hesap bilgileri silinemedi. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1234 globalPlugins/mail/ui/main_window.py:1257
+#: globalPlugins/mail/ui/main_window.py:1249 globalPlugins/mail/ui/main_window.py:1272
 msgid "Hesap bilgileriniz silinmiştir."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1235
+#: globalPlugins/mail/ui/main_window.py:1250
 msgid "Hesap bilgileri silindi"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1240
+#: globalPlugins/mail/ui/main_window.py:1255
 msgid ""
 "Yerel e-posta önbelleği de silinsin mi? Bu bilgisayarda saklanan e-posta başlıkları, okunmuş "
 "e-postaların içerikleri ve ek dosyaları silinir. Gmail hesabınızdaki e-postalar etkilenmez."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1243
+#: globalPlugins/mail/ui/main_window.py:1258
 msgid "Yerel e-posta önbelleği"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1263
+#: globalPlugins/mail/ui/main_window.py:1278
 msgid "Hesap bilgileri silinirken bir hata oluştu."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1269
+#: globalPlugins/mail/ui/main_window.py:1284
 msgid "Yerel e-posta önbelleği silindi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1271
+#: globalPlugins/mail/ui/main_window.py:1286
 msgid ""
 "Tamamlanmamış silme istekleri olduğu için yerel e-posta önbelleği silinmedi. Daha sonra Ayarlar "
 "menüsünden yerel veritabanını sıfırlayabilirsiniz."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1275
+#: globalPlugins/mail/ui/main_window.py:1290
 msgid "Yerel e-posta önbelleği silinemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1280
+#: globalPlugins/mail/ui/main_window.py:1295
 msgid "Bağlantı denetimi zaten devam ediyor. Lütfen bekleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1284
+#: globalPlugins/mail/ui/main_window.py:1299
 msgid "Bağlantı denetimi başlatıldı. Lütfen bekleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1296
+#: globalPlugins/mail/ui/main_window.py:1311
 msgid ""
 "Bağlantı denetimi tamamlanamadı.\n"
 "\n"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1319
+#: globalPlugins/mail/ui/main_window.py:1334
 msgid "E-postalar yeni sayıya göre yükleniyor..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1329
+#: globalPlugins/mail/ui/main_window.py:1344
 msgid "Silme işleminden önce onay sorulacak."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1329
+#: globalPlugins/mail/ui/main_window.py:1344
 msgid "Silme işleminden önce onay sorulmayacak."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1331
+#: globalPlugins/mail/ui/main_window.py:1346
 msgid "Silme onayı ayarı kaydedilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1345
+#: globalPlugins/mail/ui/main_window.py:1360
 msgid "Kalıcı silme işleminden önce onay sorulacak."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1345
+#: globalPlugins/mail/ui/main_window.py:1360
 msgid "Kalıcı silme işleminden önce onay sorulmayacak."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1347
+#: globalPlugins/mail/ui/main_window.py:1362
 msgid "Kalıcı silme onayı ayarı kaydedilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1360
+#: globalPlugins/mail/ui/main_window.py:1375
 msgid "Gönderilen adresler otomatik kaydedilecek."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1360
+#: globalPlugins/mail/ui/main_window.py:1375
 msgid "Gönderilen adresler otomatik kaydedilmeyecek."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1362
+#: globalPlugins/mail/ui/main_window.py:1377
 msgid "Adres otomatik kaydetme ayarı kaydedilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1375
+#: globalPlugins/mail/ui/main_window.py:1390
 msgid "Escape tuşu eklentiyi kapatacak."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1375
+#: globalPlugins/mail/ui/main_window.py:1390
 msgid "Escape tuşu eklentiyi kapatmayacak."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1377
+#: globalPlugins/mail/ui/main_window.py:1392
 msgid "Escape ile kapatma ayarı kaydedilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1408
+#: globalPlugins/mail/ui/main_window.py:1423
 msgid "Ön izleme etkinleştirildi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1414
+#: globalPlugins/mail/ui/main_window.py:1429
 msgid "Ön izleme kapatıldı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1423
+#: globalPlugins/mail/ui/main_window.py:1438
 msgid "Ön izleme ayarı kaydedilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1429
+#: globalPlugins/mail/ui/main_window.py:1444
 msgid "Ön izleme hazırlanıyor..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1453
+#: globalPlugins/mail/ui/main_window.py:1468
 msgid "E-posta içeriği ayarı kaydedilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1456
+#: globalPlugins/mail/ui/main_window.py:1471
 msgid "E-posta içeriği olduğu gibi gösterilecek. Resimler ve biçim internetten yüklenir."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1458
+#: globalPlugins/mail/ui/main_window.py:1473
 msgid "E-postalarda resimler ve harici içerik gizlenecek."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1473
+#: globalPlugins/mail/ui/main_window.py:1488
 msgid "Konuşma gruplama ayarı kaydedilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1476
+#: globalPlugins/mail/ui/main_window.py:1491
 msgid "Konuşmalar gruplanacak."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1476
+#: globalPlugins/mail/ui/main_window.py:1491
 msgid "E-postalar ayrı ayrı gösterilecek."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1481
+#: globalPlugins/mail/ui/main_window.py:1496
 msgid "Konuşmalar hazırlanıyor..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1481
+#: globalPlugins/mail/ui/main_window.py:1496
 msgid "E-postalar hazırlanıyor..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1525
+#: globalPlugins/mail/ui/main_window.py:1540
 msgid "Ön izleme için klasör açılamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1716
+#: globalPlugins/mail/ui/main_window.py:1734
 #, python-brace-format
 msgid ""
 "Seçili e-postaya '{0}' etiketi eklenecektir. Tüm Postalar Gmail'in ana görünümü olduğu için "
 "e-posta burada görünmeye devam edebilir. Devam etmek istiyor musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1718
+#: globalPlugins/mail/ui/main_window.py:1736
 #, python-brace-format
 msgid ""
 "Seçili {0} e-postaya '{1}' etiketi eklenecektir. Tüm Postalar Gmail'in ana görünümü olduğu için "
 "e-postalar burada görünmeye devam edebilir. Devam etmek istiyor musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1720
+#: globalPlugins/mail/ui/main_window.py:1738
 msgid "Tüm Postalar taşıma uyarısı"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:1798
+#: globalPlugins/mail/ui/main_window.py:1816
 msgid "Devam eden işlem tamamlanınca e-posta listesi otomatik yenilenecek."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2113
+#: globalPlugins/mail/ui/main_window.py:2131
 msgid "Klasörler güncelleniyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2119
+#: globalPlugins/mail/ui/main_window.py:2137
 msgid "E-posta listesi güncelleniyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2214
+#: globalPlugins/mail/ui/main_window.py:2232
 msgid "Silme Hatası"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2230
+#: globalPlugins/mail/ui/main_window.py:2248
 msgid "Klasör yüklenirken lütfen bekleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2263
+#: globalPlugins/mail/ui/main_window.py:2281
 msgid "Taslaklar sunucudan yenilenecek."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2285 globalPlugins/mail/ui/main_window.py:2301
+#: globalPlugins/mail/ui/main_window.py:2303 globalPlugins/mail/ui/main_window.py:2319
 #, python-brace-format
 msgid "{0} yükleniyor..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2391
+#: globalPlugins/mail/ui/main_window.py:2409
 #, python-brace-format
 msgid "{0} e-posta '{1}' klasörüne taşınacaktır. Devam etmek istiyor musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2393
+#: globalPlugins/mail/ui/main_window.py:2411
 #, python-brace-format
 msgid "Seçili {0} e-posta '{1}' klasörüne taşınacaktır. Devam etmek istiyor musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2395
+#: globalPlugins/mail/ui/main_window.py:2413
 msgid "Taşıma onayı"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2400
+#: globalPlugins/mail/ui/main_window.py:2418
 msgid "Lütfen taşımak için e-posta seçin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2404 globalPlugins/mail/ui/main_window.py:2469
+#: globalPlugins/mail/ui/main_window.py:2422 globalPlugins/mail/ui/main_window.py:2487
 msgid "Hedef klasör bulunamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2407
+#: globalPlugins/mail/ui/main_window.py:2425
 msgid "E-posta zaten seçili klasörde bulunuyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2412 globalPlugins/mail/ui/main_window.py:2471
+#: globalPlugins/mail/ui/main_window.py:2430 globalPlugins/mail/ui/main_window.py:2489
 msgid "Kaynak ve hedef klasör aynı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2446
+#: globalPlugins/mail/ui/main_window.py:2464
 #, python-brace-format
 msgid "E-postalar '{0}' klasörüne taşınıyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2448
+#: globalPlugins/mail/ui/main_window.py:2466
 #, python-brace-format
 msgid "E-posta '{0}' klasörüne taşınıyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2465
+#: globalPlugins/mail/ui/main_window.py:2483
 msgid "Taşınacak e-posta bulunamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2485
+#: globalPlugins/mail/ui/main_window.py:2503
 msgid "Hedef klasör etiketi hazırlanamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2491
+#: globalPlugins/mail/ui/main_window.py:2509
 msgid "E-postalar hedef etikete eklenemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2498
+#: globalPlugins/mail/ui/main_window.py:2516
 #, python-brace-format
 msgid "E-postaya '{0}' etiketi eklendi. Tüm Postalarda görünmeye devam edebilir."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2498
+#: globalPlugins/mail/ui/main_window.py:2516
 #, python-brace-format
 msgid "E-postalara '{0}' etiketi eklendi. Tüm Postalarda görünmeye devam edebilirler."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2500
+#: globalPlugins/mail/ui/main_window.py:2518
 #, python-brace-format
 msgid "E-posta '{0}' klasörüne taşındı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2500
+#: globalPlugins/mail/ui/main_window.py:2518
 #, python-brace-format
 msgid "E-postalar '{0}' klasörüne taşındı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2515
+#: globalPlugins/mail/ui/main_window.py:2533
 msgid "Taşıma işlemi sırasında bir hata oluştu."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2521
+#: globalPlugins/mail/ui/main_window.py:2539
 #, python-brace-format
 msgid ""
 "{0} e-posta Spam değil olarak işaretlenip Gelen Kutusuna taşınacaktır. Devam etmek istiyor "
 "musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2523
+#: globalPlugins/mail/ui/main_window.py:2541
 #, python-brace-format
 msgid ""
 "Seçili {0} e-posta Spam değil olarak işaretlenip Gelen Kutusuna taşınacaktır. Devam etmek istiyor"
 " musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2525
+#: globalPlugins/mail/ui/main_window.py:2543
 msgid "Spam değil onayı"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2535
+#: globalPlugins/mail/ui/main_window.py:2553
 msgid "Lütfen işlem yapmak için e-posta seçin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2560
+#: globalPlugins/mail/ui/main_window.py:2578
 msgid "E-postalar Spam değil olarak işaretleniyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2562
+#: globalPlugins/mail/ui/main_window.py:2580
 msgid "E-posta Spam değil olarak işaretleniyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2585
+#: globalPlugins/mail/ui/main_window.py:2603
 msgid "E-posta Spam değil olarak işaretlendi ve Gelen Kutusuna taşındı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2587
+#: globalPlugins/mail/ui/main_window.py:2605
 msgid "E-postalar Spam değil olarak işaretlendi ve Gelen Kutusuna taşındı."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2623
+#: globalPlugins/mail/ui/main_window.py:2641
 msgid "Spam değil işlemi sırasında bir hata oluştu."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2638
+#: globalPlugins/mail/ui/main_window.py:2656
 msgid ""
 "Yerel veritabanı, çevrim dışı e-posta içerikleri ve önbelleğe alınmış ekler tamamen silinecektir."
 " Gmail hesabınızdaki e-postalar, hesap bilgileriniz, kişileriniz ve ayarlarınız silinmeyecektir. "
 "Devam etmek istiyor musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2642
+#: globalPlugins/mail/ui/main_window.py:2660
 msgid "Yerel veritabanını sıfırla"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2646
+#: globalPlugins/mail/ui/main_window.py:2664
 msgid ""
 "Bekleyen yerel silme istekleri de iptal edilecektir. Sunucuda daha önce tamamlanmış silmeler geri"
 " alınmaz. Bekleyen istekleri iptal ederek sıfırlamak istiyor musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2647
+#: globalPlugins/mail/ui/main_window.py:2665
 msgid "Bekleyen silme isteklerini iptal et"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2651
+#: globalPlugins/mail/ui/main_window.py:2669
 msgid "Yerel veritabanı sıfırlanıyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2668
+#: globalPlugins/mail/ui/main_window.py:2686
 msgid "Yerel veritabanı ve ek önbelleği sıfırlandı. E-postalar yeniden eşitlenecektir."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2673 globalPlugins/mail/ui/main_window.py:2695
-#: globalPlugins/mail/ui/main_window.py:2720
+#: globalPlugins/mail/ui/main_window.py:2691 globalPlugins/mail/ui/main_window.py:2713
+#: globalPlugins/mail/ui/main_window.py:2738
 msgid "Önce Gmail hesabınıza bağlanın."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2676
+#: globalPlugins/mail/ui/main_window.py:2694
 msgid ""
 "Çöp Kutusundaki bütün e-postalar Gmail hesabınızdan kalıcı olarak silinecektir. Bu işlem geri "
 "alınamaz. Devam etmek istiyor musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2679
+#: globalPlugins/mail/ui/main_window.py:2697
 msgid "Çöp Kutusunu boşalt"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2689
+#: globalPlugins/mail/ui/main_window.py:2707
 msgid "Çöp Kutusu listeden temizlendi. Kalıcı silme arka planda sürüyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2698
+#: globalPlugins/mail/ui/main_window.py:2716
 msgid ""
 "Spam klasöründeki bütün e-postalar Gmail hesabınızdan kalıcı olarak silinecektir. Bu işlem geri "
 "alınamaz. Devam etmek istiyor musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2701
+#: globalPlugins/mail/ui/main_window.py:2719
 msgid "Spam klasörünü boşalt"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2714
+#: globalPlugins/mail/ui/main_window.py:2732
 msgid "Spam klasörü listeden temizlendi. Kalıcı silme arka planda sürüyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2723
+#: globalPlugins/mail/ui/main_window.py:2741
 msgid ""
 "Gönderilen E-postalar klasöründeki bütün e-postalar Çöp Kutusuna taşınacaktır. Bu e-postalar Çöp "
 "Kutusu boşaltılana kadar geri alınabilir. Devam etmek istiyor musunuz?"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2728
+#: globalPlugins/mail/ui/main_window.py:2746
 msgid "Gönderilenleri Çöp Kutusuna taşı"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2747
+#: globalPlugins/mail/ui/main_window.py:2765
 msgid "Gönderilen E-postalar listeden temizlendi. Taşıma arka planda sürüyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2784
+#: globalPlugins/mail/ui/main_window.py:2802
 msgid "Bu klasör için toplu işlem zaten arka planda sürüyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2814
+#: globalPlugins/mail/ui/main_window.py:2832
 msgid "İşlem başlatılamadı. Lütfen yeniden deneyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2856
+#: globalPlugins/mail/ui/main_window.py:2874
 msgid "Gönderilenleri Çöp Kutusuna &taşı..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2859
+#: globalPlugins/mail/ui/main_window.py:2877
 msgid "Çöp Kutusunu &boşalt..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2861
+#: globalPlugins/mail/ui/main_window.py:2879
 msgid "Spam klasörünü &boşalt..."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2870
+#: globalPlugins/mail/ui/main_window.py:2888
 msgid "Spam &değil (Gelen Kutusuna taşı)"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2872
+#: globalPlugins/mail/ui/main_window.py:2890
 msgid "&Yanıtla\tCtrl+R"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2873
+#: globalPlugins/mail/ui/main_window.py:2891
 msgid "İ&let\tCtrl+Shift+F"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2874
+#: globalPlugins/mail/ui/main_window.py:2892
 msgid "E-postayı Çe&vir\tAlt+C"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2876
+#: globalPlugins/mail/ui/main_window.py:2894
 msgid "Göndereni &kişilere ekle"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2890
+#: globalPlugins/mail/ui/main_window.py:2908
 msgid "Taşınabilecek klasör yok"
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2908
+#: globalPlugins/mail/ui/main_window.py:2926
 msgid "Çevirmek için önce bir klasöre girin ve e-posta seçin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2914
+#: globalPlugins/mail/ui/main_window.py:2932
 msgid "Çevrilecek bir e-posta seçin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2930
+#: globalPlugins/mail/ui/main_window.py:2948
 msgid "E-posta içeriği çeviri için yüklenemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2937
+#: globalPlugins/mail/ui/main_window.py:2955
 msgid "E-posta içeriği yükleniyor, lütfen bekleyiniz."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2951
+#: globalPlugins/mail/ui/main_window.py:2969
 msgid "İşaretlemek için önce bir klasöre girin."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2968
+#: globalPlugins/mail/ui/main_window.py:2986
 #, python-brace-format
 msgid "{0} e-posta işaretlendi."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2972 globalPlugins/mail/ui/main_window.py:2975
+#: globalPlugins/mail/ui/main_window.py:2990 globalPlugins/mail/ui/main_window.py:2993
 msgid "Kaldırılacak işaret yok."
 msgstr ""
 
-#: globalPlugins/mail/ui/main_window.py:2989
+#: globalPlugins/mail/ui/main_window.py:3007
 msgid "İşaretler kaldırıldı."
 msgstr ""
 
