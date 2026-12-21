@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Engelsiz Mail 2026.12.21\n"
+"Project-Id-Version: Engelsiz Mail 2026.12.21.1\n"
 "Report-Msgid-Bugs-To: m.aykurt38@gmail.com\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -817,7 +817,7 @@ msgstr ""
 #: globalPlugins/mail/ui/message_actions.py:516 globalPlugins/mail/ui/message_actions.py:654
 #: globalPlugins/mail/ui/message_actions.py:687 globalPlugins/mail/ui/message_actions.py:699
 #: globalPlugins/mail/ui/message_actions.py:874 globalPlugins/mail/ui/message_actions.py:880
-#: globalPlugins/mail/ui/message_view.py:108 globalPlugins/mail/ui/search_dialog.py:195
+#: globalPlugins/mail/ui/message_view.py:133 globalPlugins/mail/ui/search_dialog.py:195
 msgid "Bilinmiyor"
 msgstr ""
 
@@ -1167,92 +1167,92 @@ msgstr ""
 msgid "İletilmiş"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:666
+#: globalPlugins/mail/text_utils.py:684
 msgid "Tarih yok"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:668 globalPlugins/mail/text_utils.py:734
+#: globalPlugins/mail/text_utils.py:686 globalPlugins/mail/text_utils.py:752
 msgid "Ocak"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:669 globalPlugins/mail/text_utils.py:735
+#: globalPlugins/mail/text_utils.py:687 globalPlugins/mail/text_utils.py:753
 msgid "Şubat"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:670 globalPlugins/mail/text_utils.py:736
+#: globalPlugins/mail/text_utils.py:688 globalPlugins/mail/text_utils.py:754
 msgid "Mart"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:671 globalPlugins/mail/text_utils.py:737
+#: globalPlugins/mail/text_utils.py:689 globalPlugins/mail/text_utils.py:755
 msgid "Nisan"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:672 globalPlugins/mail/text_utils.py:738
+#: globalPlugins/mail/text_utils.py:690 globalPlugins/mail/text_utils.py:756
 msgid "Mayıs"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:673 globalPlugins/mail/text_utils.py:739
+#: globalPlugins/mail/text_utils.py:691 globalPlugins/mail/text_utils.py:757
 msgid "Haziran"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:674 globalPlugins/mail/text_utils.py:740
+#: globalPlugins/mail/text_utils.py:692 globalPlugins/mail/text_utils.py:758
 msgid "Temmuz"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:675 globalPlugins/mail/text_utils.py:741
+#: globalPlugins/mail/text_utils.py:693 globalPlugins/mail/text_utils.py:759
 msgid "Ağustos"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:676 globalPlugins/mail/text_utils.py:742
+#: globalPlugins/mail/text_utils.py:694 globalPlugins/mail/text_utils.py:760
 msgid "Eylül"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:677 globalPlugins/mail/text_utils.py:743
+#: globalPlugins/mail/text_utils.py:695 globalPlugins/mail/text_utils.py:761
 msgid "Ekim"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:678 globalPlugins/mail/text_utils.py:744
+#: globalPlugins/mail/text_utils.py:696 globalPlugins/mail/text_utils.py:762
 msgid "Kasım"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:679 globalPlugins/mail/text_utils.py:745
+#: globalPlugins/mail/text_utils.py:697 globalPlugins/mail/text_utils.py:763
 msgid "Aralık"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:748
+#: globalPlugins/mail/text_utils.py:766
 msgid "Pazartesi"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:749
+#: globalPlugins/mail/text_utils.py:767
 msgid "Salı"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:750
+#: globalPlugins/mail/text_utils.py:768
 msgid "Çarşamba"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:751
+#: globalPlugins/mail/text_utils.py:769
 msgid "Perşembe"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:752
+#: globalPlugins/mail/text_utils.py:770
 msgid "Cuma"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:753
+#: globalPlugins/mail/text_utils.py:771
 msgid "Cumartesi"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:754
+#: globalPlugins/mail/text_utils.py:772
 msgid "Pazar"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:759
+#: globalPlugins/mail/text_utils.py:777
 #, python-brace-format
 msgid "Bugün {0}"
 msgstr ""
 
-#: globalPlugins/mail/text_utils.py:761
+#: globalPlugins/mail/text_utils.py:779
 #, python-brace-format
 msgid "Dün {0}"
 msgstr ""
@@ -1767,13 +1767,13 @@ msgstr ""
 
 #: globalPlugins/mail/ui/archive_dialogs.py:182 globalPlugins/mail/ui/contacts_window.py:101
 #: globalPlugins/mail/ui/main_window.py:611 globalPlugins/mail/ui/main_window.py:685
-#: globalPlugins/mail/ui/main_window.py:2916 globalPlugins/mail/ui/message_view.py:260
+#: globalPlugins/mail/ui/main_window.py:2916 globalPlugins/mail/ui/message_view.py:285
 #: globalPlugins/mail/ui/signature_dialog.py:44 globalPlugins/mail/ui/templates_window.py:137
 msgid "&Sil"
 msgstr ""
 
 #: globalPlugins/mail/ui/archive_dialogs.py:186 globalPlugins/mail/ui/contacts_window.py:102
-#: globalPlugins/mail/ui/message_view.py:274 globalPlugins/mail/ui/other_addons.py:378
+#: globalPlugins/mail/ui/message_view.py:299 globalPlugins/mail/ui/other_addons.py:378
 #: globalPlugins/mail/ui/search_dialog.py:86 globalPlugins/mail/ui/settings_dialogs.py:296
 #: globalPlugins/mail/ui/templates_window.py:138 globalPlugins/mail/ui/update_dialog.py:179
 msgid "&Kapat"
@@ -2128,7 +2128,7 @@ msgstr ""
 msgid "Liste"
 msgstr ""
 
-#: globalPlugins/mail/ui/compose_window.py:1035 globalPlugins/mail/ui/message_view.py:517
+#: globalPlugins/mail/ui/compose_window.py:1035 globalPlugins/mail/ui/message_view.py:545
 msgid "Seçili Metni Çevir\tAlt+C"
 msgstr ""
 
@@ -2148,7 +2148,7 @@ msgstr ""
 msgid "Kes\tCtrl+X"
 msgstr ""
 
-#: globalPlugins/mail/ui/compose_window.py:1049 globalPlugins/mail/ui/message_view.py:522
+#: globalPlugins/mail/ui/compose_window.py:1049 globalPlugins/mail/ui/message_view.py:550
 msgid "Kopyala\tCtrl+C"
 msgstr ""
 
@@ -2156,7 +2156,7 @@ msgstr ""
 msgid "Yapıştır\tCtrl+V"
 msgstr ""
 
-#: globalPlugins/mail/ui/compose_window.py:1085 globalPlugins/mail/ui/message_view.py:501
+#: globalPlugins/mail/ui/compose_window.py:1085 globalPlugins/mail/ui/message_view.py:529
 msgid "Çevrilecek seçili metin bulunamadı."
 msgstr ""
 
@@ -4012,7 +4012,7 @@ msgstr ""
 msgid "Yanıt hazırlanıyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_actions.py:473 globalPlugins/mail/ui/message_view.py:745
+#: globalPlugins/mail/ui/message_actions.py:473 globalPlugins/mail/ui/message_view.py:776
 msgid "İletilecek e-posta hazırlanıyor."
 msgstr ""
 
@@ -4028,7 +4028,7 @@ msgstr ""
 msgid "E-posta hazırlanırken bir hata oluştu."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_actions.py:553 globalPlugins/mail/ui/message_view.py:723
+#: globalPlugins/mail/ui/message_actions.py:553 globalPlugins/mail/ui/message_view.py:754
 #, python-brace-format
 msgid ""
 "\n"
@@ -4056,7 +4056,7 @@ msgstr ""
 msgid "Konuşmadaki e-postalar bulunamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_actions.py:657 globalPlugins/mail/ui/message_view.py:104
+#: globalPlugins/mail/ui/message_actions.py:657 globalPlugins/mail/ui/message_view.py:129
 #, python-brace-format
 msgid "Bilgi: {0}\n"
 msgstr ""
@@ -4065,27 +4065,27 @@ msgstr ""
 msgid "İleti gövdesi önbelleğe alınamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_actions.py:660 globalPlugins/mail/ui/message_view.py:125
+#: globalPlugins/mail/ui/message_actions.py:660 globalPlugins/mail/ui/message_view.py:150
 #, python-brace-format
 msgid "{0}. ileti"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_actions.py:673 globalPlugins/mail/ui/message_view.py:155
+#: globalPlugins/mail/ui/message_actions.py:673 globalPlugins/mail/ui/message_view.py:180
 msgid "Bilgi:"
 msgstr ""
 
 #: globalPlugins/mail/ui/message_actions.py:675 globalPlugins/mail/ui/message_actions.py:677
-#: globalPlugins/mail/ui/message_view.py:153
+#: globalPlugins/mail/ui/message_view.py:178
 msgid "Kimden:"
 msgstr ""
 
 #: globalPlugins/mail/ui/message_actions.py:675 globalPlugins/mail/ui/message_actions.py:677
-#: globalPlugins/mail/ui/message_view.py:154
+#: globalPlugins/mail/ui/message_view.py:179
 msgid "Kime:"
 msgstr ""
 
 #: globalPlugins/mail/ui/message_actions.py:675 globalPlugins/mail/ui/message_actions.py:677
-#: globalPlugins/mail/ui/message_view.py:156
+#: globalPlugins/mail/ui/message_view.py:181
 msgid "Tarih:"
 msgstr ""
 
@@ -4122,7 +4122,7 @@ msgstr ""
 msgid "{0} ek dosya kaydedildi, ancak {1} e-postanın ekleri alınamadı. Klasör: {2}"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_actions.py:801 globalPlugins/mail/ui/message_view.py:704
+#: globalPlugins/mail/ui/message_actions.py:801 globalPlugins/mail/ui/message_view.py:735
 #, python-brace-format
 msgid "{0} ek dosya kaydedildi. Klasör: {1}"
 msgstr ""
@@ -4183,178 +4183,178 @@ msgstr ""
 msgid "E-posta listesi"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:63
+#: globalPlugins/mail/ui/message_view.py:88
 msgid "E-posta"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:100
+#: globalPlugins/mail/ui/message_view.py:125
 #, python-brace-format
 msgid ""
 "\n"
 "Bu e-postada {0} ek dosya var.\n"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:102
+#: globalPlugins/mail/ui/message_view.py:127
 msgid "Bazı ekler çevrim dışı önbellekte bulunmuyor.\n"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:103
+#: globalPlugins/mail/ui/message_view.py:128
 #, python-brace-format
 msgid "Kime: {0}\n"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:111
+#: globalPlugins/mail/ui/message_view.py:136
 #, python-brace-format
 msgid "Kimden: {0}\n"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:113
+#: globalPlugins/mail/ui/message_view.py:138
 #, python-brace-format
 msgid "Tarih: {0}\n"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:114
+#: globalPlugins/mail/ui/message_view.py:139
 #, python-brace-format
 msgid "Konu: {0}\n"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:139 globalPlugins/mail/ui/message_view.py:218
+#: globalPlugins/mail/ui/message_view.py:164 globalPlugins/mail/ui/message_view.py:243
 msgid "E-posta içeriği"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:157
+#: globalPlugins/mail/ui/message_view.py:182
 msgid "Konu:"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:215
+#: globalPlugins/mail/ui/message_view.py:240
 msgid "E-posta üst bilgileri"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:243
+#: globalPlugins/mail/ui/message_view.py:268
 #, python-brace-format
 msgid "&Ekleri kaydet ({0})"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:243
+#: globalPlugins/mail/ui/message_view.py:268
 msgid "&Ekleri kaydet"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:248
+#: globalPlugins/mail/ui/message_view.py:273
 msgid "&Yanıtla"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:252
+#: globalPlugins/mail/ui/message_view.py:277
 msgid "İ&let"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:256
+#: globalPlugins/mail/ui/message_view.py:281
 msgid "A&rşivle"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:265 globalPlugins/mail/ui/message_view.py:422
+#: globalPlugins/mail/ui/message_view.py:290 globalPlugins/mail/ui/message_view.py:450
 msgid "&HTML Görünümüne Geç (F7)"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:265 globalPlugins/mail/ui/message_view.py:434
+#: globalPlugins/mail/ui/message_view.py:290 globalPlugins/mail/ui/message_view.py:462
 msgid "&Metin Görünümüne Geç (F7)"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:403
+#: globalPlugins/mail/ui/message_view.py:414 globalPlugins/mail/ui/message_view.py:661
+#: globalPlugins/mail/ui/message_view.py:669 globalPlugins/mail/ui/message_view.py:681
+msgid "Bağlantı açılamadı."
+msgstr ""
+
+#: globalPlugins/mail/ui/message_view.py:431
 msgid "Bu e-postada HTML görünümü bulunmuyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:411
+#: globalPlugins/mail/ui/message_view.py:439
 msgid "HTML görünümü bu sistemde kullanılamıyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:425
+#: globalPlugins/mail/ui/message_view.py:453
 msgid "Metin görünümüne geçildi."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:437
+#: globalPlugins/mail/ui/message_view.py:465
 msgid "HTML görünümüne geçildi."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:519
+#: globalPlugins/mail/ui/message_view.py:547
 msgid "E-postanın Tamamını Çevir\tAlt+Shift+C"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:524
+#: globalPlugins/mail/ui/message_view.py:552
 msgid "Tümünü Seç\tCtrl+A"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:551
+#: globalPlugins/mail/ui/message_view.py:579
 msgid "Bu e-postada bağlantı bulunmuyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:583
+#: globalPlugins/mail/ui/message_view.py:611
 #, python-brace-format
 msgid "Bağlantı {0} bölü {1}. {2}"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:587
+#: globalPlugins/mail/ui/message_view.py:615
 msgid "Bağlantıya gidilemedi."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:592
+#: globalPlugins/mail/ui/message_view.py:620
 msgid "İmlecin bulunduğu yerde bağlantı yok."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:602
+#: globalPlugins/mail/ui/message_view.py:630
 msgid "Pano açılamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:606
+#: globalPlugins/mail/ui/message_view.py:634
 msgid "Bağlantı panoya yazılamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:613
+#: globalPlugins/mail/ui/message_view.py:641
 msgid "Bağlantı panoya kopyalandı."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:616
+#: globalPlugins/mail/ui/message_view.py:644
 msgid "Bağlantı panoya kopyalanamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:625
+#: globalPlugins/mail/ui/message_view.py:653
 msgid "Geçersiz HTTP bağlantısı."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:627 globalPlugins/mail/ui/message_view.py:642
+#: globalPlugins/mail/ui/message_view.py:655 globalPlugins/mail/ui/message_view.py:673
 msgid "Bağlantı varsayılan tarayıcıda açılıyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:633 globalPlugins/mail/ui/message_view.py:639
-#: globalPlugins/mail/ui/message_view.py:650
-msgid "Bağlantı açılamadı."
-msgstr ""
-
-#: globalPlugins/mail/ui/message_view.py:647
+#: globalPlugins/mail/ui/message_view.py:678
 msgid "Varsayılan tarayıcı açılamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:682
+#: globalPlugins/mail/ui/message_view.py:713
 msgid "Eklerin kaydedileceği klasörü seçin:"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:689
+#: globalPlugins/mail/ui/message_view.py:720
 #, python-brace-format
 msgid "E-posta_Ekleri_{0}"
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:694
+#: globalPlugins/mail/ui/message_view.py:725
 msgid "Ekler indiriliyor."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:706
+#: globalPlugins/mail/ui/message_view.py:737
 msgid "Kaydedilecek ek dosya bulunamadı."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:709
+#: globalPlugins/mail/ui/message_view.py:740
 msgid "Ekler kaydedilemedi. Lütfen dosya izinlerini denetleyin."
 msgstr ""
 
-#: globalPlugins/mail/ui/message_view.py:742
+#: globalPlugins/mail/ui/message_view.py:773
 msgid "İletilecek e-postanın kimliği bulunamadı."
 msgstr ""
 
