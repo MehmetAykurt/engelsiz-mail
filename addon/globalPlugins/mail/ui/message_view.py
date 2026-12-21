@@ -12,6 +12,7 @@ except (ImportError, AttributeError):
 
 import html
 import os
+import sys
 import re
 import webbrowser
 from urllib.parse import urlsplit
@@ -43,6 +44,30 @@ from ..ui_helpers import guvenli_call_after, guvenli_modal_goster, gorunum_denet
 from .compose_window import YeniPostaPenceresi
 
 URL_DESENI = re.compile(r'(https?://[^\s<>"]+)')
+
+
+def _python_indeksinden_denetim_konumuna(metin, indeks, utf16_kullan=None):
+    """Python str indeksini Windows wx.TextCtrl (UTF-16) karakter konumuna çevirir."""
+    if utf16_kullan is None:
+        utf16_kullan = sys.platform == "win32"
+    if not utf16_kullan or indeks <= 0:
+        return indeks
+    return indeks + sum(1 for ch in metin[:indeks] if ord(ch) > 0xFFFF)
+
+
+def http_baglantilarini_denetim_konumlariyla_bul(metin, utf16_kullan=None):
+    """Metindeki HTTP/HTTPS bağlantılarını TextCtrl seçim konumlarıyla döndürür."""
+    ham = http_baglantilarini_bul(metin)
+    if not ham:
+        return []
+    return [
+        (
+            _python_indeksinden_denetim_konumuna(metin, baslangic, utf16_kullan=utf16_kullan),
+            _python_indeksinden_denetim_konumuna(metin, bitis, utf16_kullan=utf16_kullan),
+            adres,
+        )
+        for baslangic, bitis, adres in ham
+    ]
 
 
 def duz_metni_htmle_donustur(metin):
@@ -121,7 +146,7 @@ class MesajOkumaPenceresi(wx.Dialog):
         self.icerik_baslangic_indeksi = len(ust_bilgi)
         self.txt_icerik = wx.TextCtrl(self, value=icerik, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_RICH2)
         denetim_icerigi = self.txt_icerik.GetValue()
-        self.baglanti_konumlari = http_baglantilarini_bul(denetim_icerigi)
+        self.baglanti_konumlari = http_baglantilarini_denetim_konumlariyla_bul(denetim_icerigi)
         konusma_baslik_deseni = re.escape(_("{0}. ileti")).replace(re.escape("{0}"), r"\d+")
         self.konusma_ileti_konumlari = (
             [
@@ -381,9 +406,12 @@ a {{
         except Exception:
             pass
 
+        url = "".join(ch for ch in url if ch not in "\u200b\u200c\u200d\u200e\u200f\ufeff").strip()
+
         # Yalnızca http, https ve mailto bağlantıları dış uygulamada açılır.
         if not guvenli_baglanti_mi(url):
-            hata_kaydet("Güvenli olmayan bağlantı şeması engellendi.")
+            hata_kaydet("Güvenli olmayan bağlantı şeması engellendi.", ValueError(url[:120]))
+            ui.message(_("Bağlantı açılamadı."))
             return
 
         try:
@@ -625,21 +653,24 @@ a {{
                 raise ValueError(_("Geçersiz HTTP bağlantısı."))
             mesaj_soyle_ve_sonra_calistir(
                 _("Bağlantı varsayılan tarayıcıda açılıyor."),
-                lambda: self._baglantiyi_varsayilan_tarayıcıda_ac(adres),
+                lambda: self._baglantiyi_varsayilan_tarayıcıda_ac(adres, bildir=False),
                 ad="E-posta bağlantısını açma",
             )
         except Exception as e:
             hata_kaydet("Bağlantı varsayılan tarayıcıda açılamadı.", e)
             ui.message(_("Bağlantı açılamadı."))
 
-    def _baglantiyi_varsayilan_tarayıcıda_ac(self, adres):
-        adres = str(adres or "").strip()
+    def _baglantiyi_varsayilan_tarayıcıda_ac(self, adres, bildir=True):
+        adres = "".join(
+            ch for ch in str(adres or "") if ch not in "\u200b\u200c\u200d\u200e\u200f\ufeff"
+        ).strip()
         if not guvenli_baglanti_mi(adres):
-            hata_kaydet("Güvenli olmayan bağlantı şeması engellendi.")
+            hata_kaydet("Güvenli olmayan bağlantı şeması engellendi.", ValueError(adres[:120]))
             ui.message(_("Bağlantı açılamadı."))
             return
         try:
-            ui.message(_("Bağlantı varsayılan tarayıcıda açılıyor."))
+            if bildir:
+                ui.message(_("Bağlantı varsayılan tarayıcıda açılıyor."))
             try:
                 os.startfile(adres)
             except Exception:
