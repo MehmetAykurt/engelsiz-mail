@@ -312,22 +312,37 @@ def html_kirpilmamis_bloklari_temizle(html_metni):
     return metin
 
 
-def html_baglantilarini_koru(html_metni):
+_GORUNMEZ_BAGLANTI_KARAKTERLERI = re.compile(r"[\u200b-\u200f\ufeff]")
+
+
+def _html_baglantilarini_isle(html_metni, yer_tutucular=None):
     """HTML bağlantı metnini ve HTTP adresini düz metne birlikte aktarır."""
     def baglantiyi_cevir(eslesme):
         href = RE_HTML_HREF.search(eslesme.group("ozellikler") or "")
         if not href:
             return eslesme.group("icerik") or ""
-        adres = html.unescape(next((deger for deger in href.groups() if deger is not None), "")).strip()
+        adres = html.unescape(next((deger for deger in href.groups() if deger is not None), ""))
+        adres = _GORUNMEZ_BAGLANTI_KARAKTERLERI.sub("", adres).strip()
         if not re.match(r"^https?://", adres, flags=re.IGNORECASE):
             return eslesme.group("icerik") or ""
         gorunen = RE_HTML_ETIKETLERI.sub(" ", eslesme.group("icerik") or "")
         gorunen = re.sub(r"\s+", " ", html.unescape(gorunen)).strip()
+        if yer_tutucular is not None:
+            anahtar = f"\x00EMURL{len(yer_tutucular)}\x00"
+            yer_tutucular[anahtar] = adres
+            hedef_adres = anahtar
+        else:
+            hedef_adres = adres
         if not gorunen or gorunen.casefold() == adres.casefold():
-            return "\n" + adres + "\n"
-        return f"{gorunen}\n{adres}\n"
+            return "\n" + hedef_adres + "\n"
+        return f"{gorunen}\n{hedef_adres}\n"
 
     return RE_HTML_BAGLANTI.sub(baglantiyi_cevir, str(html_metni or ""))
+
+
+def html_baglantilarini_koru(html_metni):
+    """HTML bağlantı metnini ve HTTP adresini düz metne birlikte aktarır."""
+    return _html_baglantilarini_isle(html_metni, yer_tutucular=None)
 
 
 IZINLI_BAGLANTI_SEMALARI = ("http", "https", "mailto")
@@ -605,7 +620,8 @@ def html_temizle(html_metni):
         html_metni = html_metni[:HTML_TEMIZLE_KARAKTER_SINIRI]
     metin = RE_HTML_STYLE_SCRIPT_HEAD.sub("", html_metni)
     metin = html_kirpilmamis_bloklari_temizle(metin)
-    metin = html_baglantilarini_koru(metin)
+    yer_tutucular = {}
+    metin = _html_baglantilarini_isle(metin, yer_tutucular=yer_tutucular)
     metin = RE_HTML_BLOK_ETIKETLERI.sub("\n", metin)
     metin = RE_HTML_ETIKETLERI.sub(" ", metin)
     # Kırpılmış MIME/HTML parçalarında meta charset etiketi veya yarım HTML etiketi
@@ -614,6 +630,8 @@ def html_temizle(html_metni):
     metin = re.sub(r"(?i)\b(?:charse)?t\s*=\s*[\"']?(?:utf-8|iso-8859-9|windows-1254|latin-1)[\"']?\s*[\"']?\s*>?", " ", metin)
     metin = html.unescape(metin)
     metin = RE_COKLU_BOSLUK.sub(" ", metin)
+    for anahtar, adres in yer_tutucular.items():
+        metin = metin.replace(anahtar, adres)
     satirlar = [satir.strip() for satir in metin.splitlines()]
     return "\n".join(satir for satir in satirlar if satir).strip()
 
